@@ -72,3 +72,5 @@ functions/lib/
 /coverage/
 # Generated Android build output
 /android/build/
+
+/node_modules/

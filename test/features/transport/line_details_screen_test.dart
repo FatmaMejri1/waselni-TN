@@ -1,0 +1,139 @@
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:waselni/core/constants/firestore_paths.dart';
+import 'package:waselni/core/providers/auth_provider.dart';
+import 'package:waselni/core/router/app_router.dart';
+import 'package:waselni/features/schedules/domain/schedule_model.dart';
+import 'package:waselni/features/schedules/domain/schedule_source.dart';
+import 'package:waselni/features/schedules/domain/schedule_status.dart';
+import 'package:waselni/features/transport/domain/line_model.dart';
+import 'package:waselni/features/transport/domain/station_model.dart';
+import 'package:waselni/features/transport/domain/transport_type.dart';
+import 'package:waselni/features/transport/presentation/line_details_screen.dart';
+import 'package:waselni/features/transport/presentation/transport_lines_screen.dart';
+import 'package:waselni/l10n/app_localizations.dart';
+
+void main() {
+  late FakeFirebaseFirestore fakeFirestore;
+
+  final now = DateTime(2026, 10, 31);
+
+  final testLine = LineModel(
+    id: 'line-1',
+    name: 'Ligne 1 Principale',
+    code: 'L1',
+    transportType: TransportType.bus,
+    description: 'Liaison centre-ville',
+    stationIds: ['station-1', 'station-2'],
+    isActive: true,
+    createdAt: now,
+    updatedAt: now,
+  );
+
+  final station1 = StationModel(
+    id: 'station-1',
+    name: 'Station Centrale',
+    latitude: 36.8001,
+    longitude: 10.1802,
+    createdAt: now,
+    updatedAt: now,
+  );
+
+  final station2 = StationModel(
+    id: 'station-2',
+    name: 'Station Nord',
+    latitude: 36.8105,
+    longitude: 10.1906,
+    createdAt: now,
+    updatedAt: now,
+  );
+
+  final schedule1 = ScheduleModel(
+    id: 'sch-1',
+    lineId: 'line-1',
+    departureTime: '07:15',
+    days: [1, 2, 3, 4, 5],
+    source: ScheduleSource.official,
+    status: ScheduleStatus.approved,
+    submittedBy: 'admin',
+    createdAt: now,
+    updatedAt: now,
+  );
+
+  setUp(() {
+    fakeFirestore = FakeFirebaseFirestore();
+  });
+
+  Future<void> pumpScreen(WidgetTester tester, Widget child) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [firestoreProvider.overrideWithValue(fakeFirestore)],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('fr'),
+          onGenerateRoute: AppRouter.onGenerateRoute,
+          home: child,
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+  }
+
+  group('LineDetailsScreen', () {
+    testWidgets('displays line info, served stations and schedules', (
+      tester,
+    ) async {
+      await fakeFirestore
+          .collection(FirestorePaths.stations)
+          .doc(station1.id)
+          .set(station1.toMap());
+      await fakeFirestore
+          .collection(FirestorePaths.stations)
+          .doc(station2.id)
+          .set(station2.toMap());
+      await fakeFirestore
+          .collection(FirestorePaths.schedules)
+          .doc(schedule1.id)
+          .set(schedule1.toMap());
+
+      await pumpScreen(tester, LineDetailsScreen(line: testLine));
+
+      expect(find.text('Ligne 1 Principale'), findsWidgets);
+      expect(find.text('Bus • L1'), findsOneWidget);
+      expect(find.text('Liaison centre-ville'), findsOneWidget);
+      expect(find.text('Active'), findsOneWidget);
+
+      expect(find.text('Station Centrale'), findsOneWidget);
+      expect(find.text('Station Nord'), findsOneWidget);
+
+      expect(find.textContaining('07:15'), findsOneWidget);
+    });
+
+    testWidgets(
+      'navigates from TransportLinesScreen to LineDetailsScreen on tap',
+      (tester) async {
+        await fakeFirestore
+            .collection(FirestorePaths.lines)
+            .doc(testLine.id)
+            .set(testLine.toMap());
+
+        await pumpScreen(
+          tester,
+          const TransportLinesScreen(transportType: TransportType.bus),
+        );
+
+        expect(find.text('Ligne 1 Principale'), findsOneWidget);
+
+        await tester.tap(find.text('Ligne 1 Principale'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(LineDetailsScreen), findsOneWidget);
+        expect(find.text('Bus • L1'), findsOneWidget);
+      },
+    );
+  });
+}

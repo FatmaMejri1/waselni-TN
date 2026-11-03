@@ -246,4 +246,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get coordinates => 'الإحداثيات';
+
+  @override
+  String get lineDetails => 'تفاصيل الخط';
+
+  @override
+  String get stationDetails => 'تفاصيل المحطة';
+
+  @override
+  String get stationsOnLine => 'المحطات المخدومة';
+
+  @override
+  String get noStationsOnLine => 'لا توجد محطات مرتبطة بهذا الخط.';
+
+  @override
+  String get linesServingStation => 'الخطوط التي تخدم هذه المحطة';
+
+  @override
+  String get noLinesServingStation => 'لا توجد خطوط تخدم هذه المحطة.';
+
+  @override
+  String get activeStatus => 'نشط';
+
+  @override
+  String get inactiveStatus => 'غير نشط';
+
+  @override
+  String get noFavorites => 'لا توجد عناصر مفضلة حتى الآن.';
+
+  @override
+  String get favoriteLines => 'الخطوط المفضلة';
+
+  @override
+  String get favoriteStations => 'المحطات المفضلة';
+
+  @override
+  String get addedToFavorites => 'تمت الإضافة إلى المفضلة';
+
+  @override
+  String get removedFromFavorites => 'تمت الإزالة من المفضلة';
 }

@@ -94,5 +94,18 @@
 "transportStations": "Transport stations",
 "noStationsAvailable": "No stations available.",
 "stationsLoadError": "Unable to load stations. Please try again.",
-"coordinates": "Coordinates"
+"coordinates": "Coordinates",
+  "lineDetails": "Line details",
+  "stationDetails": "Station details",
+  "stationsOnLine": "Served stations",
+  "noStationsOnLine": "No stations associated with this line.",
+  "linesServingStation": "Lines serving this station",
+  "noLinesServingStation": "No lines serve this station.",
+  "activeStatus": "Active",
+  "inactiveStatus": "Inactive",
+  "noFavorites": "No favorites yet.",
+  "favoriteLines": "Favorite lines",
+  "favoriteStations": "Favorite stations",
+  "addedToFavorites": "Added to favorites",
+  "removedFromFavorites": "Removed from favorites"
 }

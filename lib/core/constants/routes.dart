@@ -11,4 +11,6 @@ class Routes {
   // Transport
   static const transportLines = '/transport/lines';
   static const transportStations = '/transport/stations';
+  static const lineDetails = '/transport/line-details';
+  static const stationDetails = '/transport/station-details';
 }

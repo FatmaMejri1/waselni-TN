@@ -93,5 +93,18 @@
   "transportStations": "Stations de transport",
   "noStationsAvailable": "Aucune station disponible.",
   "stationsLoadError": "Impossible de charger les stations. Veuillez réessayer.",
-  "coordinates": "Coordonnées"
+  "coordinates": "Coordonnées",
+  "lineDetails": "Détails de la ligne",
+  "stationDetails": "Détails de la station",
+  "stationsOnLine": "Stations desservies",
+  "noStationsOnLine": "Aucune station associée à cette ligne.",
+  "linesServingStation": "Lignes desservant cette station",
+  "noLinesServingStation": "Aucune ligne ne dessert cette station.",
+  "activeStatus": "Active",
+  "inactiveStatus": "Inactive",
+  "noFavorites": "Aucun favori pour le moment.",
+  "favoriteLines": "Lignes favorites",
+  "favoriteStations": "Stations favorites",
+  "addedToFavorites": "Ajouté aux favoris",
+  "removedFromFavorites": "Retiré des favoris"
 }

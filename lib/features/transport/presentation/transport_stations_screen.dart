@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/constants/routes.dart';
 import '../../../core/providers/transport_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/station_model.dart';
@@ -63,40 +64,48 @@ class _StationCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 26,
-              backgroundColor: colorScheme.primaryContainer,
-              child: Icon(
-                Icons.location_on_outlined,
-                color: colorScheme.onPrimaryContainer,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          Navigator.of(context)
+              .pushNamed(Routes.stationDetails, arguments: station);
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 26,
+                backgroundColor: colorScheme.primaryContainer,
+                child: Icon(
+                  Icons.location_on_outlined,
+                  color: colorScheme.onPrimaryContainer,
+                ),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(station.name, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${l10n.coordinates}:',
-                    style: theme.textTheme.labelMedium,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${station.latitude}, ${station.longitude}',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(station.name, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${l10n.coordinates}:',
+                      style: theme.textTheme.labelMedium,
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 4),
+                    Text(
+                      '${station.latitude}, ${station.longitude}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+              Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
+            ],
+          ),
         ),
       ),
     );

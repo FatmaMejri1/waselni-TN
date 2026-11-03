@@ -251,4 +251,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coordinates => 'Coordonnées';
+
+  @override
+  String get lineDetails => 'Détails de la ligne';
+
+  @override
+  String get stationDetails => 'Détails de la station';
+
+  @override
+  String get stationsOnLine => 'Stations desservies';
+
+  @override
+  String get noStationsOnLine => 'Aucune station associée à cette ligne.';
+
+  @override
+  String get linesServingStation => 'Lignes desservant cette station';
+
+  @override
+  String get noLinesServingStation => 'Aucune ligne ne dessert cette station.';
+
+  @override
+  String get activeStatus => 'Active';
+
+  @override
+  String get inactiveStatus => 'Inactive';
+
+  @override
+  String get noFavorites => 'Aucun favori pour le moment.';
+
+  @override
+  String get favoriteLines => 'Lignes favorites';
+
+  @override
+  String get favoriteStations => 'Stations favorites';
+
+  @override
+  String get addedToFavorites => 'Ajouté aux favoris';
+
+  @override
+  String get removedFromFavorites => 'Retiré des favoris';
 }

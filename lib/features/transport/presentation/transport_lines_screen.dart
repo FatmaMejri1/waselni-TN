@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/transport_type.dart';
+import '../../../core/constants/routes.dart';
 import '../../../core/providers/transport_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/line_model.dart';
@@ -85,46 +86,52 @@ class _LineCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 26,
-              backgroundColor: colorScheme.primaryContainer,
-              child: Icon(
-                _transportIcon,
-                color: colorScheme.onPrimaryContainer,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          Navigator.of(context).pushNamed(Routes.lineDetails, arguments: line);
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 26,
+                backgroundColor: colorScheme.primaryContainer,
+                child: Icon(
+                  _transportIcon,
+                  color: colorScheme.onPrimaryContainer,
+                ),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(line.name, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${line.transportType.displayName} • ${line.code}',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(line.name, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${line.transportType.displayName} • ${line.code}',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                  if (line.description.isNotEmpty) ...[
+                    if (line.description.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(line.description, style: theme.textTheme.bodySmall),
+                    ],
                     const SizedBox(height: 6),
-                    Text(line.description, style: theme.textTheme.bodySmall),
+                    Text(
+                      AppLocalizations.of(context)!
+                          .stationsCount(line.stationIds.length),
+                      style: theme.textTheme.labelMedium,
+                    ),
                   ],
-                  const SizedBox(height: 6),
-                  Text(
-                    AppLocalizations.of(context)!
-                        .stationsCount(line.stationIds.length),
-                    style: theme.textTheme.labelMedium,
-                  ),
-                ],
+                ),
               ),
-            ),
-            Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
-          ],
+              Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
+            ],
+          ),
         ),
       ),
     );

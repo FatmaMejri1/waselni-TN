@@ -537,6 +537,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coordinates'**
   String get coordinates;
+
+  /// No description provided for @lineDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Line details'**
+  String get lineDetails;
+
+  /// No description provided for @stationDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Station details'**
+  String get stationDetails;
+
+  /// No description provided for @stationsOnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Served stations'**
+  String get stationsOnLine;
+
+  /// No description provided for @noStationsOnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'No stations associated with this line.'**
+  String get noStationsOnLine;
+
+  /// No description provided for @linesServingStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines serving this station'**
+  String get linesServingStation;
+
+  /// No description provided for @noLinesServingStation.
+  ///
+  /// In en, this message translates to:
+  /// **'No lines serve this station.'**
+  String get noLinesServingStation;
+
+  /// No description provided for @activeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeStatus;
+
+  /// No description provided for @inactiveStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactiveStatus;
+
+  /// No description provided for @noFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet.'**
+  String get noFavorites;
+
+  /// No description provided for @favoriteLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite lines'**
+  String get favoriteLines;
+
+  /// No description provided for @favoriteStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite stations'**
+  String get favoriteStations;
+
+  /// No description provided for @addedToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to favorites'**
+  String get addedToFavorites;
+
+  /// No description provided for @removedFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favorites'**
+  String get removedFromFavorites;
 }
 
 class _AppLocalizationsDelegate

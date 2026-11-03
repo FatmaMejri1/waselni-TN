@@ -1,0 +1,2 @@
+enum FavoriteType { line, station }
+

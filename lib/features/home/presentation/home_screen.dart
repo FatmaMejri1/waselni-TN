@@ -7,6 +7,7 @@ import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/domain/user_model.dart';
+import '../../favorites/presentation/favorites_screen.dart';
 import '../../schedules/presentation/schedules_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -161,11 +162,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         children: [
           _buildDashboard(greetingName),
           const SchedulesScreen(),
-          _buildSimplePage(
-            icon: Icons.favorite_outline,
-            title: _l10n.yourFavorites,
-            description: _l10n.favoritesDescription,
-          ),
+          const FavoritesScreen(),
           _buildSimplePage(
             icon: Icons.person_outline,
             title: _l10n.account,

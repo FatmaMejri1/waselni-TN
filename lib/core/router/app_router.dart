@@ -5,7 +5,11 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
+import '../../features/transport/domain/line_model.dart';
+import '../../features/transport/domain/station_model.dart';
 import '../../features/transport/domain/transport_type.dart';
+import '../../features/transport/presentation/line_details_screen.dart';
+import '../../features/transport/presentation/station_details_screen.dart';
 import '../../features/transport/presentation/transport_lines_screen.dart';
 import '../../features/transport/presentation/transport_stations_screen.dart';
 import '../../shared/widgets/placeholder_screen.dart';
@@ -46,6 +50,26 @@ class AppRouter {
 
       case Routes.transportStations:
         return _page(const TransportStationsScreen(), settings);
+
+      case Routes.lineDetails:
+        final argument = settings.arguments;
+        if (argument is! LineModel) {
+          return _page(
+            const PlaceholderScreen(title: 'Invalid line'),
+            settings,
+          );
+        }
+        return _page(LineDetailsScreen(line: argument), settings);
+
+      case Routes.stationDetails:
+        final argument = settings.arguments;
+        if (argument is! StationModel) {
+          return _page(
+            const PlaceholderScreen(title: 'Invalid station'),
+            settings,
+          );
+        }
+        return _page(StationDetailsScreen(station: argument), settings);
 
       default:
         return _page(const PlaceholderScreen(title: 'Not found'), settings);

@@ -247,4 +247,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coordinates => 'Coordinates';
+
+  @override
+  String get lineDetails => 'Line details';
+
+  @override
+  String get stationDetails => 'Station details';
+
+  @override
+  String get stationsOnLine => 'Served stations';
+
+  @override
+  String get noStationsOnLine => 'No stations associated with this line.';
+
+  @override
+  String get linesServingStation => 'Lines serving this station';
+
+  @override
+  String get noLinesServingStation => 'No lines serve this station.';
+
+  @override
+  String get activeStatus => 'Active';
+
+  @override
+  String get inactiveStatus => 'Inactive';
+
+  @override
+  String get noFavorites => 'No favorites yet.';
+
+  @override
+  String get favoriteLines => 'Favorite lines';
+
+  @override
+  String get favoriteStations => 'Favorite stations';
+
+  @override
+  String get addedToFavorites => 'Added to favorites';
+
+  @override
+  String get removedFromFavorites => 'Removed from favorites';
 }

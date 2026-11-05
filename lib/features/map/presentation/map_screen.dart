@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../core/providers/transport_provider.dart';
+import '../../../core/providers/weather_provider.dart';
 import '../../../features/transport/domain/station_model.dart';
 import '../data/weather_service.dart';
-import '../providers/weather_provider.dart';
 
 /// Full-screen interactive map of all transport stations.
 /// Tapping a marker shows a bottom sheet with station info + live weather.

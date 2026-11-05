@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/weather_service.dart';
+import '../../features/map/data/weather_service.dart';
 
 /// Singleton [WeatherService] instance.
 final weatherServiceProvider = Provider<WeatherService>((ref) {
@@ -8,7 +8,7 @@ final weatherServiceProvider = Provider<WeatherService>((ref) {
 });
 
 /// Fetches weather for a given (latitude, longitude) pair.
-/// Cached by Riverpod until the provider is disposed.
+/// Results are cached by Riverpod per unique (lat, lng) until disposed.
 final weatherProvider =
     FutureProvider.family<WeatherData, ({double lat, double lng})>(
   (ref, coords) async {
@@ -19,3 +19,4 @@ final weatherProvider =
     );
   },
 );
+

@@ -286,4 +286,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removedFromFavorites => 'Removed from favorites';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get editName => 'Edit name';
+
+  @override
+  String get chooseAvatar => 'Choose avatar';
+
+  @override
+  String get nameUpdated => 'Name updated successfully';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get passenger => 'Passenger';
+
+  @override
+  String get admin => 'Administrator';
+
+  @override
+  String get reputationPoints => 'Reputation points';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get confirmSignOut => 'Are you sure you want to sign out?';
+
+  @override
+  String get reportProblemTitle => 'Report a problem';
+
+  @override
+  String get transportType => 'Transport type';
+
+  @override
+  String get affectedLine => 'Affected line';
+
+  @override
+  String get selectLineHint => 'Select the line';
+
+  @override
+  String get noActiveLinesForType => 'No active lines for this transport type.';
+
+  @override
+  String lineLabel(String name, String code) {
+    return 'Line $name ($code)';
+  }
+
+  @override
+  String get incidentType => 'Incident type';
+
+  @override
+  String get descriptionOptional => 'Details (optional)';
+
+  @override
+  String get descriptionHint =>
+      'E.g.: More than 20 min wait at République station...';
+
+  @override
+  String get publishReport => 'Publish report';
+
+  @override
+  String get submitting => 'Submitting...';
+
+  @override
+  String get reportShared => 'Report shared with the community!';
+
+  @override
+  String reportError(String error) {
+    return 'Submission error: $error';
+  }
+
+  @override
+  String get pleaseSelectLine => 'Please select a line';
+
+  @override
+  String get pleaseChooseLine => 'Please choose a line';
+
+  @override
+  String get anonymousTraveler => 'Anonymous traveler';
+
+  @override
+  String get defaultAuthorName => 'Waselni traveler';
+
+  @override
+  String linesLoadingError(String error) {
+    return 'Error loading lines: $error';
+  }
+
+  @override
+  String get reportTypeDelay => 'Delay / Wait';
+
+  @override
+  String get reportTypeCrowded => 'High crowding';
+
+  @override
+  String get reportTypeBreakdown => 'Breakdown / Incident';
+
+  @override
+  String get reportTypeInterruption => 'Interruption';
+
+  @override
+  String get reportTypeOther => 'Other';
+
+  @override
+  String get justNow => 'Just now';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return '$count h ago';
+  }
 }

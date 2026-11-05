@@ -27,7 +27,6 @@ class Validators {
     return null;
   }
 
-  /// Departure time in HH:mm (rule R11).
   static String? time(String? value) {
     if (value == null || value.trim().isEmpty) return 'Time is required';
     if (!_hhmm.hasMatch(value.trim())) return 'Use HH:mm, for example 07:45';

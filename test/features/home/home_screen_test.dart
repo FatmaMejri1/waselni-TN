@@ -57,5 +57,23 @@ void main() {
 
       expect(find.byType(TransportStationsScreen), findsOneWidget);
     });
+
+    testWidgets('opens CreateReportScreen when Signaler is tapped', (
+      tester,
+    ) async {
+      await pumpHomeScreen(tester);
+
+      await tester.scrollUntilVisible(
+        find.text('Signaler un problème'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Signaler un problème'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Type de transport'), findsOneWidget);
+    });
   });
 }

@@ -107,5 +107,70 @@
   "favoriteLines": "Favorite lines",
   "favoriteStations": "Favorite stations",
   "addedToFavorites": "Added to favorites",
-  "removedFromFavorites": "Removed from favorites"
+  "removedFromFavorites": "Removed from favorites",
+  "profile": "Profile",
+  "editName": "Edit name",
+  "chooseAvatar": "Choose avatar",
+  "nameUpdated": "Name updated successfully",
+  "role": "Role",
+  "passenger": "Passenger",
+  "admin": "Administrator",
+  "reputationPoints": "Reputation points",
+  "cancel": "Cancel",
+  "save": "Save",
+  "theme": "Theme",
+  "confirmSignOut": "Are you sure you want to sign out?",
+
+  "reportProblemTitle": "Report a problem",
+  "transportType": "Transport type",
+  "affectedLine": "Affected line",
+  "selectLineHint": "Select the line",
+  "noActiveLinesForType": "No active lines for this transport type.",
+  "lineLabel": "Line {name} ({code})",
+  "@lineLabel": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "code": { "type": "String" }
+    }
+  },
+  "incidentType": "Incident type",
+  "descriptionOptional": "Details (optional)",
+  "descriptionHint": "E.g.: More than 20 min wait at République station...",
+  "publishReport": "Publish report",
+  "submitting": "Submitting...",
+  "reportShared": "Report shared with the community!",
+  "reportError": "Submission error: {error}",
+  "@reportError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "pleaseSelectLine": "Please select a line",
+  "pleaseChooseLine": "Please choose a line",
+  "anonymousTraveler": "Anonymous traveler",
+  "defaultAuthorName": "Waselni traveler",
+  "linesLoadingError": "Error loading lines: {error}",
+  "@linesLoadingError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "reportTypeDelay": "Delay / Wait",
+  "reportTypeCrowded": "High crowding",
+  "reportTypeBreakdown": "Breakdown / Incident",
+  "reportTypeInterruption": "Interruption",
+  "reportTypeOther": "Other",
+  "justNow": "Just now",
+  "minutesAgo": "{count} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hoursAgo": "{count} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

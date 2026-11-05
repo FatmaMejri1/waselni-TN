@@ -285,4 +285,129 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get removedFromFavorites => 'تمت الإزالة من المفضلة';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get editName => 'تعديل الاسم';
+
+  @override
+  String get chooseAvatar => 'اختر صورة رمزية';
+
+  @override
+  String get nameUpdated => 'تم تحديث الاسم بنجاح';
+
+  @override
+  String get role => 'الدور';
+
+  @override
+  String get passenger => 'مسافر';
+
+  @override
+  String get admin => 'مشرف';
+
+  @override
+  String get reputationPoints => 'نقاط السمعة';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get theme => 'المظهر';
+
+  @override
+  String get confirmSignOut => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get reportProblemTitle => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get transportType => 'نوع وسيلة النقل';
+
+  @override
+  String get affectedLine => 'الخط المعني';
+
+  @override
+  String get selectLineHint => 'اختر الخط';
+
+  @override
+  String get noActiveLinesForType => 'لا توجد خطوط نشطة لهذا النوع من النقل.';
+
+  @override
+  String lineLabel(String name, String code) {
+    return 'خط $name ($code)';
+  }
+
+  @override
+  String get incidentType => 'نوع الحادثة';
+
+  @override
+  String get descriptionOptional => 'تفاصيل (اختياري)';
+
+  @override
+  String get descriptionHint =>
+      'مثال: أكثر من 20 دقيقة انتظار في محطة الجمهورية...';
+
+  @override
+  String get publishReport => 'نشر البلاغ';
+
+  @override
+  String get submitting => 'جارٍ الإرسال...';
+
+  @override
+  String get reportShared => 'تم مشاركة البلاغ مع المجتمع!';
+
+  @override
+  String reportError(String error) {
+    return 'خطأ في الإرسال: $error';
+  }
+
+  @override
+  String get pleaseSelectLine => 'يرجى اختيار خط';
+
+  @override
+  String get pleaseChooseLine => 'يرجى اختيار خط';
+
+  @override
+  String get anonymousTraveler => 'مسافر مجهول';
+
+  @override
+  String get defaultAuthorName => 'مسافر واصلني';
+
+  @override
+  String linesLoadingError(String error) {
+    return 'خطأ في تحميل الخطوط: $error';
+  }
+
+  @override
+  String get reportTypeDelay => 'تأخير / انتظار';
+
+  @override
+  String get reportTypeCrowded => 'ازدحام شديد';
+
+  @override
+  String get reportTypeBreakdown => 'عطل / حادثة';
+
+  @override
+  String get reportTypeInterruption => 'انقطاع الخدمة';
+
+  @override
+  String get reportTypeOther => 'أخرى';
+
+  @override
+  String get justNow => 'الآن';
+
+  @override
+  String minutesAgo(int count) {
+    return 'منذ $count دقيقة';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return 'منذ $count ساعة';
+  }
 }

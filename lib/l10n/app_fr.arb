@@ -106,5 +106,70 @@
   "favoriteLines": "Lignes favorites",
   "favoriteStations": "Stations favorites",
   "addedToFavorites": "Ajouté aux favoris",
-  "removedFromFavorites": "Retiré des favoris"
+  "removedFromFavorites": "Retiré des favoris",
+  "profile": "Profil",
+  "editName": "Modifier le nom",
+  "chooseAvatar": "Choisir un avatar",
+  "nameUpdated": "Nom mis à jour avec succès",
+  "role": "Rôle",
+  "passenger": "Passager",
+  "admin": "Administrateur",
+  "reputationPoints": "Points de réputation",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "theme": "Thème",
+  "confirmSignOut": "Êtes-vous sûr de vouloir vous déconnecter ?",
+
+  "reportProblemTitle": "Signaler un problème",
+  "transportType": "Type de transport",
+  "affectedLine": "Ligne concernée",
+  "selectLineHint": "Sélectionnez la ligne",
+  "noActiveLinesForType": "Aucune ligne active pour ce type de transport.",
+  "lineLabel": "Ligne {name} ({code})",
+  "@lineLabel": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "code": { "type": "String" }
+    }
+  },
+  "incidentType": "Type d'incident",
+  "descriptionOptional": "Précisions (optionnel)",
+  "descriptionHint": "Ex : Plus de 20 min d'attente à la station République...",
+  "publishReport": "Publier le signalement",
+  "submitting": "Envoi en cours...",
+  "reportShared": "Signalement partagé avec la communauté !",
+  "reportError": "Erreur lors de l'envoi : {error}",
+  "@reportError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "pleaseSelectLine": "Veuillez sélectionner une ligne",
+  "pleaseChooseLine": "Veuillez choisir une ligne",
+  "anonymousTraveler": "Voyageur anonyme",
+  "defaultAuthorName": "Voyageur Waselni",
+  "linesLoadingError": "Erreur de chargement des lignes : {error}",
+  "@linesLoadingError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "reportTypeDelay": "Retard / Attente",
+  "reportTypeCrowded": "Forte affluence",
+  "reportTypeBreakdown": "Panne / Incident",
+  "reportTypeInterruption": "Interruption",
+  "reportTypeOther": "Autre",
+  "justNow": "À l'instant",
+  "minutesAgo": "Il y a {count} min",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hoursAgo": "Il y a {count} h",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

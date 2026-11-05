@@ -5,9 +5,13 @@ import '../../transport/domain/transport_type.dart';
 import '../../../core/constants/routes.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/locale_provider.dart';
+import '../../../core/providers/report_provider.dart';
+import '../../../core/providers/theme_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/domain/user_model.dart';
 import '../../favorites/presentation/favorites_screen.dart';
+import '../../profile/presentation/profile_screen.dart';
+import '../../reports/presentation/widgets/report_card.dart';
 import '../../schedules/presentation/schedules_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -108,6 +112,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
         actions: [
           IconButton(
+            tooltip: ref.watch(themeProvider) == ThemeMode.dark
+                ? 'Mode clair'
+                : 'Mode sombre',
+            onPressed: () {
+              final current = ref.read(themeProvider);
+              final next = current == ThemeMode.dark
+                  ? ThemeMode.light
+                  : ThemeMode.dark;
+              ref.read(themeProvider.notifier).setTheme(next);
+            },
+            icon: Icon(
+              ref.watch(themeProvider) == ThemeMode.dark
+                  ? Icons.light_mode_outlined
+                  : Icons.dark_mode_outlined,
+            ),
+          ),
+          IconButton(
             tooltip: _l10n.notifications,
             onPressed: () {
               Navigator.of(context).pushNamed(Routes.notifications);
@@ -163,11 +184,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           _buildDashboard(greetingName),
           const SchedulesScreen(),
           const FavoritesScreen(),
-          _buildSimplePage(
-            icon: Icons.person_outline,
-            title: _l10n.account,
-            description: user?.email ?? _l10n.accountInformation,
-          ),
+          const ProfileScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -194,7 +211,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           NavigationDestination(
             icon: const Icon(Icons.person_outline),
             selectedIcon: const Icon(Icons.person),
-            label: _l10n.account,
+            label: _l10n.profile,
           ),
         ],
       ),
@@ -305,21 +322,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
         const SizedBox(height: 28),
-        Text(
-          _l10n.community,
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.bold),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                _l10n.communityReports,
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
+            ),
+            TextButton.icon(
+              icon: const Icon(Icons.add, size: 18),
+              label: Text(_l10n.reportProblem),
+              onPressed: () {
+                Navigator.of(context).pushNamed(Routes.createReport);
+              },
+            ),
+          ],
         ),
-        const SizedBox(height: 14),
-        Card(
-          child: ListTile(
-            leading: const CircleAvatar(child: Icon(Icons.campaign_outlined)),
-            title: Text(_l10n.reportProblem),
-            subtitle: Text(_l10n.reportDescription),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _showComingSoon(_l10n.communityReports),
-          ),
-        ),
+        const SizedBox(height: 10),
+        _buildRecentReports(),
+        const SizedBox(height: 20),
         Card(
           child: ListTile(
             leading: const CircleAvatar(
@@ -338,31 +362,56 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget _buildSimplePage({
-    required IconData icon,
-    required String title,
-    required String description,
-  }) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 64, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              style: Theme.of(context).textTheme.headlineSmall,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(description, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            Text(_l10n.sectionUnavailable, textAlign: TextAlign.center),
-          ],
+  Widget _buildRecentReports() {
+    final reportsAsync = ref.watch(recentReportsProvider);
+
+    return reportsAsync.when(
+      loading: () => const Center(
+        child: Padding(
+          padding: EdgeInsets.all(20),
+          child: CircularProgressIndicator(),
         ),
       ),
+      error: (error, _) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text('Erreur : $error'),
+        ),
+      ),
+      data: (reports) {
+        if (reports.isEmpty) {
+          return Card(
+            elevation: 0,
+            color: Theme.of(context).colorScheme.surfaceContainerHighest
+                .withValues(alpha: 0.5),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.check_circle_outline,
+                    color: Colors.green,
+                    size: 28,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Aucun signalement récent. Tout semble calme sur le réseau !',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        return Column(
+          children: reports.take(5).map((report) {
+            return ReportCard(report: report);
+          }).toList(),
+        );
+      },
     );
   }
 }

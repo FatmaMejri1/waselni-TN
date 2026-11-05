@@ -1,0 +1,30 @@
+{
+  "name": "waselni",
+  "version": "1.0.0",
+  "description": "A new Flutter project.",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FatmaMejri1/waselni-TN.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/FatmaMejri1/waselni-TN/issues"
+  },
+  "homepage": "https://github.com/FatmaMejri1/waselni-TN#readme",
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "csv-parse": "^7.0.3",
+    "firebase-admin": "^14.5.0"
+  }
+}

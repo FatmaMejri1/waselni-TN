@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/notifications/notification_service.dart';
+import 'core/providers/avatar_provider.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/providers/theme_provider.dart';
 import 'core/router/app_router.dart';
@@ -26,6 +27,7 @@ Future<void> main() async {
 
   final savedLanguage = preferences.getString('app_language');
   final savedTheme = preferences.getString('app_theme_mode');
+  final savedAvatar = preferences.getString('app_user_avatar');
 
   final initialLocale = ['en', 'fr', 'ar'].contains(savedLanguage)
       ? Locale(savedLanguage!)
@@ -36,10 +38,13 @@ Future<void> main() async {
     orElse: () => ThemeMode.system,
   );
 
+  final initialAvatar = savedAvatar ?? 'avatar_bus';
+
   final container = ProviderContainer(
     overrides: [
       localeProvider.overrideWith(() => LocaleNotifier(initialLocale)),
       themeProvider.overrideWith(() => ThemeNotifier(initialTheme)),
+      avatarProvider.overrideWith(() => AvatarNotifier(initialAvatar)),
     ],
   );
 

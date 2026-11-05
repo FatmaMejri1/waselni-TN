@@ -100,5 +100,70 @@
   "favoriteLines": "الخطوط المفضلة",
   "favoriteStations": "المحطات المفضلة",
   "addedToFavorites": "تمت الإضافة إلى المفضلة",
-  "removedFromFavorites": "تمت الإزالة من المفضلة"
+  "removedFromFavorites": "تمت الإزالة من المفضلة",
+  "profile": "الملف الشخصي",
+  "editName": "تعديل الاسم",
+  "chooseAvatar": "اختر صورة رمزية",
+  "nameUpdated": "تم تحديث الاسم بنجاح",
+  "role": "الدور",
+  "passenger": "مسافر",
+  "admin": "مشرف",
+  "reputationPoints": "نقاط السمعة",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "theme": "المظهر",
+  "confirmSignOut": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+
+  "reportProblemTitle": "الإبلاغ عن مشكلة",
+  "transportType": "نوع وسيلة النقل",
+  "affectedLine": "الخط المعني",
+  "selectLineHint": "اختر الخط",
+  "noActiveLinesForType": "لا توجد خطوط نشطة لهذا النوع من النقل.",
+  "lineLabel": "خط {name} ({code})",
+  "@lineLabel": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "code": { "type": "String" }
+    }
+  },
+  "incidentType": "نوع الحادثة",
+  "descriptionOptional": "تفاصيل (اختياري)",
+  "descriptionHint": "مثال: أكثر من 20 دقيقة انتظار في محطة الجمهورية...",
+  "publishReport": "نشر البلاغ",
+  "submitting": "جارٍ الإرسال...",
+  "reportShared": "تم مشاركة البلاغ مع المجتمع!",
+  "reportError": "خطأ في الإرسال: {error}",
+  "@reportError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "pleaseSelectLine": "يرجى اختيار خط",
+  "pleaseChooseLine": "يرجى اختيار خط",
+  "anonymousTraveler": "مسافر مجهول",
+  "defaultAuthorName": "مسافر واصلني",
+  "linesLoadingError": "خطأ في تحميل الخطوط: {error}",
+  "@linesLoadingError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "reportTypeDelay": "تأخير / انتظار",
+  "reportTypeCrowded": "ازدحام شديد",
+  "reportTypeBreakdown": "عطل / حادثة",
+  "reportTypeInterruption": "انقطاع الخدمة",
+  "reportTypeOther": "أخرى",
+  "justNow": "الآن",
+  "minutesAgo": "منذ {count} دقيقة",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hoursAgo": "منذ {count} ساعة",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

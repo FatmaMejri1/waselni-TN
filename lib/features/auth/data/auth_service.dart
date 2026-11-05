@@ -79,6 +79,25 @@ class AuthService {
     return _auth.sendPasswordResetEmail(email: email.trim());
   }
 
+  /// Updates the user's display name both in Firebase Auth and in Firestore.
+  Future<void> updateDisplayName(String displayName) async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      throw StateError('No user is currently signed in.');
+    }
+
+    final trimmed = displayName.trim();
+    if (trimmed.isEmpty) {
+      throw ArgumentError('Display name cannot be empty.');
+    }
+
+    await user.updateDisplayName(trimmed);
+
+    await _firestore.collection(FirestorePaths.users).doc(user.uid).update({
+      'displayName': trimmed,
+    });
+  }
+
   Future<void> signOut() => _auth.signOut();
 
   /// Signs in with a Google ID token obtained by the web Google button.

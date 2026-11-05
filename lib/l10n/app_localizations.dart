@@ -615,6 +615,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Removed from favorites'**
   String get removedFromFavorites;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @editName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get editName;
+
+  /// No description provided for @chooseAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose avatar'**
+  String get chooseAvatar;
+
+  /// No description provided for @nameUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Name updated successfully'**
+  String get nameUpdated;
+
+  /// No description provided for @role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get role;
+
+  /// No description provided for @passenger.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger'**
+  String get passenger;
+
+  /// No description provided for @admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator'**
+  String get admin;
+
+  /// No description provided for @reputationPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Reputation points'**
+  String get reputationPoints;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @confirmSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to sign out?'**
+  String get confirmSignOut;
+
+  /// No description provided for @reportProblemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get reportProblemTitle;
+
+  /// No description provided for @transportType.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport type'**
+  String get transportType;
+
+  /// No description provided for @affectedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Affected line'**
+  String get affectedLine;
+
+  /// No description provided for @selectLineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the line'**
+  String get selectLineHint;
+
+  /// No description provided for @noActiveLinesForType.
+  ///
+  /// In en, this message translates to:
+  /// **'No active lines for this transport type.'**
+  String get noActiveLinesForType;
+
+  /// No description provided for @lineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {name} ({code})'**
+  String lineLabel(String name, String code);
+
+  /// No description provided for @incidentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident type'**
+  String get incidentType;
+
+  /// No description provided for @descriptionOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get descriptionOptional;
+
+  /// No description provided for @descriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g.: More than 20 min wait at République station...'**
+  String get descriptionHint;
+
+  /// No description provided for @publishReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish report'**
+  String get publishReport;
+
+  /// No description provided for @submitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting...'**
+  String get submitting;
+
+  /// No description provided for @reportShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Report shared with the community!'**
+  String get reportShared;
+
+  /// No description provided for @reportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission error: {error}'**
+  String reportError(String error);
+
+  /// No description provided for @pleaseSelectLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a line'**
+  String get pleaseSelectLine;
+
+  /// No description provided for @pleaseChooseLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a line'**
+  String get pleaseChooseLine;
+
+  /// No description provided for @anonymousTraveler.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous traveler'**
+  String get anonymousTraveler;
+
+  /// No description provided for @defaultAuthorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Waselni traveler'**
+  String get defaultAuthorName;
+
+  /// No description provided for @linesLoadingError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading lines: {error}'**
+  String linesLoadingError(String error);
+
+  /// No description provided for @reportTypeDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Delay / Wait'**
+  String get reportTypeDelay;
+
+  /// No description provided for @reportTypeCrowded.
+  ///
+  /// In en, this message translates to:
+  /// **'High crowding'**
+  String get reportTypeCrowded;
+
+  /// No description provided for @reportTypeBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown / Incident'**
+  String get reportTypeBreakdown;
+
+  /// No description provided for @reportTypeInterruption.
+  ///
+  /// In en, this message translates to:
+  /// **'Interruption'**
+  String get reportTypeInterruption;
+
+  /// No description provided for @reportTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reportTypeOther;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min ago'**
+  String minutesAgo(int count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h ago'**
+  String hoursAgo(int count);
 }
 
 class _AppLocalizationsDelegate

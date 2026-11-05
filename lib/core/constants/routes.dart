@@ -16,4 +16,7 @@ class Routes {
 
   // Reports
   static const createReport = '/reports/create';
+
+  // Map
+  static const map = '/map';
 }

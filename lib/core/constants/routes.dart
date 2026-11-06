@@ -17,6 +17,7 @@ class Routes {
   // Reports
   static const createReport = '/reports/create';
 
-  // Map
+  // Map & Live GPS
   static const map = '/map';
+  static const liveTracking = '/live-tracking';
 }

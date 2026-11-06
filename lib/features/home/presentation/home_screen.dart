@@ -322,8 +322,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
         const SizedBox(height: 28),
-        // Interactive map banner
-        _MapBanner(onTap: () => Navigator.of(context).pushNamed(Routes.map)),
+        // Live GPS Transport Tracking Banner
+        _MapBanner(
+          onTap: () => Navigator.of(context).pushNamed(Routes.liveTracking),
+        ),
         const SizedBox(height: 28),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -444,7 +446,7 @@ class _MapBanner extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Icons.map_rounded,
+                  Icons.navigation_rounded,
                   color: colors.secondary,
                   size: 28,
                 ),
@@ -455,13 +457,13 @@ class _MapBanner extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Carte interactive',
+                      'GPS & Navigation en direct',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                     ),
                     Text(
-                      'Toutes les stations sur la carte + météo en direct',
+                      'Suivez les bus, métros et trains en temps réel sur la carte',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: colors.onSecondaryContainer
                                 .withValues(alpha: 0.7),

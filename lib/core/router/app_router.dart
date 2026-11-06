@@ -7,7 +7,6 @@ import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/reports/presentation/create_report_screen.dart';
 import '../../features/live_tracking/presentation/live_tracking_screen.dart';
-import '../../features/map/presentation/map_screen.dart';
 import '../../features/transport/domain/line_model.dart';
 import '../../features/transport/domain/station_model.dart';
 import '../../features/transport/domain/transport_type.dart';
@@ -76,9 +75,6 @@ class AppRouter {
 
       case Routes.createReport:
         return _page(const CreateReportScreen(), settings);
-
-      case Routes.map:
-        return _page(const MapScreen(), settings);
 
       case Routes.liveTracking:
         return _page(const LiveTrackingScreen(), settings);

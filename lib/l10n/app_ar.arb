@@ -165,5 +165,9 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "liveMapTab": "الخريطة المباشرة",
+  "stationsTab": "المحطات",
+  "schedulesTab": "المواعيد",
+  "noVehiclesOnLine": "لا توجد مركبات تعمل على هذا الخط حالياً."
 }

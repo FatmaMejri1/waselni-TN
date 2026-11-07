@@ -410,4 +410,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String hoursAgo(int count) {
     return 'منذ $count ساعة';
   }
+
+  @override
+  String get liveMapTab => 'الخريطة المباشرة';
+
+  @override
+  String get stationsTab => 'المحطات';
+
+  @override
+  String get schedulesTab => 'المواعيد';
+
+  @override
+  String get noVehiclesOnLine => 'لا توجد مركبات تعمل على هذا الخط حالياً.';
 }

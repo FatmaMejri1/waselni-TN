@@ -171,5 +171,9 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "liveMapTab": "Carte en direct",
+  "stationsTab": "Stations",
+  "schedulesTab": "Horaires",
+  "noVehiclesOnLine": "Aucun véhicule en circulation sur cette ligne actuellement."
 }

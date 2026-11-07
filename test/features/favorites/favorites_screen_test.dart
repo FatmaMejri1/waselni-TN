@@ -6,10 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:waselni/core/constants/firestore_paths.dart';
 import 'package:waselni/core/providers/auth_provider.dart';
+import 'package:waselni/core/providers/live_tracking_provider.dart';
 import 'package:waselni/core/router/app_router.dart';
 import 'package:waselni/features/auth/data/auth_service.dart';
 import 'package:waselni/features/favorites/domain/favorite_type.dart';
 import 'package:waselni/features/favorites/presentation/favorites_screen.dart';
+import 'package:waselni/features/live_tracking/domain/vehicle_model.dart';
 import 'package:waselni/features/transport/domain/line_model.dart';
 import 'package:waselni/features/transport/domain/station_model.dart';
 import 'package:waselni/features/transport/domain/transport_type.dart';
@@ -59,6 +61,9 @@ void main() {
         overrides: [
           firestoreProvider.overrideWithValue(fakeFirestore),
           authServiceProvider.overrideWithValue(mockAuthService),
+          lineLiveVehiclesProvider.overrideWith(
+            (ref, param) => Stream.value(<VehicleModel>[]),
+          ),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,

@@ -3,7 +3,19 @@ import '../domain/vehicle_model.dart';
 import 'gps_api_service.dart';
 
 abstract class VehicleRepository {
-  Future<List<VehicleModel>> getVehicles({TransportType? transportType});
+  Future<List<VehicleModel>> getVehicles({
+    TransportType? transportType,
+    String? lineId,
+  });
+
+  Future<List<VehicleModel>> getVehiclesForLine({
+    required String lineId,
+    required String lineCode,
+    required String lineName,
+    required TransportType transportType,
+    required List<List<double>> stationCoordinates,
+  });
+
   Future<VehicleModel?> getVehicleById(String id);
 }
 
@@ -14,8 +26,31 @@ class VehicleRepositoryImpl implements VehicleRepository {
       : _apiService = apiService;
 
   @override
-  Future<List<VehicleModel>> getVehicles({TransportType? transportType}) async {
-    return _apiService.fetchVehicles(transportType: transportType);
+  Future<List<VehicleModel>> getVehicles({
+    TransportType? transportType,
+    String? lineId,
+  }) async {
+    return _apiService.fetchVehicles(
+      transportType: transportType,
+      lineId: lineId,
+    );
+  }
+
+  @override
+  Future<List<VehicleModel>> getVehiclesForLine({
+    required String lineId,
+    required String lineCode,
+    required String lineName,
+    required TransportType transportType,
+    required List<List<double>> stationCoordinates,
+  }) async {
+    return _apiService.fetchVehiclesForLine(
+      lineId: lineId,
+      lineCode: lineCode,
+      lineName: lineName,
+      transportType: transportType,
+      stationCoordinates: stationCoordinates,
+    );
   }
 
   @override
@@ -28,4 +63,3 @@ class VehicleRepositoryImpl implements VehicleRepository {
     }
   }
 }
-

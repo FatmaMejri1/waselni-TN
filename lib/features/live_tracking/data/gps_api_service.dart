@@ -21,13 +21,19 @@ class GpsApiService {
 
   /// Fetch all active vehicles currently transmitting GPS telemetry.
   /// If [transportType] is specified, it filters the result at API level.
-  Future<List<VehicleModel>> fetchVehicles({TransportType? transportType}) async {
+  Future<List<VehicleModel>> fetchVehicles({
+    TransportType? transportType,
+    String? lineId,
+  }) async {
     // If a remote baseUrl is provided, make a real network GET request via Dio
     if (baseUrl != null && baseUrl!.isNotEmpty) {
       try {
         final queryParams = <String, dynamic>{};
         if (transportType != null) {
           queryParams['type'] = transportType.name;
+        }
+        if (lineId != null) {
+          queryParams['line_id'] = lineId;
         }
 
         final response = await _dio.get<List<dynamic>>(
@@ -46,7 +52,41 @@ class GpsApiService {
     }
 
     // Default: Realistic live GPS simulation on Grand Tunis transport network
-    return _simulateLiveFleet(transportType);
+    return _simulateLiveFleet(transportType: transportType, lineId: lineId);
+  }
+
+  /// Get live vehicles for a specific line.
+  /// If no pre-seeded vehicle exists, uses [stationCoordinates] to simulate movement.
+  Future<List<VehicleModel>> fetchVehiclesForLine({
+    required String lineId,
+    required String lineCode,
+    required String lineName,
+    required TransportType transportType,
+    required List<List<double>> stationCoordinates,
+  }) async {
+    final all = await fetchVehicles(transportType: transportType, lineId: lineId);
+    final lower = lineId.toLowerCase();
+    final lowerCode = lineCode.toLowerCase();
+
+    final matches = all.where((v) {
+      final vLineId = v.lineId.toLowerCase();
+      final vCode = v.lineCode.toLowerCase();
+      return vLineId == lower ||
+          vCode == lowerCode ||
+          lower.contains(vCode) ||
+          vLineId.contains(lower);
+    }).toList();
+
+    if (matches.isNotEmpty) return matches;
+
+    // Generate dynamic moving vehicle along this line's stations
+    return _getOrGenerateDynamicVehicle(
+      lineId: lineId,
+      lineCode: lineCode,
+      lineName: lineName,
+      transportType: transportType,
+      route: stationCoordinates,
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -156,10 +196,15 @@ class GpsApiService {
     ),
   ];
 
-  List<VehicleModel> _simulateLiveFleet(TransportType? transportType) {
+  static final Map<String, _SimulatedVehicleState> _dynamicFleet = {};
+
+  List<VehicleModel> _simulateLiveFleet({
+    TransportType? transportType,
+    String? lineId,
+  }) {
     final now = DateTime.now();
 
-    final vehicles = _fleet.map((state) {
+    var vehicles = _fleet.map((state) {
       state.advance();
       return VehicleModel(
         id: state.id,
@@ -169,7 +214,7 @@ class GpsApiService {
         transportType: state.transportType,
         latitude: state.currentLat,
         longitude: state.currentLng,
-        speed: state.speed + (math.Random().nextDouble() * 4 - 2), // small variation
+        speed: state.speed + (math.Random().nextDouble() * 4 - 2),
         bearing: state.bearing,
         lastUpdated: now,
         destination: state.destination,
@@ -178,10 +223,71 @@ class GpsApiService {
     }).toList();
 
     if (transportType != null) {
-      return vehicles.where((v) => v.transportType == transportType).toList();
+      vehicles = vehicles.where((v) => v.transportType == transportType).toList();
+    }
+
+    if (lineId != null) {
+      final lower = lineId.toLowerCase();
+      vehicles = vehicles
+          .where((v) =>
+              v.lineId.toLowerCase() == lower ||
+              v.lineCode.toLowerCase() == lower ||
+              lower.contains(v.lineCode.toLowerCase()))
+          .toList();
     }
 
     return vehicles;
+  }
+
+  List<VehicleModel> _getOrGenerateDynamicVehicle({
+    required String lineId,
+    required String lineCode,
+    required String lineName,
+    required TransportType transportType,
+    required List<List<double>> route,
+  }) {
+    final effectiveRoute = route.length >= 2
+        ? route
+        : const [
+            [36.8065, 10.1815],
+            [36.8188, 10.1795],
+            [36.8362, 10.1834],
+          ];
+
+    final state = _dynamicFleet.putIfAbsent(
+      lineId,
+      () => _SimulatedVehicleState(
+        id: '${transportType.name.toUpperCase()}-$lineCode-01',
+        lineId: lineId,
+        lineCode: lineCode,
+        lineName: lineName,
+        transportType: transportType,
+        route: effectiveRoute,
+        speed: 32.0,
+        destination: lineName.contains('➔')
+            ? lineName.split('➔').last.trim()
+            : 'Terminus',
+      ),
+    );
+
+    state.advance();
+    final now = DateTime.now();
+    return [
+      VehicleModel(
+        id: state.id,
+        lineId: state.lineId,
+        lineCode: state.lineCode,
+        lineName: state.lineName,
+        transportType: state.transportType,
+        latitude: state.currentLat,
+        longitude: state.currentLng,
+        speed: state.speed + (math.Random().nextDouble() * 3 - 1.5),
+        bearing: state.bearing,
+        lastUpdated: now,
+        destination: state.destination,
+        isCrowded: state.isCrowded,
+      ),
+    ];
   }
 }
 
@@ -261,4 +367,3 @@ class _SimulatedVehicleState {
     }
   }
 }
-

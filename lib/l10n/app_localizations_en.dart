@@ -411,4 +411,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String hoursAgo(int count) {
     return '$count h ago';
   }
+
+  @override
+  String get liveMapTab => 'Live Map';
+
+  @override
+  String get stationsTab => 'Stations';
+
+  @override
+  String get schedulesTab => 'Schedules';
+
+  @override
+  String get noVehiclesOnLine =>
+      'No vehicles currently operating on this line.';
 }

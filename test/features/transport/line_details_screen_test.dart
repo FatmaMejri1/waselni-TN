@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:waselni/core/constants/firestore_paths.dart';
 import 'package:waselni/core/providers/auth_provider.dart';
+import 'package:waselni/core/providers/live_tracking_provider.dart';
 import 'package:waselni/core/router/app_router.dart';
+import 'package:waselni/features/live_tracking/domain/vehicle_model.dart';
 import 'package:waselni/features/schedules/domain/schedule_model.dart';
 import 'package:waselni/features/schedules/domain/schedule_source.dart';
 import 'package:waselni/features/schedules/domain/schedule_status.dart';
@@ -69,7 +71,12 @@ void main() {
   Future<void> pumpScreen(WidgetTester tester, Widget child) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [firestoreProvider.overrideWithValue(fakeFirestore)],
+        overrides: [
+          firestoreProvider.overrideWithValue(fakeFirestore),
+          lineLiveVehiclesProvider.overrideWith(
+            (ref, param) => Stream.value(<VehicleModel>[]),
+          ),
+        ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -84,7 +91,7 @@ void main() {
   }
 
   group('LineDetailsScreen', () {
-    testWidgets('displays line info, served stations and schedules', (
+    testWidgets('displays line info, live map tab, served stations and schedules', (
       tester,
     ) async {
       await fakeFirestore
@@ -102,14 +109,26 @@ void main() {
 
       await pumpScreen(tester, LineDetailsScreen(line: testLine));
 
+      // Header Banner
       expect(find.text('Ligne 1 Principale'), findsWidgets);
       expect(find.text('Bus • L1'), findsOneWidget);
       expect(find.text('Liaison centre-ville'), findsOneWidget);
       expect(find.text('Active'), findsOneWidget);
 
+      // Tabs presence
+      expect(find.text('Carte en direct'), findsOneWidget);
+      expect(find.text('Stations'), findsOneWidget);
+      expect(find.text('Horaires'), findsOneWidget);
+
+      // Switch to Stations tab
+      await tester.tap(find.text('Stations'));
+      await tester.pumpAndSettle();
       expect(find.text('Station Centrale'), findsOneWidget);
       expect(find.text('Station Nord'), findsOneWidget);
 
+      // Switch to Schedules tab
+      await tester.tap(find.text('Horaires'));
+      await tester.pumpAndSettle();
       expect(find.textContaining('07:15'), findsOneWidget);
     });
 

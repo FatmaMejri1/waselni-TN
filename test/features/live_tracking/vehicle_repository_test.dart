@@ -8,6 +8,10 @@ import 'package:waselni/features/transport/domain/transport_type.dart';
 class _MockGpsApiService extends Mock implements GpsApiService {}
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(TransportType.bus);
+  });
+
   group('VehicleRepositoryImpl', () {
     late _MockGpsApiService mockApi;
     late VehicleRepositoryImpl repo;
@@ -32,19 +36,44 @@ void main() {
     });
 
     test('getVehicles delegates to GpsApiService', () async {
-      when(() => mockApi.fetchVehicles(transportType: any(named: 'transportType')))
-          .thenAnswer((_) async => [testVehicle]);
+      when(() => mockApi.fetchVehicles(
+            transportType: any(named: 'transportType'),
+            lineId: any(named: 'lineId'),
+          )).thenAnswer((_) async => [testVehicle]);
 
       final result = await repo.getVehicles();
 
       expect(result.length, 1);
       expect(result.first.id, 'BUS-1');
-      verify(() => mockApi.fetchVehicles(transportType: null)).called(1);
+      verify(() => mockApi.fetchVehicles(transportType: null, lineId: null)).called(1);
+    });
+
+    test('getVehiclesForLine delegates to GpsApiService', () async {
+      when(() => mockApi.fetchVehiclesForLine(
+            lineId: any(named: 'lineId'),
+            lineCode: any(named: 'lineCode'),
+            lineName: any(named: 'lineName'),
+            transportType: any(named: 'transportType'),
+            stationCoordinates: any(named: 'stationCoordinates'),
+          )).thenAnswer((_) async => [testVehicle]);
+
+      final result = await repo.getVehiclesForLine(
+        lineId: 'l1',
+        lineCode: '1',
+        lineName: 'Line 1',
+        transportType: TransportType.bus,
+        stationCoordinates: [],
+      );
+
+      expect(result.length, 1);
+      expect(result.first.id, 'BUS-1');
     });
 
     test('getVehicleById returns matching vehicle', () async {
-      when(() => mockApi.fetchVehicles())
-          .thenAnswer((_) async => [testVehicle]);
+      when(() => mockApi.fetchVehicles(
+            transportType: any(named: 'transportType'),
+            lineId: any(named: 'lineId'),
+          )).thenAnswer((_) async => [testVehicle]);
 
       final found = await repo.getVehicleById('BUS-1');
       expect(found, isNotNull);
@@ -55,4 +84,3 @@ void main() {
     });
   });
 }
-

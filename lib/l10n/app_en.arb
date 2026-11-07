@@ -172,5 +172,9 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "liveMapTab": "Live Map",
+  "stationsTab": "Stations",
+  "schedulesTab": "Schedules",
+  "noVehiclesOnLine": "No vehicles currently operating on this line."
 }

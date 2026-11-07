@@ -1,30 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/favorite_provider.dart';
+import '../../../core/providers/live_tracking_provider.dart';
 import '../../../core/providers/schedule_provider.dart';
 import '../../../core/providers/transport_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../favorites/domain/favorite_type.dart';
+import '../../live_tracking/domain/vehicle_model.dart';
+import '../../live_tracking/presentation/widgets/vehicle_info_sheet.dart';
+import '../../live_tracking/presentation/widgets/vehicle_marker.dart';
 import '../domain/line_model.dart';
+import '../domain/station_model.dart';
 import '../domain/transport_type.dart';
 
-class LineDetailsScreen extends ConsumerWidget {
+class LineDetailsScreen extends ConsumerStatefulWidget {
   const LineDetailsScreen({super.key, required this.line});
 
   final LineModel line;
 
-  IconData get _transportIcon => switch (line.transportType) {
-    TransportType.bus => Icons.directions_bus,
-    TransportType.metro => Icons.subway,
-    TransportType.train => Icons.train,
-    TransportType.tgm => Icons.directions_railway,
-    TransportType.other => Icons.commute,
-  };
+  @override
+  ConsumerState<LineDetailsScreen> createState() => _LineDetailsScreenState();
+}
+
+class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
+  VehicleModel? _selectedVehicle;
+
+  IconData get _transportIcon => switch (widget.line.transportType) {
+        TransportType.bus => Icons.directions_bus,
+        TransportType.metro => Icons.subway,
+        TransportType.train => Icons.train,
+        TransportType.tgm => Icons.directions_railway,
+        TransportType.other => Icons.commute,
+      };
+
+  Color get _transportColor => switch (widget.line.transportType) {
+        TransportType.bus => Colors.blue.shade700,
+        TransportType.metro => Colors.green.shade700,
+        TransportType.train => Colors.purple.shade700,
+        TransportType.tgm => Colors.amber.shade800,
+        TransportType.other => Colors.blueGrey.shade700,
+      };
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -32,248 +54,495 @@ class LineDetailsScreen extends ConsumerWidget {
     final stationsAsync = ref.watch(stationsProvider);
     final schedulesAsync = ref.watch(approvedSchedulesProvider);
     final favoritesAsync = ref.watch(userFavoritesProvider);
-    final isFav =
-        favoritesAsync.asData?.value.any(
-          (f) => f.targetId == line.id && f.type.name == 'line',
+    final isFav = favoritesAsync.asData?.value.any(
+          (f) => f.targetId == widget.line.id && f.type.name == 'line',
         ) ??
         false;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(line.name),
-        actions: [
-          IconButton(
-            icon: Icon(
-              isFav ? Icons.favorite : Icons.favorite_border,
-              color: isFav ? Colors.red : null,
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.line.name),
+          actions: [
+            IconButton(
+              icon: Icon(
+                isFav ? Icons.favorite : Icons.favorite_border,
+                color: isFav ? Colors.red : null,
+              ),
+              tooltip: isFav ? l10n.removedFromFavorites : l10n.addedToFavorites,
+              onPressed: () {
+                final authState = ref.read(authStateProvider);
+                final userId = authState.asData?.value?.uid;
+                if (userId == null) return;
+                if (isFav) {
+                  ref.read(favoriteServiceProvider).removeFavorite(
+                        userId: userId,
+                        targetId: widget.line.id,
+                        type: FavoriteType.line,
+                      );
+                } else {
+                  ref.read(favoriteServiceProvider).addFavorite(
+                        userId: userId,
+                        targetId: widget.line.id,
+                        type: FavoriteType.line,
+                      );
+                }
+              },
             ),
-            tooltip: isFav ? l10n.removedFromFavorites : l10n.addedToFavorites,
-            onPressed: () {
-              final authState = ref.read(authStateProvider);
-              final userId = authState.asData?.value?.uid;
-              if (userId == null) return;
-              if (isFav) {
-                ref
-                    .read(favoriteServiceProvider)
-                    .removeFavorite(
-                      userId: userId,
-                      targetId: line.id,
-                      type: FavoriteType.line,
-                    );
-              } else {
-                ref
-                    .read(favoriteServiceProvider)
-                    .addFavorite(
-                      userId: userId,
-                      targetId: line.id,
-                      type: FavoriteType.line,
-                    );
-              }
-            },
+          ],
+          bottom: TabBar(
+            indicatorColor: colorScheme.primary,
+            labelColor: colorScheme.primary,
+            unselectedLabelColor: colorScheme.onSurfaceVariant,
+            tabs: [
+              Tab(
+                icon: const Icon(Icons.navigation_rounded),
+                text: l10n.liveMapTab,
+              ),
+              Tab(
+                icon: const Icon(Icons.location_on_rounded),
+                text: l10n.stationsTab,
+              ),
+              Tab(
+                icon: const Icon(Icons.access_time_rounded),
+                text: l10n.schedulesTab,
+              ),
+            ],
           ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          // Header Card
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        ),
+        body: Column(
+          children: [
+            // Compact Line Header Banner
+            _buildHeaderBanner(context, l10n),
+
+            // Tabs Content
+            Expanded(
+              child: TabBarView(
                 children: [
-                  Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 28,
-                        backgroundColor: colorScheme.primaryContainer,
-                        child: Icon(
-                          _transportIcon,
-                          color: colorScheme.onPrimaryContainer,
-                          size: 28,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              line.name,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${line.transportType.displayName} • ${line.code}',
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Chip(
-                        label: Text(
-                          line.isActive
-                              ? l10n.activeStatus
-                              : l10n.inactiveStatus,
-                          style: TextStyle(
-                            color: line.isActive
-                                ? Colors.green.shade800
-                                : Colors.red.shade800,
-                          ),
-                        ),
-                        backgroundColor: line.isActive
-                            ? Colors.green.shade50
-                            : Colors.red.shade50,
-                      ),
-                    ],
-                  ),
-                  if (line.description.isNotEmpty) ...[
-                    const Divider(height: 24),
-                    Text(line.description, style: theme.textTheme.bodyMedium),
-                  ],
+                  // Tab 1: Live Interactive GPS Map for this line
+                  _buildLiveMapTab(context, stationsAsync),
+
+                  // Tab 2: Stations List
+                  _buildStationsTab(context, l10n, stationsAsync),
+
+                  // Tab 3: Schedules List
+                  _buildSchedulesTab(context, l10n, schedulesAsync),
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
 
-          // Stations Section
-          Text(
-            l10n.stationsOnLine,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+  Widget _buildHeaderBanner(BuildContext context, AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
+        border: Border(
+          bottom: BorderSide(
+            color: colorScheme.outlineVariant.withValues(alpha: 0.5),
           ),
-          const SizedBox(height: 8),
-          if (line.stationIds.isEmpty)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  l10n.noStationsOnLine,
-                  style: theme.textTheme.bodyMedium?.copyWith(
+        ),
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 20,
+            backgroundColor: _transportColor.withValues(alpha: 0.15),
+            child: Icon(_transportIcon, color: _transportColor, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        widget.line.name,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: _transportColor,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        widget.line.code,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${widget.line.transportType.displayName} • ${widget.line.code}',
+                  style: theme.textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
-              ),
-            )
-          else
-            stationsAsync.when(
-              loading: () => const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: CircularProgressIndicator(),
-                ),
-              ),
-              error: (_, _) => Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(l10n.stationsLoadError),
-                ),
-              ),
-              data: (stations) {
-                final stationMap = {for (final s in stations) s.id: s};
-
-                return Card(
-                  child: ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: line.stationIds.length,
-                    separatorBuilder: (_, _) => const Divider(height: 1),
-                    itemBuilder: (context, index) {
-                      final stationId = line.stationIds[index];
-                      final station = stationMap[stationId];
-                      final title = station?.name ?? stationId;
-
-                      return ListTile(
-                        leading: CircleAvatar(
-                          radius: 14,
-                          child: Text(
-                            '${index + 1}',
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                        title: Text(title),
-                        subtitle: station != null
-                            ? Text('${station.latitude}, ${station.longitude}')
-                            : null,
-                      );
-                    },
+                if (widget.line.description.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    widget.line.description,
+                    style: theme.textTheme.bodySmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                );
-              },
-            ),
-          const SizedBox(height: 20),
-
-          // Schedules Section
-          Text(
-            l10n.transportSchedules,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
+                ],
+              ],
             ),
           ),
-          const SizedBox(height: 8),
-          schedulesAsync.when(
-            loading: () => const Center(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: CircularProgressIndicator(),
+          const SizedBox(width: 8),
+          Chip(
+            visualDensity: VisualDensity.compact,
+            label: Text(
+              widget.line.isActive ? l10n.activeStatus : l10n.inactiveStatus,
+              style: TextStyle(
+                fontSize: 11,
+                color: widget.line.isActive
+                    ? Colors.green.shade800
+                    : Colors.red.shade800,
               ),
             ),
-            error: (_, _) => Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(l10n.scheduleLoadError),
-              ),
-            ),
-            data: (allSchedules) {
-              final lineSchedules = allSchedules
-                  .where((s) => s.lineId == line.id)
-                  .toList();
-
-              if (lineSchedules.isEmpty) {
-                return Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      l10n.noSchedulesAvailable,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
-                );
-              }
-
-              return Card(
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: lineSchedules.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (context, index) {
-                    final schedule = lineSchedules[index];
-                    return ListTile(
-                      leading: const Icon(Icons.access_time),
-                      title: Text(
-                        '${l10n.departureTime}: ${schedule.departureTime}',
-                      ),
-                      subtitle: Text(
-                        '${l10n.operatingDays}: ${schedule.days.join(', ')}',
-                      ),
-                    );
-                  },
-                ),
-              );
-            },
+            backgroundColor: widget.line.isActive
+                ? Colors.green.shade50
+                : Colors.red.shade50,
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildLiveMapTab(
+    BuildContext context,
+    AsyncValue<List<StationModel>> stationsAsync,
+  ) {
+    return stationsAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => Center(child: Text('Erreur : $e')),
+      data: (stations) {
+        final stationMap = {for (final s in stations) s.id: s};
+        final lineStations = widget.line.stationIds
+            .map((id) => stationMap[id])
+            .whereType<StationModel>()
+            .toList();
+
+        final stationCoordinates = lineStations
+            .where((s) => s.latitude != 0 && s.longitude != 0)
+            .map((s) => [s.latitude, s.longitude])
+            .toList();
+
+        final points = stationCoordinates
+            .map((coords) => LatLng(coords[0], coords[1]))
+            .toList();
+
+        final initialCenter = points.isNotEmpty
+            ? points[points.length ~/ 2]
+            : const LatLng(36.8065, 10.1815);
+
+        final vehiclesAsync = ref.watch(
+          lineLiveVehiclesProvider(LineVehiclesParam(
+            lineId: widget.line.id,
+            lineCode: widget.line.code,
+            lineName: widget.line.name,
+            transportType: widget.line.transportType,
+            stationCoordinates: stationCoordinates,
+          )),
+        );
+
+        final vehicles = vehiclesAsync.value ?? [];
+
+        return Stack(
+          children: [
+            FlutterMap(
+              options: MapOptions(
+                initialCenter: initialCenter,
+                initialZoom: 13.0,
+                minZoom: 7,
+                maxZoom: 18,
+                onTap: (_, __) {
+                  if (_selectedVehicle != null) {
+                    setState(() => _selectedVehicle = null);
+                  }
+                },
+              ),
+              children: [
+                TileLayer(
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.waselni.app',
+                  maxZoom: 19,
+                ),
+
+                // Line Route Polyline
+                if (points.length >= 2)
+                  PolylineLayer(
+                    polylines: [
+                      Polyline(
+                        points: points,
+                        strokeWidth: 4.5,
+                        color: _transportColor,
+                      ),
+                    ],
+                  ),
+
+                // Station markers on this line
+                MarkerLayer(
+                  markers: lineStations.asMap().entries.map((entry) {
+                    final idx = entry.key + 1;
+                    final st = entry.value;
+                    return Marker(
+                      point: LatLng(st.latitude, st.longitude),
+                      width: 28,
+                      height: 28,
+                      child: Tooltip(
+                        message: '$idx. ${st.name}',
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: _transportColor, width: 2.5),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.2),
+                                blurRadius: 4,
+                              ),
+                            ],
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '$idx',
+                            style: TextStyle(
+                              color: _transportColor,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+
+                // Real-time Vehicle Markers on this line
+                MarkerLayer(
+                  markers: vehicles.map((vehicle) {
+                    final isSelected = _selectedVehicle?.id == vehicle.id;
+                    return Marker(
+                      point: LatLng(vehicle.latitude, vehicle.longitude),
+                      width: 56,
+                      height: 72,
+                      child: VehicleMarker(
+                        vehicle: vehicle,
+                        isSelected: isSelected,
+                        onTap: () {
+                          setState(() => _selectedVehicle = vehicle);
+                        },
+                      ),
+                    );
+                  }).toList(),
+                ),
+
+                const RichAttributionWidget(
+                  attributions: [
+                    TextSourceAttribution('OpenStreetMap contributors'),
+                  ],
+                ),
+              ],
+            ),
+
+            // Top Status Badge
+            Positioned(
+              top: 12,
+              left: 12,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.15),
+                      blurRadius: 6,
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: vehicles.isNotEmpty ? Colors.green : Colors.orange,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      vehicles.isNotEmpty
+                          ? '${vehicles.length} en direct sur ${widget.line.code}'
+                          : 'Recherche GPS en cours...',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // Interactive Bottom Sheet when vehicle tapped
+            if (_selectedVehicle != null)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: VehicleInfoSheet(
+                  vehicle: _selectedVehicle!,
+                  onClose: () {
+                    setState(() => _selectedVehicle = null);
+                  },
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildStationsTab(
+    BuildContext context,
+    AppLocalizations l10n,
+    AsyncValue<List<StationModel>> stationsAsync,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    if (widget.line.stationIds.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            l10n.noStationsOnLine,
+            style: TextStyle(color: colorScheme.onSurfaceVariant),
+          ),
+        ),
+      );
+    }
+
+    return stationsAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, _) => Center(child: Text(l10n.stationsLoadError)),
+      data: (stations) {
+        final stationMap = {for (final s in stations) s.id: s};
+
+        return ListView.separated(
+          padding: const EdgeInsets.all(16),
+          itemCount: widget.line.stationIds.length,
+          separatorBuilder: (_, _) => const Divider(height: 1),
+          itemBuilder: (context, index) {
+            final stationId = widget.line.stationIds[index];
+            final station = stationMap[stationId];
+            final title = station?.name ?? stationId;
+
+            return ListTile(
+              leading: CircleAvatar(
+                radius: 14,
+                backgroundColor: _transportColor.withValues(alpha: 0.15),
+                child: Text(
+                  '${index + 1}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: _transportColor,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+              subtitle: station != null
+                  ? Text('${station.latitude}, ${station.longitude}')
+                  : null,
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildSchedulesTab(
+    BuildContext context,
+    AppLocalizations l10n,
+    AsyncValue<List<dynamic>> schedulesAsync,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return schedulesAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, _) => Center(child: Text(l10n.scheduleLoadError)),
+      data: (allSchedules) {
+        final lineSchedules =
+            allSchedules.where((s) => s.lineId == widget.line.id).toList();
+
+        if (lineSchedules.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                l10n.noSchedulesAvailable,
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
+              ),
+            ),
+          );
+        }
+
+        return ListView.separated(
+          padding: const EdgeInsets.all(16),
+          itemCount: lineSchedules.length,
+          separatorBuilder: (_, _) => const Divider(height: 1),
+          itemBuilder: (context, index) {
+            final schedule = lineSchedules[index];
+            return Card(
+              elevation: 0.5,
+              margin: const EdgeInsets.symmetric(vertical: 4),
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: colorScheme.primaryContainer,
+                  child: Icon(Icons.access_time, color: colorScheme.onPrimaryContainer),
+                ),
+                title: Text(
+                  '${l10n.departureTime}: ${schedule.departureTime}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: Text(
+                  '${l10n.operatingDays}: ${schedule.days.join(', ')}',
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

@@ -67,3 +67,57 @@ final liveVehiclesProvider = StreamProvider.autoDispose<List<VehicleModel>>((ref
     }
   }
 });
+
+/// Parameter class to request live vehicles for a specific transport line.
+class LineVehiclesParam {
+  final String lineId;
+  final String lineCode;
+  final String lineName;
+  final TransportType transportType;
+  final List<List<double>> stationCoordinates;
+
+  const LineVehiclesParam({
+    required this.lineId,
+    required this.lineCode,
+    required this.lineName,
+    required this.transportType,
+    this.stationCoordinates = const [],
+  });
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LineVehiclesParam &&
+          runtimeType == other.runtimeType &&
+          lineId == other.lineId;
+
+  @override
+  int get hashCode => lineId.hashCode;
+}
+
+/// Real-time stream of vehicles dedicated to a single line, polling every 10s.
+final lineLiveVehiclesProvider =
+    StreamProvider.autoDispose.family<List<VehicleModel>, LineVehiclesParam>((ref, param) async* {
+  final repository = ref.watch(vehicleRepositoryProvider);
+
+  Future<List<VehicleModel>> fetch() async {
+    try {
+      return await repository.getVehiclesForLine(
+        lineId: param.lineId,
+        lineCode: param.lineCode,
+        lineName: param.lineName,
+        transportType: param.transportType,
+        stationCoordinates: param.stationCoordinates,
+      );
+    } catch (_) {
+      return [];
+    }
+  }
+
+  yield await fetch();
+
+  final timer = Stream.periodic(const Duration(seconds: 10));
+  await for (final _ in timer) {
+    yield await fetch();
+  }
+});

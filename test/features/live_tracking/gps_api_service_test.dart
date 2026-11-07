@@ -126,6 +126,23 @@ void main() {
       expect(metros, isNotEmpty);
       expect(metros.every((v) => v.transportType == TransportType.metro), isTrue);
     });
+
+    test('fetchVehiclesForLine returns vehicles matching line or generates dynamic vehicle', () async {
+      final service = GpsApiService();
+      final vehicles = await service.fetchVehiclesForLine(
+        lineId: 'custom_line_x',
+        lineCode: 'X1',
+        lineName: 'Station A ➔ Station B',
+        transportType: TransportType.bus,
+        stationCoordinates: [
+          [36.80, 10.18],
+          [36.82, 10.19],
+        ],
+      );
+
+      expect(vehicles, isNotEmpty);
+      expect(vehicles.first.lineId, 'custom_line_x');
+      expect(vehicles.first.lineCode, 'X1');
+    });
   });
 }
-

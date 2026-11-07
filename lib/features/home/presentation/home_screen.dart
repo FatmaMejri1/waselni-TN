@@ -322,11 +322,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
         const SizedBox(height: 28),
-        // Live GPS Transport Tracking Banner
-        _MapBanner(
-          onTap: () => Navigator.of(context).pushNamed(Routes.liveTracking),
-        ),
-        const SizedBox(height: 28),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -417,66 +412,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           }).toList(),
         );
       },
-    );
-  }
-}
-
-class _MapBanner extends StatelessWidget {
-  const _MapBanner({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Material(
-      color: colors.secondaryContainer,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: colors.secondary.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.navigation_rounded,
-                  color: colors.secondary,
-                  size: 28,
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'GPS & Navigation en direct',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                    ),
-                    Text(
-                      'Suivez les bus, métros et trains en temps réel sur la carte',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: colors.onSecondaryContainer
-                                .withValues(alpha: 0.7),
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right, color: colors.secondary),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

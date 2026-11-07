@@ -416,4 +416,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String hoursAgo(int count) {
     return 'Il y a $count h';
   }
+
+  @override
+  String get liveMapTab => 'Carte en direct';
+
+  @override
+  String get stationsTab => 'Stations';
+
+  @override
+  String get schedulesTab => 'Horaires';
+
+  @override
+  String get noVehiclesOnLine =>
+      'Aucun véhicule en circulation sur cette ligne actuellement.';
 }

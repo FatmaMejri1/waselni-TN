@@ -843,6 +843,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} h ago'**
   String hoursAgo(int count);
+
+  /// No description provided for @liveMapTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Map'**
+  String get liveMapTab;
+
+  /// No description provided for @stationsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations'**
+  String get stationsTab;
+
+  /// No description provided for @schedulesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules'**
+  String get schedulesTab;
+
+  /// No description provided for @noVehiclesOnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicles currently operating on this line.'**
+  String get noVehiclesOnLine;
 }
 
 class _AppLocalizationsDelegate

@@ -111,5 +111,47 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets('filters lines using search bar', (tester) async {
+      final now = DateTime(2026, 10, 31);
+      final line1 = LineModel(
+        id: 'bus-1',
+        name: 'Tunis - Ariana',
+        code: '102',
+        transportType: TransportType.bus,
+        createdAt: now,
+        updatedAt: now,
+      );
+      final line2 = LineModel(
+        id: 'bus-2',
+        name: 'Passage - Manouba',
+        code: '35',
+        transportType: TransportType.bus,
+        createdAt: now,
+        updatedAt: now,
+      );
+
+      await fakeFirestore.collection('lines').doc(line1.id).set(line1.toMap());
+      await fakeFirestore.collection('lines').doc(line2.id).set(line2.toMap());
+
+      await pumpTransportScreen(tester, transportType: TransportType.bus);
+
+      expect(find.text('Tunis - Ariana'), findsOneWidget);
+      expect(find.text('Passage - Manouba'), findsOneWidget);
+
+      // Search by code "102"
+      await tester.enterText(find.byType(TextField), '102');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Tunis - Ariana'), findsOneWidget);
+      expect(find.text('Passage - Manouba'), findsNothing);
+
+      // Search by non-existent query
+      await tester.enterText(find.byType(TextField), 'xyz');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Aucun résultat pour « xyz »'), findsOneWidget);
+      expect(find.text('Tunis - Ariana'), findsNothing);
+    });
   });
 }

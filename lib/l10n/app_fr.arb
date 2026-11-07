@@ -198,5 +198,14 @@
       "minutes": { "type": "int" },
       "time": { "type": "String" }
     }
-  }
+  },
+  "searchLinesHint": "Rechercher une ligne (nom, code)...",
+  "searchStationsHint": "Rechercher une station...",
+  "noSearchResults": "Aucun résultat pour « {query} »",
+  "@noSearchResults": {
+    "placeholders": {
+      "query": { "type": "String" }
+    }
+  },
+  "clearSearch": "Effacer la recherche"
 }

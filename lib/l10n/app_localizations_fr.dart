@@ -456,4 +456,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String incomingVehicleEta(int minutes, String time) {
     return 'Dans ~$minutes min ($time)';
   }
+
+  @override
+  String get searchLinesHint => 'Rechercher une ligne (nom, code)...';
+
+  @override
+  String get searchStationsHint => 'Rechercher une station...';
+
+  @override
+  String noSearchResults(String query) {
+    return 'Aucun résultat pour « $query »';
+  }
+
+  @override
+  String get clearSearch => 'Effacer la recherche';
 }

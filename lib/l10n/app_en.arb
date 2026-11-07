@@ -199,5 +199,14 @@
       "minutes": { "type": "int" },
       "time": { "type": "String" }
     }
-  }
+  },
+  "searchLinesHint": "Search lines (name, code)...",
+  "searchStationsHint": "Search stations...",
+  "noSearchResults": "No results found for \"{query}\"",
+  "@noSearchResults": {
+    "placeholders": {
+      "query": { "type": "String" }
+    }
+  },
+  "clearSearch": "Clear search"
 }

@@ -86,5 +86,53 @@ void main() {
       expect(find.text('Inactive Station'), findsNothing);
       expect(find.text('Aucune station disponible.'), findsOneWidget);
     });
+
+    testWidgets('filters stations using search bar', (tester) async {
+      final now = DateTime(2026, 10, 31);
+      final station1 = StationModel(
+        id: 'st-1',
+        name: 'Passage',
+        latitude: 36.80,
+        longitude: 10.18,
+        createdAt: now,
+        updatedAt: now,
+      );
+      final station2 = StationModel(
+        id: 'st-2',
+        name: 'Barcelone',
+        latitude: 36.79,
+        longitude: 10.18,
+        createdAt: now,
+        updatedAt: now,
+      );
+
+      await fakeFirestore
+          .collection('stations')
+          .doc(station1.id)
+          .set(station1.toMap());
+      await fakeFirestore
+          .collection('stations')
+          .doc(station2.id)
+          .set(station2.toMap());
+
+      await pumpTransportStationsScreen(tester);
+
+      expect(find.text('Passage'), findsOneWidget);
+      expect(find.text('Barcelone'), findsOneWidget);
+
+      // Search by "Pass"
+      await tester.enterText(find.byType(TextField), 'Pass');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Passage'), findsOneWidget);
+      expect(find.text('Barcelone'), findsNothing);
+
+      // Clear search
+      await tester.tap(find.byIcon(Icons.clear));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Passage'), findsOneWidget);
+      expect(find.text('Barcelone'), findsOneWidget);
+    });
   });
 }

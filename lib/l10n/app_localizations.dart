@@ -909,6 +909,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In ~{minutes} min ({time})'**
   String incomingVehicleEta(int minutes, String time);
+
+  /// No description provided for @searchLinesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search lines (name, code)...'**
+  String get searchLinesHint;
+
+  /// No description provided for @searchStationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stations...'**
+  String get searchStationsHint;
+
+  /// No description provided for @noSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found for \"{query}\"'**
+  String noSearchResults(String query);
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
 }
 
 class _AppLocalizationsDelegate

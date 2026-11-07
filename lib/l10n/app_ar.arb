@@ -192,5 +192,14 @@
       "minutes": { "type": "int" },
       "time": { "type": "String" }
     }
-  }
+  },
+  "searchLinesHint": "ابحث عن خط (الاسم، الرمز)...",
+  "searchStationsHint": "ابحث عن محطة...",
+  "noSearchResults": "لا توجد نتائج لـ \"{query}\"",
+  "@noSearchResults": {
+    "placeholders": {
+      "query": { "type": "String" }
+    }
+  },
+  "clearSearch": "مسح البحث"
 }

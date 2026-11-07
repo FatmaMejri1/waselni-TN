@@ -169,5 +169,28 @@
   "liveMapTab": "الخريطة المباشرة",
   "stationsTab": "المحطات",
   "schedulesTab": "المواعيد",
-  "noVehiclesOnLine": "لا توجد مركبات تعمل على هذا الخط حالياً."
+  "noVehiclesOnLine": "لا توجد مركبات تعمل على هذا الخط حالياً.",
+  "etaArrivingIn": "يصل خلال ~{minutes} د",
+  "@etaArrivingIn": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "etaAtStop": "عند المحطة",
+  "nextStop": "المحطة القادمة",
+  "estimatedArrival": "الوصول المتوقع عند {time}",
+  "@estimatedArrival": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "remainingWaitTime": "الوقت المتبقي للوصول",
+  "stopPassed": "تمت المغادرة",
+  "incomingVehicleEta": "خلال ~{minutes} د ({time})",
+  "@incomingVehicleEta": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "time": { "type": "String" }
+    }
+  }
 }

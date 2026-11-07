@@ -867,6 +867,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No vehicles currently operating on this line.'**
   String get noVehiclesOnLine;
+
+  /// No description provided for @etaArrivingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Arriving in ~{minutes} min'**
+  String etaArrivingIn(int minutes);
+
+  /// No description provided for @etaAtStop.
+  ///
+  /// In en, this message translates to:
+  /// **'At station'**
+  String get etaAtStop;
+
+  /// No description provided for @nextStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop'**
+  String get nextStop;
+
+  /// No description provided for @estimatedArrival.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated arrival at {time}'**
+  String estimatedArrival(String time);
+
+  /// No description provided for @remainingWaitTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining wait time'**
+  String get remainingWaitTime;
+
+  /// No description provided for @stopPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Already departed'**
+  String get stopPassed;
+
+  /// No description provided for @incomingVehicleEta.
+  ///
+  /// In en, this message translates to:
+  /// **'In ~{minutes} min ({time})'**
+  String incomingVehicleEta(int minutes, String time);
 }
 
 class _AppLocalizationsDelegate

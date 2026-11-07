@@ -56,7 +56,7 @@ class VehicleMarker extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Badge with line code
+          // Badge with line code and optional ETA
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
@@ -71,12 +71,40 @@ class VehicleMarker extends StatelessWidget {
                 ),
               ],
             ),
-            child: Text(
-              vehicle.lineCode,
-              style: TextStyle(
-                color: color,
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    vehicle.lineCode,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (vehicle.etaMinutes != null) ...[
+                    Text(
+                      ' • ',
+                      style: TextStyle(
+                        color: Colors.grey.shade400,
+                        fontSize: 9,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      vehicle.formattedRemainingTime ?? '',
+                      style: TextStyle(
+                        color: vehicle.etaMinutes! <= 2
+                            ? Colors.green.shade700
+                            : color,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
           ),

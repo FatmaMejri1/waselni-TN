@@ -175,5 +175,28 @@
   "liveMapTab": "Carte en direct",
   "stationsTab": "Stations",
   "schedulesTab": "Horaires",
-  "noVehiclesOnLine": "Aucun véhicule en circulation sur cette ligne actuellement."
+  "noVehiclesOnLine": "Aucun véhicule en circulation sur cette ligne actuellement.",
+  "etaArrivingIn": "Arrive dans ~{minutes} min",
+  "@etaArrivingIn": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "etaAtStop": "À l'arrêt",
+  "nextStop": "Prochain arrêt",
+  "estimatedArrival": "Arrivée prévue à {time}",
+  "@estimatedArrival": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "remainingWaitTime": "Temps d'attente restant",
+  "stopPassed": "Déjà desservi",
+  "incomingVehicleEta": "Dans ~{minutes} min ({time})",
+  "@incomingVehicleEta": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "time": { "type": "String" }
+    }
+  }
 }

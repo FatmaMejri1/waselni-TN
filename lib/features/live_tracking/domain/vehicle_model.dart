@@ -14,6 +14,10 @@ class VehicleModel {
   final DateTime lastUpdated;
   final String destination;
   final bool isCrowded;
+  final String? nextStationName;
+  final int? etaMinutes;
+  final DateTime? estimatedArrivalTime;
+  final double? distanceToNextMeters;
 
   const VehicleModel({
     required this.id,
@@ -28,7 +32,26 @@ class VehicleModel {
     required this.lastUpdated,
     required this.destination,
     this.isCrowded = false,
+    this.nextStationName,
+    this.etaMinutes,
+    this.estimatedArrivalTime,
+    this.distanceToNextMeters,
   });
+
+  /// Formatted arrival time like "12:08".
+  String? get formattedArrivalTime {
+    if (estimatedArrivalTime == null) return null;
+    final h = estimatedArrivalTime!.hour.toString().padLeft(2, '0');
+    final m = estimatedArrivalTime!.minute.toString().padLeft(2, '0');
+    return '$h:$m';
+  }
+
+  /// Formatted remaining countdown like "~3 min" or "À l'arrêt".
+  String? get formattedRemainingTime {
+    if (etaMinutes == null) return null;
+    if (etaMinutes! <= 0) return 'À l\'arrêt';
+    return '~$etaMinutes min';
+  }
 
   /// True if GPS data was updated in the last 60 seconds.
   bool get isFresh {
@@ -53,6 +76,11 @@ class VehicleModel {
       'lastUpdated': lastUpdated.toIso8601String(),
       'destination': destination,
       'isCrowded': isCrowded,
+      if (nextStationName != null) 'nextStationName': nextStationName,
+      if (etaMinutes != null) 'etaMinutes': etaMinutes,
+      if (estimatedArrivalTime != null)
+        'estimatedArrivalTime': estimatedArrivalTime!.toIso8601String(),
+      if (distanceToNextMeters != null) 'distanceToNextMeters': distanceToNextMeters,
     };
   }
 
@@ -68,6 +96,9 @@ class VehicleModel {
         ? DateTime.tryParse(rawDate) ?? DateTime.now()
         : DateTime.now();
 
+    final rawEtaTime = map['estimatedArrivalTime'];
+    final etaTime = rawEtaTime is String ? DateTime.tryParse(rawEtaTime) : null;
+
     return VehicleModel(
       id: map['id']?.toString() ?? '',
       lineId: map['lineId']?.toString() ?? '',
@@ -81,6 +112,10 @@ class VehicleModel {
       lastUpdated: date,
       destination: map['destination']?.toString() ?? '',
       isCrowded: map['isCrowded'] as bool? ?? false,
+      nextStationName: map['nextStationName']?.toString(),
+      etaMinutes: (map['etaMinutes'] as num?)?.toInt(),
+      estimatedArrivalTime: etaTime,
+      distanceToNextMeters: (map['distanceToNextMeters'] as num?)?.toDouble(),
     );
   }
 
@@ -97,6 +132,10 @@ class VehicleModel {
     DateTime? lastUpdated,
     String? destination,
     bool? isCrowded,
+    String? nextStationName,
+    int? etaMinutes,
+    DateTime? estimatedArrivalTime,
+    double? distanceToNextMeters,
   }) {
     return VehicleModel(
       id: id ?? this.id,
@@ -111,6 +150,10 @@ class VehicleModel {
       lastUpdated: lastUpdated ?? this.lastUpdated,
       destination: destination ?? this.destination,
       isCrowded: isCrowded ?? this.isCrowded,
+      nextStationName: nextStationName ?? this.nextStationName,
+      etaMinutes: etaMinutes ?? this.etaMinutes,
+      estimatedArrivalTime: estimatedArrivalTime ?? this.estimatedArrivalTime,
+      distanceToNextMeters: distanceToNextMeters ?? this.distanceToNextMeters,
     );
   }
 }

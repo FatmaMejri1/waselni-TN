@@ -132,6 +132,61 @@ void main() {
       expect(find.textContaining('07:15'), findsOneWidget);
     });
 
+    testWidgets('displays live vehicle ETA in top badge and stations tab', (tester) async {
+      await fakeFirestore
+          .collection(FirestorePaths.stations)
+          .doc(station1.id)
+          .set(station1.toMap());
+      await fakeFirestore
+          .collection(FirestorePaths.stations)
+          .doc(station2.id)
+          .set(station2.toMap());
+
+      final liveVehicle = VehicleModel(
+        id: 'BUS-ETA-1',
+        lineId: testLine.id,
+        lineCode: testLine.code,
+        lineName: testLine.name,
+        transportType: TransportType.bus,
+        latitude: 36.8002, // very close to station 1
+        longitude: 10.1803,
+        speed: 25.0,
+        bearing: 90,
+        lastUpdated: now,
+        destination: 'Station Nord',
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            firestoreProvider.overrideWithValue(fakeFirestore),
+            lineLiveVehiclesProvider.overrideWith(
+              (ref, param) => Stream.value([liveVehicle]),
+            ),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('fr'),
+            onGenerateRoute: AppRouter.onGenerateRoute,
+            home: LineDetailsScreen(line: testLine),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Live Map top badge should display line code and vehicle presence
+      expect(find.textContaining('L1 •'), findsOneWidget);
+
+      // Switch to Stations tab to see live ETA badges
+      await tester.tap(find.text('Stations'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Station Centrale'), findsOneWidget);
+      expect(find.text('Station Nord'), findsOneWidget);
+      expect(find.textContaining('Dans ~'), findsWidgets);
+    });
+
     testWidgets(
       'navigates from TransportLinesScreen to LineDetailsScreen on tap',
       (tester) async {

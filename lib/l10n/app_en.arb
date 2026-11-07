@@ -176,5 +176,28 @@
   "liveMapTab": "Live Map",
   "stationsTab": "Stations",
   "schedulesTab": "Schedules",
-  "noVehiclesOnLine": "No vehicles currently operating on this line."
+  "noVehiclesOnLine": "No vehicles currently operating on this line.",
+  "etaArrivingIn": "Arriving in ~{minutes} min",
+  "@etaArrivingIn": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "etaAtStop": "At station",
+  "nextStop": "Next stop",
+  "estimatedArrival": "Estimated arrival at {time}",
+  "@estimatedArrival": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "remainingWaitTime": "Remaining wait time",
+  "stopPassed": "Already departed",
+  "incomingVehicleEta": "In ~{minutes} min ({time})",
+  "@incomingVehicleEta": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "time": { "type": "String" }
+    }
+  }
 }

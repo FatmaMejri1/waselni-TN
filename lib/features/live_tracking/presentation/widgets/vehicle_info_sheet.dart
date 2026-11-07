@@ -130,6 +130,80 @@ class VehicleInfoSheet extends StatelessWidget {
               const SizedBox(height: 12),
             ],
 
+            // Real-time Arrival & ETA Estimation
+            if (vehicle.etaMinutes != null || vehicle.nextStationName != null) ...[
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: color.withValues(alpha: 0.25)),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: color.withValues(alpha: 0.15),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(Icons.timer_outlined, color: color, size: 22),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                vehicle.formattedRemainingTime ?? 'En approche',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: color,
+                                ),
+                              ),
+                              if (vehicle.formattedArrivalTime != null) ...[
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(color: color.withValues(alpha: 0.4)),
+                                  ),
+                                  child: Text(
+                                    '${vehicle.formattedArrivalTime}',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      color: color,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          if (vehicle.nextStationName != null) ...[
+                            const SizedBox(height: 3),
+                            Text(
+                              'Prochain arrêt : ${vehicle.nextStationName}${vehicle.distanceToNextMeters != null ? ' (${(vehicle.distanceToNextMeters! / 1000).toStringAsFixed(1)} km)' : ''}',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: Colors.grey.shade700,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+
             // Real-time GPS Telemetry Metrics
             Row(
               children: [

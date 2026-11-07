@@ -424,4 +424,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noVehiclesOnLine =>
       'No vehicles currently operating on this line.';
+
+  @override
+  String etaArrivingIn(int minutes) {
+    return 'Arriving in ~$minutes min';
+  }
+
+  @override
+  String get etaAtStop => 'At station';
+
+  @override
+  String get nextStop => 'Next stop';
+
+  @override
+  String estimatedArrival(String time) {
+    return 'Estimated arrival at $time';
+  }
+
+  @override
+  String get remainingWaitTime => 'Remaining wait time';
+
+  @override
+  String get stopPassed => 'Already departed';
+
+  @override
+  String incomingVehicleEta(int minutes, String time) {
+    return 'In ~$minutes min ($time)';
+  }
 }

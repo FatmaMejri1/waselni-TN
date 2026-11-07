@@ -10,6 +10,7 @@ import '../../../core/providers/schedule_provider.dart';
 import '../../../core/providers/transport_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../favorites/domain/favorite_type.dart';
+import '../../live_tracking/domain/eta_calculator.dart';
 import '../../live_tracking/domain/vehicle_model.dart';
 import '../../live_tracking/presentation/widgets/vehicle_info_sheet.dart';
 import '../../live_tracking/presentation/widgets/vehicle_marker.dart';
@@ -58,6 +59,47 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
           (f) => f.targetId == widget.line.id && f.type.name == 'line',
         ) ??
         false;
+
+    final allStations = stationsAsync.asData?.value ?? [];
+    final stationMap = {for (final s in allStations) s.id: s};
+    final lineStations = widget.line.stationIds
+        .map((id) => stationMap[id])
+        .whereType<StationModel>()
+        .toList();
+
+    final stationCoordinates = lineStations
+        .where((s) => s.latitude != 0 && s.longitude != 0)
+        .map((s) => [s.latitude, s.longitude])
+        .toList();
+
+    final vehiclesAsync = ref.watch(
+      lineLiveVehiclesProvider(LineVehiclesParam(
+        lineId: widget.line.id,
+        lineCode: widget.line.code,
+        lineName: widget.line.name,
+        transportType: widget.line.transportType,
+        stationCoordinates: stationCoordinates,
+      )),
+    );
+
+    final rawVehicles = vehiclesAsync.value ?? [];
+    final vehicles = rawVehicles
+        .map((v) => EtaCalculator.enrichVehicleWithEta(v, lineStations))
+        .toList();
+
+    final activeVehicle = _selectedVehicle != null
+        ? vehicles.firstWhere(
+            (v) => v.id == _selectedVehicle!.id,
+            orElse: () => _selectedVehicle!,
+          )
+        : (vehicles.isNotEmpty ? vehicles.first : null);
+
+    final stationEtas = activeVehicle != null
+        ? EtaCalculator.calculateStationEtas(
+            vehicle: activeVehicle,
+            stations: lineStations,
+          )
+        : <String, StationEta>{};
 
     return DefaultTabController(
       length: 3,
@@ -121,10 +163,10 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
               child: TabBarView(
                 children: [
                   // Tab 1: Live Interactive GPS Map for this line
-                  _buildLiveMapTab(context, stationsAsync),
+                  _buildLiveMapTab(context, stationsAsync, vehicles),
 
-                  // Tab 2: Stations List
-                  _buildStationsTab(context, l10n, stationsAsync),
+                  // Tab 2: Stations List with Real-time ETAs
+                  _buildStationsTab(context, l10n, stationsAsync, stationEtas),
 
                   // Tab 3: Schedules List
                   _buildSchedulesTab(context, l10n, schedulesAsync),
@@ -237,6 +279,7 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
   Widget _buildLiveMapTab(
     BuildContext context,
     AsyncValue<List<StationModel>> stationsAsync,
+    List<VehicleModel> vehicles,
   ) {
     return stationsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -260,18 +303,6 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
         final initialCenter = points.isNotEmpty
             ? points[points.length ~/ 2]
             : const LatLng(36.8065, 10.1815);
-
-        final vehiclesAsync = ref.watch(
-          lineLiveVehiclesProvider(LineVehiclesParam(
-            lineId: widget.line.id,
-            lineCode: widget.line.code,
-            lineName: widget.line.name,
-            transportType: widget.line.transportType,
-            stationCoordinates: stationCoordinates,
-          )),
-        );
-
-        final vehicles = vehiclesAsync.value ?? [];
 
         return Stack(
           children: [
@@ -350,8 +381,8 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
                     final isSelected = _selectedVehicle?.id == vehicle.id;
                     return Marker(
                       point: LatLng(vehicle.latitude, vehicle.longitude),
-                      width: 56,
-                      height: 72,
+                      width: 78,
+                      height: 74,
                       child: VehicleMarker(
                         vehicle: vehicle,
                         isSelected: isSelected,
@@ -371,45 +402,56 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
               ],
             ),
 
-            // Top Status Badge
+            // Top Status Badge with Live ETA
             Positioned(
               top: 12,
               left: 12,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.15),
-                      blurRadius: 6,
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: vehicles.isNotEmpty ? Colors.green : Colors.orange,
-                        shape: BoxShape.circle,
+              right: 12,
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.15),
+                        blurRadius: 6,
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      vehicles.isNotEmpty
-                          ? '${vehicles.length} en direct sur ${widget.line.code}'
-                          : 'Recherche GPS en cours...',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87,
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: vehicles.isNotEmpty ? Colors.green : Colors.orange,
+                          shape: BoxShape.circle,
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          vehicles.isNotEmpty
+                              ? (vehicles.first.nextStationName != null &&
+                                      vehicles.first.formattedRemainingTime != null
+                                  ? '${widget.line.code} • ${vehicles.first.formattedRemainingTime} (${vehicles.first.formattedArrivalTime}) ➔ ${vehicles.first.nextStationName}'
+                                  : '${vehicles.length} en direct sur ${widget.line.code}')
+                              : 'Recherche GPS en cours...',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -421,7 +463,10 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
                 right: 0,
                 bottom: 0,
                 child: VehicleInfoSheet(
-                  vehicle: _selectedVehicle!,
+                  vehicle: vehicles.firstWhere(
+                    (v) => v.id == _selectedVehicle!.id,
+                    orElse: () => _selectedVehicle!,
+                  ),
                   onClose: () {
                     setState(() => _selectedVehicle = null);
                   },
@@ -437,6 +482,7 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
     BuildContext context,
     AppLocalizations l10n,
     AsyncValue<List<StationModel>> stationsAsync,
+    Map<String, StationEta> stationEtas,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -466,6 +512,78 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
             final stationId = widget.line.stationIds[index];
             final station = stationMap[stationId];
             final title = station?.name ?? stationId;
+            final eta = stationEtas[stationId];
+
+            Widget? trailingWidget;
+            if (eta != null) {
+              if (eta.isPassed) {
+                trailingWidget = Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade100,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.check_circle_outline, size: 12, color: Colors.grey.shade600),
+                      const SizedBox(width: 4),
+                      Text(
+                        l10n.stopPassed,
+                        style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                      ),
+                    ],
+                  ),
+                );
+              } else if (eta.isNext) {
+                trailingWidget = Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: Colors.green.shade50,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.green.shade400, width: 1.2),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.timer, size: 13, color: Colors.green.shade800),
+                      const SizedBox(width: 4),
+                      Text(
+                        l10n.incomingVehicleEta(eta.etaMinutes, eta.formattedArrivalTime),
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.green.shade800,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              } else {
+                trailingWidget = Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: _transportColor.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.access_time, size: 12, color: _transportColor),
+                      const SizedBox(width: 4),
+                      Text(
+                        l10n.incomingVehicleEta(eta.etaMinutes, eta.formattedArrivalTime),
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: _transportColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+            }
 
             return ListTile(
               leading: CircleAvatar(
@@ -484,6 +602,7 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
               subtitle: station != null
                   ? Text('${station.latitude}, ${station.longitude}')
                   : null,
+              trailing: trailingWidget,
             );
           },
         );

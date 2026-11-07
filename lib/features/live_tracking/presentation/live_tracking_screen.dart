@@ -98,8 +98,8 @@ class _LiveTrackingScreenState extends ConsumerState<LiveTrackingScreen> {
                     final isSelected = selectedVehicle?.id == vehicle.id;
                     return Marker(
                       point: LatLng(vehicle.latitude, vehicle.longitude),
-                      width: 56,
-                      height: 72,
+                      width: 78,
+                      height: 74,
                       child: VehicleMarker(
                         vehicle: vehicle,
                         isSelected: isSelected,

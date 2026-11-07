@@ -422,4 +422,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noVehiclesOnLine => 'لا توجد مركبات تعمل على هذا الخط حالياً.';
+
+  @override
+  String etaArrivingIn(int minutes) {
+    return 'يصل خلال ~$minutes د';
+  }
+
+  @override
+  String get etaAtStop => 'عند المحطة';
+
+  @override
+  String get nextStop => 'المحطة القادمة';
+
+  @override
+  String estimatedArrival(String time) {
+    return 'الوصول المتوقع عند $time';
+  }
+
+  @override
+  String get remainingWaitTime => 'الوقت المتبقي للوصول';
+
+  @override
+  String get stopPassed => 'تمت المغادرة';
+
+  @override
+  String incomingVehicleEta(int minutes, String time) {
+    return 'خلال ~$minutes د ($time)';
+  }
 }

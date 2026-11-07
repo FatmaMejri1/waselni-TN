@@ -319,6 +319,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               icon: Icons.location_on_outlined,
               onTap: _openTransportStations,
             ),
+            _TransportCard(
+              title: _l10n.tripPlanner,
+              icon: Icons.alt_route_rounded,
+              onTap: () => Navigator.of(context).pushNamed(Routes.tripPlanner),
+            ),
           ],
         ),
         const SizedBox(height: 28),

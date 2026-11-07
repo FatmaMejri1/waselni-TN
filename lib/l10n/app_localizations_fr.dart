@@ -470,4 +470,79 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Effacer la recherche';
+
+  @override
+  String get tripPlanner => 'Itinéraire';
+
+  @override
+  String get tripPlannerTitle => 'Calculateur d\'itinéraire';
+
+  @override
+  String get departureStation => 'Station de départ';
+
+  @override
+  String get arrivalStation => 'Station d\'arrivée';
+
+  @override
+  String get selectDeparture => 'Sélectionner le départ';
+
+  @override
+  String get selectArrival => 'Sélectionner l\'arrivée';
+
+  @override
+  String get swapStations => 'Inverser départ et arrivée';
+
+  @override
+  String get findRoute => 'Rechercher l\'itinéraire';
+
+  @override
+  String get directRoute => 'Direct';
+
+  @override
+  String transferCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count correspondances',
+      one: '1 correspondance',
+      zero: 'Direct',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String transferAt(String station) {
+    return 'Correspondance à $station';
+  }
+
+  @override
+  String boardLine(String type, String code, String destination) {
+    return 'Prendre $type $code vers $destination';
+  }
+
+  @override
+  String getOffAt(String station) {
+    return 'Descendre à $station';
+  }
+
+  @override
+  String stopsDuration(int stops, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stops,
+      locale: localeName,
+      other: '$stops arrêts (~$minutes min)',
+      one: '1 arrêt (~$minutes min)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noRouteFound => 'Aucun itinéraire trouvé entre ces deux stations.';
+
+  @override
+  String get sameStationSelected => 'Le départ et l\'arrivée sont identiques.';
+
+  @override
+  String get selectBothStations =>
+      'Veuillez sélectionner une station de départ et d\'arrivée.';
 }

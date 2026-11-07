@@ -19,4 +19,7 @@ class Routes {
 
   // Live GPS Tracking
   static const liveTracking = '/live-tracking';
+
+  // Trip Planner (Multimodal Route Finder)
+  static const tripPlanner = '/trip-planner';
 }

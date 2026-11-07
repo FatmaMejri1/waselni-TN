@@ -465,4 +465,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get tripPlanner => 'Trip Planner';
+
+  @override
+  String get tripPlannerTitle => 'Route & Trip Planner';
+
+  @override
+  String get departureStation => 'Departure station';
+
+  @override
+  String get arrivalStation => 'Arrival station';
+
+  @override
+  String get selectDeparture => 'Select departure';
+
+  @override
+  String get selectArrival => 'Select destination';
+
+  @override
+  String get swapStations => 'Swap departure and arrival';
+
+  @override
+  String get findRoute => 'Find route';
+
+  @override
+  String get directRoute => 'Direct';
+
+  @override
+  String transferCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transfers',
+      one: '1 transfer',
+      zero: 'Direct',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String transferAt(String station) {
+    return 'Transfer at $station';
+  }
+
+  @override
+  String boardLine(String type, String code, String destination) {
+    return 'Take $type $code towards $destination';
+  }
+
+  @override
+  String getOffAt(String station) {
+    return 'Get off at $station';
+  }
+
+  @override
+  String stopsDuration(int stops, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stops,
+      locale: localeName,
+      other: '$stops stops (~$minutes min)',
+      one: '1 stop (~$minutes min)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noRouteFound => 'No route found between these two stations.';
+
+  @override
+  String get sameStationSelected =>
+      'Departure and arrival stations are identical.';
+
+  @override
+  String get selectBothStations =>
+      'Please choose both departure and destination stations.';
 }

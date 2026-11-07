@@ -933,6 +933,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear search'**
   String get clearSearch;
+
+  /// No description provided for @tripPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Planner'**
+  String get tripPlanner;
+
+  /// No description provided for @tripPlannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route & Trip Planner'**
+  String get tripPlannerTitle;
+
+  /// No description provided for @departureStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure station'**
+  String get departureStation;
+
+  /// No description provided for @arrivalStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival station'**
+  String get arrivalStation;
+
+  /// No description provided for @selectDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Select departure'**
+  String get selectDeparture;
+
+  /// No description provided for @selectArrival.
+  ///
+  /// In en, this message translates to:
+  /// **'Select destination'**
+  String get selectArrival;
+
+  /// No description provided for @swapStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap departure and arrival'**
+  String get swapStations;
+
+  /// No description provided for @findRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Find route'**
+  String get findRoute;
+
+  /// No description provided for @directRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get directRoute;
+
+  /// No description provided for @transferCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Direct} =1{1 transfer} other{{count} transfers}}'**
+  String transferCount(int count);
+
+  /// No description provided for @transferAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer at {station}'**
+  String transferAt(String station);
+
+  /// No description provided for @boardLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {type} {code} towards {destination}'**
+  String boardLine(String type, String code, String destination);
+
+  /// No description provided for @getOffAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Get off at {station}'**
+  String getOffAt(String station);
+
+  /// No description provided for @stopsDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'{stops, plural, =1{1 stop (~{minutes} min)} other{{stops} stops (~{minutes} min)}}'**
+  String stopsDuration(int stops, int minutes);
+
+  /// No description provided for @noRouteFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No route found between these two stations.'**
+  String get noRouteFound;
+
+  /// No description provided for @sameStationSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure and arrival stations are identical.'**
+  String get sameStationSelected;
+
+  /// No description provided for @selectBothStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose both departure and destination stations.'**
+  String get selectBothStations;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:waselni/core/providers/auth_provider.dart';
 import 'package:waselni/core/router/app_router.dart';
 import 'package:waselni/features/home/presentation/home_screen.dart';
+import 'package:waselni/features/itinerary/presentation/trip_planner_screen.dart';
 import 'package:waselni/features/transport/presentation/transport_stations_screen.dart';
 import 'package:waselni/l10n/app_localizations.dart';
 
@@ -74,6 +75,22 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Type de transport'), findsOneWidget);
+    });
+
+    testWidgets('opens TripPlannerScreen when Itinéraire is tapped', (tester) async {
+      await pumpHomeScreen(tester);
+
+      await tester.scrollUntilVisible(
+        find.text('Itinéraire'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Itinéraire'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TripPlannerScreen), findsOneWidget);
     });
   });
 }

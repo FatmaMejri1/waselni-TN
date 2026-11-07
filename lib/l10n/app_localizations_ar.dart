@@ -463,4 +463,78 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clearSearch => 'مسح البحث';
+
+  @override
+  String get tripPlanner => 'خط الرحلة';
+
+  @override
+  String get tripPlannerTitle => 'مخطط الرحلات ومسارات النقل';
+
+  @override
+  String get departureStation => 'محطة الانطلاق';
+
+  @override
+  String get arrivalStation => 'محطة الوصول';
+
+  @override
+  String get selectDeparture => 'اختر محطة الانطلاق';
+
+  @override
+  String get selectArrival => 'اختر محطة الوصول';
+
+  @override
+  String get swapStations => 'عكس الانطلاق والوصول';
+
+  @override
+  String get findRoute => 'البحث عن مسار';
+
+  @override
+  String get directRoute => 'مباشر';
+
+  @override
+  String transferCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تحويلات',
+      one: 'تحويل واحد',
+      zero: 'مباشر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String transferAt(String station) {
+    return 'تبديل المحطة في $station';
+  }
+
+  @override
+  String boardLine(String type, String code, String destination) {
+    return 'اركب $type $code باتجاه $destination';
+  }
+
+  @override
+  String getOffAt(String station) {
+    return 'النزول في $station';
+  }
+
+  @override
+  String stopsDuration(int stops, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stops,
+      locale: localeName,
+      other: '$stops محطات (~$minutes د)',
+      one: 'محطة واحدة (~$minutes د)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noRouteFound => 'لم يتم العثور على مسار بين هاتين المحطتين.';
+
+  @override
+  String get sameStationSelected => 'محطة الانطلاق والوصول متطابقتان.';
+
+  @override
+  String get selectBothStations => 'يرجى تحديد محطة الانطلاق ومحطة الوصول.';
 }

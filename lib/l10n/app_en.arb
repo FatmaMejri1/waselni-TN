@@ -208,5 +208,50 @@
       "query": { "type": "String" }
     }
   },
-  "clearSearch": "Clear search"
+  "clearSearch": "Clear search",
+  "tripPlanner": "Trip Planner",
+  "tripPlannerTitle": "Route & Trip Planner",
+  "departureStation": "Departure station",
+  "arrivalStation": "Arrival station",
+  "selectDeparture": "Select departure",
+  "selectArrival": "Select destination",
+  "swapStations": "Swap departure and arrival",
+  "findRoute": "Find route",
+  "directRoute": "Direct",
+  "transferCount": "{count, plural, =0{Direct} =1{1 transfer} other{{count} transfers}}",
+  "@transferCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "transferAt": "Transfer at {station}",
+  "@transferAt": {
+    "placeholders": {
+      "station": { "type": "String" }
+    }
+  },
+  "boardLine": "Take {type} {code} towards {destination}",
+  "@boardLine": {
+    "placeholders": {
+      "type": { "type": "String" },
+      "code": { "type": "String" },
+      "destination": { "type": "String" }
+    }
+  },
+  "getOffAt": "Get off at {station}",
+  "@getOffAt": {
+    "placeholders": {
+      "station": { "type": "String" }
+    }
+  },
+  "stopsDuration": "{stops, plural, =1{1 stop (~{minutes} min)} other{{stops} stops (~{minutes} min)}}",
+  "@stopsDuration": {
+    "placeholders": {
+      "stops": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "noRouteFound": "No route found between these two stations.",
+  "sameStationSelected": "Departure and arrival stations are identical.",
+  "selectBothStations": "Please choose both departure and destination stations."
 }

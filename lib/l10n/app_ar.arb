@@ -201,5 +201,50 @@
       "query": { "type": "String" }
     }
   },
-  "clearSearch": "مسح البحث"
+  "clearSearch": "مسح البحث",
+  "tripPlanner": "خط الرحلة",
+  "tripPlannerTitle": "مخطط الرحلات ومسارات النقل",
+  "departureStation": "محطة الانطلاق",
+  "arrivalStation": "محطة الوصول",
+  "selectDeparture": "اختر محطة الانطلاق",
+  "selectArrival": "اختر محطة الوصول",
+  "swapStations": "عكس الانطلاق والوصول",
+  "findRoute": "البحث عن مسار",
+  "directRoute": "مباشر",
+  "transferCount": "{count, plural, =0{مباشر} =1{تحويل واحد} other{{count} تحويلات}}",
+  "@transferCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "transferAt": "تبديل المحطة في {station}",
+  "@transferAt": {
+    "placeholders": {
+      "station": { "type": "String" }
+    }
+  },
+  "boardLine": "اركب {type} {code} باتجاه {destination}",
+  "@boardLine": {
+    "placeholders": {
+      "type": { "type": "String" },
+      "code": { "type": "String" },
+      "destination": { "type": "String" }
+    }
+  },
+  "getOffAt": "النزول في {station}",
+  "@getOffAt": {
+    "placeholders": {
+      "station": { "type": "String" }
+    }
+  },
+  "stopsDuration": "{stops, plural, =1{محطة واحدة (~{minutes} د)} other{{stops} محطات (~{minutes} د)}}",
+  "@stopsDuration": {
+    "placeholders": {
+      "stops": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "noRouteFound": "لم يتم العثور على مسار بين هاتين المحطتين.",
+  "sameStationSelected": "محطة الانطلاق والوصول متطابقتان.",
+  "selectBothStations": "يرجى تحديد محطة الانطلاق ومحطة الوصول."
 }

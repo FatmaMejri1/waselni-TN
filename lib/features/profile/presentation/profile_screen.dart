@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/constants/routes.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/avatar_provider.dart';
 import '../../../core/providers/locale_provider.dart';
@@ -342,7 +343,54 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 24),
+
+            // Admin Dashboard access tile (if admin)
+            if (isAdmin) ...[
+              Card(
+                color: Colors.deepPurple.shade50,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(color: Colors.deepPurple.shade200),
+                ),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  leading: CircleAvatar(
+                    backgroundColor: Colors.deepPurple.shade700,
+                    child: const Icon(
+                      Icons.admin_panel_settings_rounded,
+                      color: Colors.white,
+                    ),
+                  ),
+                  title: Text(
+                    _l10n.adminDashboard,
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.deepPurple.shade900,
+                    ),
+                  ),
+                  subtitle: Text(
+                    _l10n.adminDashboardSubtitle,
+                    style: TextStyle(
+                      color: Colors.deepPurple.shade700,
+                      fontSize: 12,
+                    ),
+                  ),
+                  trailing: const Icon(
+                    Icons.chevron_right_rounded,
+                    color: Colors.deepPurple,
+                  ),
+                  onTap: () {
+                    Navigator.of(context).pushNamed(Routes.adminDashboard);
+                  },
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
 
             // 2. Personal Information Card
             Card(

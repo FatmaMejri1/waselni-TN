@@ -253,5 +253,25 @@
   },
   "noRouteFound": "No route found between these two stations.",
   "sameStationSelected": "Departure and arrival stations are identical.",
-  "selectBothStations": "Please choose both departure and destination stations."
+  "selectBothStations": "Please choose both departure and destination stations.",
+  "adminDashboard": "Admin Dashboard",
+  "adminDashboardSubtitle": "Moderate schedules and incident reports",
+  "pendingSchedules": "Pending Schedules",
+  "noPendingSchedules": "No schedules pending moderation",
+  "approve": "Approve",
+  "reject": "Reject",
+  "scheduleApproved": "Schedule approved successfully",
+  "scheduleRejected": "Schedule rejected",
+  "reportsModeration": "Incident Reports",
+  "noReportsToModerate": "No active incident reports",
+  "dismissReport": "Dismiss",
+  "reportDismissed": "Report dismissed",
+  "accessDenied": "Access restricted to administrators.",
+  "submittedBy": "Submitted by {name}",
+  "@submittedBy": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "operatingDays": "Operating days"
 }

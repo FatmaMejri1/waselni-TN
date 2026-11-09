@@ -545,4 +545,49 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get selectBothStations =>
       'Veuillez sélectionner une station de départ et d\'arrivée.';
+
+  @override
+  String get adminDashboard => 'Espace Administration';
+
+  @override
+  String get adminDashboardSubtitle =>
+      'Modération des horaires et des signalements';
+
+  @override
+  String get pendingSchedules => 'Horaires en attente';
+
+  @override
+  String get noPendingSchedules => 'Aucun horaire en attente de modération';
+
+  @override
+  String get approve => 'Approuver';
+
+  @override
+  String get reject => 'Rejeter';
+
+  @override
+  String get scheduleApproved => 'Horaire approuvé avec succès';
+
+  @override
+  String get scheduleRejected => 'Horaire rejeté';
+
+  @override
+  String get reportsModeration => 'Signalements d\'incidents';
+
+  @override
+  String get noReportsToModerate => 'Aucun signalement actif';
+
+  @override
+  String get dismissReport => 'Supprimer';
+
+  @override
+  String get reportDismissed => 'Signalement supprimé';
+
+  @override
+  String get accessDenied => 'Accès réservé aux administrateurs.';
+
+  @override
+  String submittedBy(String name) {
+    return 'Proposé par $name';
+  }
 }

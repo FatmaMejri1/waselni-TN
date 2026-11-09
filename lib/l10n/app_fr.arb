@@ -252,5 +252,25 @@
   },
   "noRouteFound": "Aucun itinéraire trouvé entre ces deux stations.",
   "sameStationSelected": "Le départ et l'arrivée sont identiques.",
-  "selectBothStations": "Veuillez sélectionner une station de départ et d'arrivée."
+  "selectBothStations": "Veuillez sélectionner une station de départ et d'arrivée.",
+  "adminDashboard": "Espace Administration",
+  "adminDashboardSubtitle": "Modération des horaires et des signalements",
+  "pendingSchedules": "Horaires en attente",
+  "noPendingSchedules": "Aucun horaire en attente de modération",
+  "approve": "Approuver",
+  "reject": "Rejeter",
+  "scheduleApproved": "Horaire approuvé avec succès",
+  "scheduleRejected": "Horaire rejeté",
+  "reportsModeration": "Signalements d'incidents",
+  "noReportsToModerate": "Aucun signalement actif",
+  "dismissReport": "Supprimer",
+  "reportDismissed": "Signalement supprimé",
+  "accessDenied": "Accès réservé aux administrateurs.",
+  "submittedBy": "Proposé par {name}",
+  "@submittedBy": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "operatingDays": "Jours de circulation"
 }

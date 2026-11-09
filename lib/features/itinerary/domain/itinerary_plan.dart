@@ -44,3 +44,4 @@ class ItineraryPlan {
   bool get isDirect => transferCount == 0;
   int get totalStops => legs.fold(0, (sum, leg) => sum + leg.stopCount);
 }
+

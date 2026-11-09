@@ -13,3 +13,8 @@ final scheduleServiceProvider = Provider<ScheduleService>((ref) {
 final approvedSchedulesProvider = StreamProvider<List<ScheduleModel>>((ref) {
   return ref.watch(scheduleServiceProvider).watchApprovedSchedules();
 });
+
+/// Listens to community schedules pending administrator moderation.
+final pendingSchedulesProvider = StreamProvider<List<ScheduleModel>>((ref) {
+  return ref.watch(scheduleServiceProvider).watchPendingSchedules();
+});

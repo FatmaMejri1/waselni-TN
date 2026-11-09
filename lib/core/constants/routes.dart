@@ -22,4 +22,7 @@ class Routes {
 
   // Trip Planner (Multimodal Route Finder)
   static const tripPlanner = '/trip-planner';
+
+  // Admin Dashboard
+  static const adminDashboard = '/admin/dashboard';
 }

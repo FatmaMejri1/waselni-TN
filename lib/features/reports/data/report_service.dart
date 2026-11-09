@@ -125,4 +125,9 @@ class ReportService {
       });
     });
   }
+
+  /// Deletes a report (used by administrators to moderate content).
+  Future<void> deleteReport(String reportId) {
+    return _reportsCollection.doc(reportId).delete();
+  }
 }

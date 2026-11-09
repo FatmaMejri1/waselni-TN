@@ -163,7 +163,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get departureTime => 'وقت المغادرة';
 
   @override
-  String get operatingDays => 'أيام التشغيل';
+  String get operatingDays => 'أيام العمل';
 
   @override
   String get monday => 'الاثنين';
@@ -537,4 +537,48 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectBothStations => 'يرجى تحديد محطة الانطلاق ومحطة الوصول.';
+
+  @override
+  String get adminDashboard => 'لوحة الإدارة';
+
+  @override
+  String get adminDashboardSubtitle => 'مراجعة المواعيد وبلاغات الحوادث';
+
+  @override
+  String get pendingSchedules => 'مواعيد معلقة';
+
+  @override
+  String get noPendingSchedules => 'لا توجد مواعيد معلقة للمراجعة';
+
+  @override
+  String get approve => 'موافقة';
+
+  @override
+  String get reject => 'رفض';
+
+  @override
+  String get scheduleApproved => 'تمت الموافقة على الموعد بنجاح';
+
+  @override
+  String get scheduleRejected => 'تم رفض الموعد';
+
+  @override
+  String get reportsModeration => 'بلاغات الحوادث';
+
+  @override
+  String get noReportsToModerate => 'لا توجد بلاغات نشطة';
+
+  @override
+  String get dismissReport => 'حذف';
+
+  @override
+  String get reportDismissed => 'تم حذف البلاغ';
+
+  @override
+  String get accessDenied => 'الوصول مقتصر على المشرفين.';
+
+  @override
+  String submittedBy(String name) {
+    return 'مقدم من $name';
+  }
 }

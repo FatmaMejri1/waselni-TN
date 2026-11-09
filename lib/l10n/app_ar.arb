@@ -246,5 +246,25 @@
   },
   "noRouteFound": "لم يتم العثور على مسار بين هاتين المحطتين.",
   "sameStationSelected": "محطة الانطلاق والوصول متطابقتان.",
-  "selectBothStations": "يرجى تحديد محطة الانطلاق ومحطة الوصول."
+  "selectBothStations": "يرجى تحديد محطة الانطلاق ومحطة الوصول.",
+  "adminDashboard": "لوحة الإدارة",
+  "adminDashboardSubtitle": "مراجعة المواعيد وبلاغات الحوادث",
+  "pendingSchedules": "مواعيد معلقة",
+  "noPendingSchedules": "لا توجد مواعيد معلقة للمراجعة",
+  "approve": "موافقة",
+  "reject": "رفض",
+  "scheduleApproved": "تمت الموافقة على الموعد بنجاح",
+  "scheduleRejected": "تم رفض الموعد",
+  "reportsModeration": "بلاغات الحوادث",
+  "noReportsToModerate": "لا توجد بلاغات نشطة",
+  "dismissReport": "حذف",
+  "reportDismissed": "تم حذف البلاغ",
+  "accessDenied": "الوصول مقتصر على المشرفين.",
+  "submittedBy": "مقدم من {name}",
+  "@submittedBy": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "operatingDays": "أيام العمل"
 }

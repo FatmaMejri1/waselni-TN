@@ -369,3 +369,4 @@ class _ItineraryCardState extends State<ItineraryCard> {
     );
   }
 }
+

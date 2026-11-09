@@ -541,4 +541,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get selectBothStations =>
       'Please choose both departure and destination stations.';
+
+  @override
+  String get adminDashboard => 'Admin Dashboard';
+
+  @override
+  String get adminDashboardSubtitle =>
+      'Moderate schedules and incident reports';
+
+  @override
+  String get pendingSchedules => 'Pending Schedules';
+
+  @override
+  String get noPendingSchedules => 'No schedules pending moderation';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get scheduleApproved => 'Schedule approved successfully';
+
+  @override
+  String get scheduleRejected => 'Schedule rejected';
+
+  @override
+  String get reportsModeration => 'Incident Reports';
+
+  @override
+  String get noReportsToModerate => 'No active incident reports';
+
+  @override
+  String get dismissReport => 'Dismiss';
+
+  @override
+  String get reportDismissed => 'Report dismissed';
+
+  @override
+  String get accessDenied => 'Access restricted to administrators.';
+
+  @override
+  String submittedBy(String name) {
+    return 'Submitted by $name';
+  }
 }

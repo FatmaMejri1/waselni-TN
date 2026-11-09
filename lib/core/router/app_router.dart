@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/admin/presentation/admin_dashboard_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
@@ -82,6 +83,9 @@ class AppRouter {
 
       case Routes.tripPlanner:
         return _page(const TripPlannerScreen(), settings);
+
+      case Routes.adminDashboard:
+        return _page(const AdminDashboardScreen(), settings);
 
       default:
         return _page(const PlaceholderScreen(title: 'Not found'), settings);

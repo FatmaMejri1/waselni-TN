@@ -1035,6 +1035,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please choose both departure and destination stations.'**
   String get selectBothStations;
+
+  /// No description provided for @adminDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Dashboard'**
+  String get adminDashboard;
+
+  /// No description provided for @adminDashboardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate schedules and incident reports'**
+  String get adminDashboardSubtitle;
+
+  /// No description provided for @pendingSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Schedules'**
+  String get pendingSchedules;
+
+  /// No description provided for @noPendingSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'No schedules pending moderation'**
+  String get noPendingSchedules;
+
+  /// No description provided for @approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @scheduleApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule approved successfully'**
+  String get scheduleApproved;
+
+  /// No description provided for @scheduleRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule rejected'**
+  String get scheduleRejected;
+
+  /// No description provided for @reportsModeration.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident Reports'**
+  String get reportsModeration;
+
+  /// No description provided for @noReportsToModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'No active incident reports'**
+  String get noReportsToModerate;
+
+  /// No description provided for @dismissReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismissReport;
+
+  /// No description provided for @reportDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Report dismissed'**
+  String get reportDismissed;
+
+  /// No description provided for @accessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Access restricted to administrators.'**
+  String get accessDenied;
+
+  /// No description provided for @submittedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted by {name}'**
+  String submittedBy(String name);
 }
 
 class _AppLocalizationsDelegate

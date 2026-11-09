@@ -272,5 +272,45 @@
       "name": { "type": "String" }
     }
   },
-  "operatingDays": "Jours de circulation"
+  "operatingDays": "Jours de circulation",
+  "waselniAdmin": "WASELNI ADMIN",
+  "welcomeAdministrator": "Bienvenue, Administrateur",
+  "awaitingReview": "En attente de révision",
+  "requireAttention": "Nécessite votre attention",
+  "moderationCenter": "Centre de modération",
+  "scheduleModeration": "Modération des horaires",
+  "scheduleModerationDesc": "Valider les horaires proposés par la communauté",
+  "incidentModeration": "Modération des incidents",
+  "incidentModerationDesc": "Gérer les retards, pannes et perturbations",
+  "userManagement": "Gestion des utilisateurs",
+  "userManagementDesc": "Consulter les comptes et gérer leur statut",
+  "rejectionReason": "Motif du refus",
+  "rejectionReasonHint": "Ex : Horaire inexact, doublon...",
+  "rejectScheduleDialogTitle": "Rejeter la proposition d'horaire",
+  "confirmReject": "Confirmer le rejet",
+  "active": "Actif",
+  "inactive": "Désactivé",
+  "searchUsersHint": "Rechercher par nom ou email...",
+  "reputation": "Réputation",
+  "deactivateAccount": "Désactiver",
+  "activateAccount": "Activer",
+  "userStatusUpdated": "Statut utilisateur mis à jour",
+  "all": "Tous",
+  "filterStatus": "Filtrer par statut",
+  "pending": "En attente",
+  "approved": "Approuvé",
+  "rejected": "Rejeté",
+  "switchToPassenger": "Mode Voyageur",
+  "itemsPendingCount": "{count, plural, =0{0 en attente} =1{1 en attente} other{{count} en attente}}",
+  "@itemsPendingCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "usersCount": "{count, plural, =0{0 utilisateur} =1{1 utilisateur} other{{count} utilisateurs}}",
+  "@usersCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

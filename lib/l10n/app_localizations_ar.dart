@@ -581,4 +581,112 @@ class AppLocalizationsAr extends AppLocalizations {
   String submittedBy(String name) {
     return 'مقدم من $name';
   }
+
+  @override
+  String get waselniAdmin => 'إدارة وصلني';
+
+  @override
+  String get welcomeAdministrator => 'مرحبًا، أيها المشرف';
+
+  @override
+  String get awaitingReview => 'في انتظار المراجعة';
+
+  @override
+  String get requireAttention => 'تتطلب الانتباه';
+
+  @override
+  String get moderationCenter => 'مركز المراقبة والإشراف';
+
+  @override
+  String get scheduleModeration => 'مراجعة المواعيد';
+
+  @override
+  String get scheduleModerationDesc => 'التحقق من المواعيد المقترحة من المجتمع';
+
+  @override
+  String get incidentModeration => 'مراقبة البلاغات والحوادث';
+
+  @override
+  String get incidentModerationDesc => 'متابعة التأخيرات والأعطال والازدحام';
+
+  @override
+  String get userManagement => 'إدارة المستخدمين';
+
+  @override
+  String get userManagementDesc => 'عرض حسابات المستخدمين وإدارة حالتهم';
+
+  @override
+  String get rejectionReason => 'سبب الرفض';
+
+  @override
+  String get rejectionReasonHint => 'مثال: موعد غير دقيق، مكرر...';
+
+  @override
+  String get rejectScheduleDialogTitle => 'رفض مقترح الموعد';
+
+  @override
+  String get confirmReject => 'تأكيد الرفض';
+
+  @override
+  String get active => 'نشط';
+
+  @override
+  String get inactive => 'معطل';
+
+  @override
+  String get searchUsersHint => 'بحث بالاسم أو البريد الإلكتروني...';
+
+  @override
+  String get reputation => 'السمعة';
+
+  @override
+  String get deactivateAccount => 'تعطيل';
+
+  @override
+  String get activateAccount => 'تفعيل';
+
+  @override
+  String get userStatusUpdated => 'تم تحديث حالة الحساب';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get filterStatus => 'تصفية حسب الحالة';
+
+  @override
+  String get pending => 'معلق';
+
+  @override
+  String get approved => 'مقبول';
+
+  @override
+  String get rejected => 'مرفوض';
+
+  @override
+  String get switchToPassenger => 'وضع المسافر';
+
+  @override
+  String itemsPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count معلقة',
+      one: '1 معلق',
+      zero: '0 معلق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مستخدمين',
+      one: 'مستخدم واحد',
+      zero: '0 مستخدم',
+    );
+    return '$_temp0';
+  }
 }

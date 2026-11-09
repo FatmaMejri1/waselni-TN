@@ -44,13 +44,24 @@ service cloud.firestore {
         && request.resource.data.isActive == true;
 
       allow read: if isSignedIn()
-        && request.auth.uid == userId;
+        && (request.auth.uid == userId || isAdmin());
 
       allow update: if isSignedIn()
-        && request.auth.uid == userId
-        && request.resource.data.diff(resource.data)
-          .affectedKeys().hasOnly(['displayName'])
-        && request.resource.data.displayName is string;
+        && (
+          (
+            request.auth.uid == userId
+            && request.resource.data.diff(resource.data)
+              .affectedKeys().hasOnly(['displayName'])
+            && request.resource.data.displayName is string
+          )
+          ||
+          (
+            isAdmin()
+            && request.resource.data.diff(resource.data)
+              .affectedKeys().hasOnly(['isActive'])
+            && request.resource.data.isActive is bool
+          )
+        );
 
       allow delete: if false;
 

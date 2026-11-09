@@ -586,4 +586,113 @@ class AppLocalizationsEn extends AppLocalizations {
   String submittedBy(String name) {
     return 'Submitted by $name';
   }
+
+  @override
+  String get waselniAdmin => 'WASELNI ADMIN';
+
+  @override
+  String get welcomeAdministrator => 'Welcome, Administrator';
+
+  @override
+  String get awaitingReview => 'Awaiting review';
+
+  @override
+  String get requireAttention => 'Require attention';
+
+  @override
+  String get moderationCenter => 'Moderation Center';
+
+  @override
+  String get scheduleModeration => 'Schedule Moderation';
+
+  @override
+  String get scheduleModerationDesc => 'Review community-submitted schedules';
+
+  @override
+  String get incidentModeration => 'Incident Moderation';
+
+  @override
+  String get incidentModerationDesc =>
+      'Review delays, breakdowns, overcrowding';
+
+  @override
+  String get userManagement => 'User Management';
+
+  @override
+  String get userManagementDesc => 'View users and manage account status';
+
+  @override
+  String get rejectionReason => 'Rejection reason';
+
+  @override
+  String get rejectionReasonHint => 'E.g. Inaccurate schedule, duplicate...';
+
+  @override
+  String get rejectScheduleDialogTitle => 'Reject Schedule Proposal';
+
+  @override
+  String get confirmReject => 'Confirm Rejection';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get inactive => 'Inactive';
+
+  @override
+  String get searchUsersHint => 'Search by name or email...';
+
+  @override
+  String get reputation => 'Reputation';
+
+  @override
+  String get deactivateAccount => 'Deactivate';
+
+  @override
+  String get activateAccount => 'Activate';
+
+  @override
+  String get userStatusUpdated => 'User status updated';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get filterStatus => 'Filter by status';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get approved => 'Approved';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get switchToPassenger => 'Passenger Mode';
+
+  @override
+  String itemsPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending',
+      one: '1 pending',
+      zero: '0 pending',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count users',
+      one: '1 user',
+      zero: '0 users',
+    );
+    return '$_temp0';
+  }
 }

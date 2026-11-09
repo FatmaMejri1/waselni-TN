@@ -273,5 +273,45 @@
       "name": { "type": "String" }
     }
   },
-  "operatingDays": "Operating days"
+  "operatingDays": "Operating days",
+  "waselniAdmin": "WASELNI ADMIN",
+  "welcomeAdministrator": "Welcome, Administrator",
+  "awaitingReview": "Awaiting review",
+  "requireAttention": "Require attention",
+  "moderationCenter": "Moderation Center",
+  "scheduleModeration": "Schedule Moderation",
+  "scheduleModerationDesc": "Review community-submitted schedules",
+  "incidentModeration": "Incident Moderation",
+  "incidentModerationDesc": "Review delays, breakdowns, overcrowding",
+  "userManagement": "User Management",
+  "userManagementDesc": "View users and manage account status",
+  "rejectionReason": "Rejection reason",
+  "rejectionReasonHint": "E.g. Inaccurate schedule, duplicate...",
+  "rejectScheduleDialogTitle": "Reject Schedule Proposal",
+  "confirmReject": "Confirm Rejection",
+  "active": "Active",
+  "inactive": "Inactive",
+  "searchUsersHint": "Search by name or email...",
+  "reputation": "Reputation",
+  "deactivateAccount": "Deactivate",
+  "activateAccount": "Activate",
+  "userStatusUpdated": "User status updated",
+  "all": "All",
+  "filterStatus": "Filter by status",
+  "pending": "Pending",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "switchToPassenger": "Passenger Mode",
+  "itemsPendingCount": "{count, plural, =0{0 pending} =1{1 pending} other{{count} pending}}",
+  "@itemsPendingCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "usersCount": "{count, plural, =0{0 users} =1{1 user} other{{count} users}}",
+  "@usersCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
-import '../../features/admin/presentation/admin_dashboard_screen.dart';
+import '../../features/admin/presentation/screens/admin_dashboard_screen.dart';
+import '../../features/admin/presentation/screens/schedule_moderation_screen.dart';
+import '../../features/admin/presentation/screens/incident_moderation_screen.dart';
+import '../../features/admin/presentation/screens/user_management_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
@@ -86,6 +89,15 @@ class AppRouter {
 
       case Routes.adminDashboard:
         return _page(const AdminDashboardScreen(), settings);
+
+      case Routes.adminScheduleModeration:
+        return _page(const ScheduleModerationScreen(), settings);
+
+      case Routes.adminIncidentModeration:
+        return _page(const IncidentModerationScreen(), settings);
+
+      case Routes.adminUserManagement:
+        return _page(const UserManagementScreen(), settings);
 
       default:
         return _page(const PlaceholderScreen(title: 'Not found'), settings);

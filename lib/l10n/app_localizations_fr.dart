@@ -590,4 +590,114 @@ class AppLocalizationsFr extends AppLocalizations {
   String submittedBy(String name) {
     return 'Proposé par $name';
   }
+
+  @override
+  String get waselniAdmin => 'WASELNI ADMIN';
+
+  @override
+  String get welcomeAdministrator => 'Bienvenue, Administrateur';
+
+  @override
+  String get awaitingReview => 'En attente de révision';
+
+  @override
+  String get requireAttention => 'Nécessite votre attention';
+
+  @override
+  String get moderationCenter => 'Centre de modération';
+
+  @override
+  String get scheduleModeration => 'Modération des horaires';
+
+  @override
+  String get scheduleModerationDesc =>
+      'Valider les horaires proposés par la communauté';
+
+  @override
+  String get incidentModeration => 'Modération des incidents';
+
+  @override
+  String get incidentModerationDesc =>
+      'Gérer les retards, pannes et perturbations';
+
+  @override
+  String get userManagement => 'Gestion des utilisateurs';
+
+  @override
+  String get userManagementDesc => 'Consulter les comptes et gérer leur statut';
+
+  @override
+  String get rejectionReason => 'Motif du refus';
+
+  @override
+  String get rejectionReasonHint => 'Ex : Horaire inexact, doublon...';
+
+  @override
+  String get rejectScheduleDialogTitle => 'Rejeter la proposition d\'horaire';
+
+  @override
+  String get confirmReject => 'Confirmer le rejet';
+
+  @override
+  String get active => 'Actif';
+
+  @override
+  String get inactive => 'Désactivé';
+
+  @override
+  String get searchUsersHint => 'Rechercher par nom ou email...';
+
+  @override
+  String get reputation => 'Réputation';
+
+  @override
+  String get deactivateAccount => 'Désactiver';
+
+  @override
+  String get activateAccount => 'Activer';
+
+  @override
+  String get userStatusUpdated => 'Statut utilisateur mis à jour';
+
+  @override
+  String get all => 'Tous';
+
+  @override
+  String get filterStatus => 'Filtrer par statut';
+
+  @override
+  String get pending => 'En attente';
+
+  @override
+  String get approved => 'Approuvé';
+
+  @override
+  String get rejected => 'Rejeté';
+
+  @override
+  String get switchToPassenger => 'Mode Voyageur';
+
+  @override
+  String itemsPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count en attente',
+      one: '1 en attente',
+      zero: '0 en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count utilisateurs',
+      one: '1 utilisateur',
+      zero: '0 utilisateur',
+    );
+    return '$_temp0';
+  }
 }

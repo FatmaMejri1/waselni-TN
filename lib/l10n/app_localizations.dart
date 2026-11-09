@@ -1119,6 +1119,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Submitted by {name}'**
   String submittedBy(String name);
+
+  /// No description provided for @waselniAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'WASELNI ADMIN'**
+  String get waselniAdmin;
+
+  /// No description provided for @welcomeAdministrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, Administrator'**
+  String get welcomeAdministrator;
+
+  /// No description provided for @awaitingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting review'**
+  String get awaitingReview;
+
+  /// No description provided for @requireAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Require attention'**
+  String get requireAttention;
+
+  /// No description provided for @moderationCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation Center'**
+  String get moderationCenter;
+
+  /// No description provided for @scheduleModeration.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Moderation'**
+  String get scheduleModeration;
+
+  /// No description provided for @scheduleModerationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review community-submitted schedules'**
+  String get scheduleModerationDesc;
+
+  /// No description provided for @incidentModeration.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident Moderation'**
+  String get incidentModeration;
+
+  /// No description provided for @incidentModerationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review delays, breakdowns, overcrowding'**
+  String get incidentModerationDesc;
+
+  /// No description provided for @userManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'User Management'**
+  String get userManagement;
+
+  /// No description provided for @userManagementDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'View users and manage account status'**
+  String get userManagementDesc;
+
+  /// No description provided for @rejectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejection reason'**
+  String get rejectionReason;
+
+  /// No description provided for @rejectionReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. Inaccurate schedule, duplicate...'**
+  String get rejectionReasonHint;
+
+  /// No description provided for @rejectScheduleDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject Schedule Proposal'**
+  String get rejectScheduleDialogTitle;
+
+  /// No description provided for @confirmReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Rejection'**
+  String get confirmReject;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive;
+
+  /// No description provided for @searchUsersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or email...'**
+  String get searchUsersHint;
+
+  /// No description provided for @reputation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reputation'**
+  String get reputation;
+
+  /// No description provided for @deactivateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get deactivateAccount;
+
+  /// No description provided for @activateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate'**
+  String get activateAccount;
+
+  /// No description provided for @userStatusUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'User status updated'**
+  String get userStatusUpdated;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @filterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by status'**
+  String get filterStatus;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get approved;
+
+  /// No description provided for @rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get rejected;
+
+  /// No description provided for @switchToPassenger.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger Mode'**
+  String get switchToPassenger;
+
+  /// No description provided for @itemsPendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 pending} =1{1 pending} other{{count} pending}}'**
+  String itemsPendingCount(int count);
+
+  /// No description provided for @usersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 users} =1{1 user} other{{count} users}}'**
+  String usersCount(int count);
 }
 
 class _AppLocalizationsDelegate

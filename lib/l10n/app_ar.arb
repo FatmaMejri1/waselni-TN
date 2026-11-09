@@ -266,5 +266,45 @@
       "name": { "type": "String" }
     }
   },
-  "operatingDays": "أيام العمل"
+  "operatingDays": "أيام العمل",
+  "waselniAdmin": "إدارة وصلني",
+  "welcomeAdministrator": "مرحبًا، أيها المشرف",
+  "awaitingReview": "في انتظار المراجعة",
+  "requireAttention": "تتطلب الانتباه",
+  "moderationCenter": "مركز المراقبة والإشراف",
+  "scheduleModeration": "مراجعة المواعيد",
+  "scheduleModerationDesc": "التحقق من المواعيد المقترحة من المجتمع",
+  "incidentModeration": "مراقبة البلاغات والحوادث",
+  "incidentModerationDesc": "متابعة التأخيرات والأعطال والازدحام",
+  "userManagement": "إدارة المستخدمين",
+  "userManagementDesc": "عرض حسابات المستخدمين وإدارة حالتهم",
+  "rejectionReason": "سبب الرفض",
+  "rejectionReasonHint": "مثال: موعد غير دقيق، مكرر...",
+  "rejectScheduleDialogTitle": "رفض مقترح الموعد",
+  "confirmReject": "تأكيد الرفض",
+  "active": "نشط",
+  "inactive": "معطل",
+  "searchUsersHint": "بحث بالاسم أو البريد الإلكتروني...",
+  "reputation": "السمعة",
+  "deactivateAccount": "تعطيل",
+  "activateAccount": "تفعيل",
+  "userStatusUpdated": "تم تحديث حالة الحساب",
+  "all": "الكل",
+  "filterStatus": "تصفية حسب الحالة",
+  "pending": "معلق",
+  "approved": "مقبول",
+  "rejected": "مرفوض",
+  "switchToPassenger": "وضع المسافر",
+  "itemsPendingCount": "{count, plural, =0{0 معلق} =1{1 معلق} other{{count} معلقة}}",
+  "@itemsPendingCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "usersCount": "{count, plural, =0{0 مستخدم} =1{مستخدم واحد} other{{count} مستخدمين}}",
+  "@usersCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

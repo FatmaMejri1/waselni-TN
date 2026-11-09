@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -17,6 +18,7 @@ import '../constants/routes.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  if (kIsWeb) return;
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   debugPrint('Background message received: ${message.messageId}');
@@ -75,18 +77,20 @@ class NotificationService {
   );
 
   static Future<void> initialize() async {
-    await _localNotifications.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-      ),
-      onDidReceiveNotificationResponse: _handleLocalNotificationTap,
-    );
+    if (!kIsWeb) {
+      await _localNotifications.initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        ),
+        onDidReceiveNotificationResponse: _handleLocalNotificationTap,
+      );
 
-    await _localNotifications
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.createNotificationChannel(_channel);
+      await _localNotifications
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.createNotificationChannel(_channel);
+    }
 
     await _requestPermission();
 
@@ -97,9 +101,8 @@ class NotificationService {
       if (currentUser != null && token != null) {
         await saveTokenForUser(currentUser.uid, token: token);
       }
-    } catch (error, stackTrace) {
-      debugPrint('FCM token error: $error');
-      debugPrintStack(stackTrace: stackTrace);
+    } catch (error) {
+      debugPrint('FCM token registration skipped or unavailable on this platform: $error');
     }
 
     _messaging.onTokenRefresh.listen((newToken) {
@@ -172,21 +175,23 @@ class NotificationService {
       debugPrintStack(stackTrace: stackTrace);
     }
 
-    await _localNotifications.show(
-      id: savedNotification.id.hashCode,
-      title: savedNotification.title,
-      body: savedNotification.body,
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          _channel.id,
-          _channel.name,
-          channelDescription: _channel.description,
-          importance: Importance.high,
-          priority: Priority.high,
+    if (!kIsWeb) {
+      await _localNotifications.show(
+        id: savedNotification.id.hashCode,
+        title: savedNotification.title,
+        body: savedNotification.body,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channel.id,
+            _channel.name,
+            channelDescription: _channel.description,
+            importance: Importance.high,
+            priority: Priority.high,
+          ),
         ),
-      ),
-      payload: jsonEncode(message.data),
-    );
+        payload: jsonEncode(message.data),
+      );
+    }
   }
 
   static void _handleRemoteNotificationTap(RemoteMessage message) {

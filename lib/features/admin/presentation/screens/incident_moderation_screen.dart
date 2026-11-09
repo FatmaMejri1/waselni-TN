@@ -315,13 +315,17 @@ class _IncidentModerationScreenState
 
                             Row(
                               children: [
-                                Text(
-                                  l10n.submittedBy(report.authorName),
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
+                                Expanded(
+                                  child: Text(
+                                    l10n.submittedBy(report.authorName),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
                                   ),
                                 ),
-                                const Spacer(),
+                                const SizedBox(width: 8),
                                 Icon(
                                   Icons.thumb_up_alt_outlined,
                                   size: 14,
@@ -355,42 +359,53 @@ class _IncidentModerationScreenState
                             ),
                             const Divider(height: 20),
 
-                            Row(
-                              children: [
-                                OutlinedButton.icon(
-                                  key: Key('dismiss_report_${report.id}'),
-                                  onPressed: () => _deleteReport(report),
-                                  icon: const Icon(Icons.delete_outline, size: 16),
-                                  label: Text(l10n.dismissReport),
-                                  style: OutlinedButton.styleFrom(
-                                    foregroundColor: Colors.red.shade700,
-                                    side: BorderSide(color: Colors.red.shade300),
-                                  ),
-                                ),
-                                const Spacer(),
-                                if (report.status != 'rejected') ...[
-                                  OutlinedButton(
-                                    key: Key('reject_report_${report.id}'),
-                                    onPressed: () => _rejectReport(report),
+                            SizedBox(
+                              width: double.infinity,
+                              child: Wrap(
+                                alignment: WrapAlignment.spaceBetween,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  OutlinedButton.icon(
+                                    key: Key('dismiss_report_${report.id}'),
+                                    onPressed: () => _deleteReport(report),
+                                    icon: const Icon(Icons.delete_outline, size: 16),
+                                    label: Text(l10n.dismissReport),
                                     style: OutlinedButton.styleFrom(
                                       foregroundColor: Colors.red.shade700,
                                       side: BorderSide(color: Colors.red.shade300),
                                     ),
-                                    child: Text(l10n.reject),
                                   ),
-                                  const SizedBox(width: 8),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                    children: [
+                                      if (report.status != 'rejected')
+                                        OutlinedButton(
+                                          key: Key('reject_report_${report.id}'),
+                                          onPressed: () => _rejectReport(report),
+                                          style: OutlinedButton.styleFrom(
+                                            foregroundColor: Colors.red.shade700,
+                                            side: BorderSide(color: Colors.red.shade300),
+                                          ),
+                                          child: Text(l10n.reject),
+                                        ),
+                                      if (report.status != 'approved')
+                                        FilledButton.icon(
+                                          key: Key('approve_report_${report.id}'),
+                                          onPressed: () => _approveReport(report),
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: Colors.green.shade700,
+                                          ),
+                                          icon: const Icon(Icons.check, size: 16),
+                                          label: Text(l10n.approve),
+                                        ),
+                                    ],
+                                  ),
                                 ],
-                                if (report.status != 'approved')
-                                  FilledButton.icon(
-                                    key: Key('approve_report_${report.id}'),
-                                    onPressed: () => _approveReport(report),
-                                    style: FilledButton.styleFrom(
-                                      backgroundColor: Colors.green.shade700,
-                                    ),
-                                    icon: const Icon(Icons.check, size: 16),
-                                    label: Text(l10n.approve),
-                                  ),
-                              ],
+                              ),
                             ),
                           ],
                         ),

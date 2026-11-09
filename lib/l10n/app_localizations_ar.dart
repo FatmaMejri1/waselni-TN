@@ -689,4 +689,27 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get liveIncidentsTab => 'الحوادث';
+
+  @override
+  String get noIncidentsOnLine => 'لا توجد حوادث مسجلة على هذا الخط.';
+
+  @override
+  String get trafficFluid => 'حركة المرور عادية وسلسة';
+
+  @override
+  String get reportIncidentForLine => 'الإبلاغ عن حادث على هذا الخط';
+
+  @override
+  String lineIncidentsActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حوادث جارية على هذا الخط',
+      one: 'حادث واحد جارٍ على هذا الخط',
+    );
+    return '$_temp0';
+  }
 }

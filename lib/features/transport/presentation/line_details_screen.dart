@@ -3,9 +3,11 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../core/constants/routes.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/favorite_provider.dart';
 import '../../../core/providers/live_tracking_provider.dart';
+import '../../../core/providers/report_provider.dart';
 import '../../../core/providers/schedule_provider.dart';
 import '../../../core/providers/transport_provider.dart';
 import '../../../l10n/app_localizations.dart';
@@ -14,6 +16,8 @@ import '../../live_tracking/domain/eta_calculator.dart';
 import '../../live_tracking/domain/vehicle_model.dart';
 import '../../live_tracking/presentation/widgets/vehicle_info_sheet.dart';
 import '../../live_tracking/presentation/widgets/vehicle_marker.dart';
+import '../../reports/domain/report_model.dart';
+import '../../reports/presentation/widgets/report_card.dart';
 import '../domain/line_model.dart';
 import '../domain/station_model.dart';
 import '../domain/transport_type.dart';
@@ -101,8 +105,11 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
           )
         : <String, StationEta>{};
 
+    final reportsAsync = ref.watch(lineReportsProvider(widget.line.id));
+    final lineReports = reportsAsync.asData?.value ?? [];
+
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           title: Text(widget.line.name),
@@ -137,6 +144,8 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
             indicatorColor: colorScheme.primary,
             labelColor: colorScheme.primary,
             unselectedLabelColor: colorScheme.onSurfaceVariant,
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
             tabs: [
               Tab(
                 icon: const Icon(Icons.navigation_rounded),
@@ -150,6 +159,17 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
                 icon: const Icon(Icons.access_time_rounded),
                 text: l10n.schedulesTab,
               ),
+              Tab(
+                icon: Badge(
+                  isLabelVisible: lineReports.isNotEmpty,
+                  label: Text('${lineReports.length}'),
+                  backgroundColor: Colors.red.shade700,
+                  child: const Icon(Icons.warning_amber_rounded),
+                ),
+                text: lineReports.isNotEmpty
+                    ? '${l10n.liveIncidentsTab} (${lineReports.length})'
+                    : l10n.liveIncidentsTab,
+              ),
             ],
           ),
         ),
@@ -158,18 +178,75 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
             // Compact Line Header Banner
             _buildHeaderBanner(context, l10n),
 
+            // Live Incident Warning Alert (if any active incident)
+            if (lineReports.isNotEmpty)
+              Container(
+                key: const Key('line_incident_banner'),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.amber.shade50,
+                  border: Border(
+                    bottom: BorderSide(
+                      color: Colors.amber.shade300,
+                      width: 1,
+                    ),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.warning_amber_rounded,
+                      color: Colors.amber.shade900,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.lineIncidentsActive(lineReports.length),
+                        style: TextStyle(
+                          color: Colors.amber.shade900,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: lineReports.first.type.color.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        lineReports.first.type.label(context),
+                        style: TextStyle(
+                          color: lineReports.first.type.color,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
             // Tabs Content
             Expanded(
               child: TabBarView(
                 children: [
                   // Tab 1: Live Interactive GPS Map for this line
-                  _buildLiveMapTab(context, stationsAsync, vehicles),
+                  _buildLiveMapTab(context, stationsAsync, vehicles, lineReports),
 
                   // Tab 2: Stations List with Real-time ETAs
-                  _buildStationsTab(context, l10n, stationsAsync, stationEtas),
+                  _buildStationsTab(context, l10n, stationsAsync, stationEtas, lineReports),
 
                   // Tab 3: Schedules List
                   _buildSchedulesTab(context, l10n, schedulesAsync),
+
+                  // Tab 4: Live Incidents & Community Reports
+                  _buildIncidentsTab(context, l10n, reportsAsync, lineReports),
                 ],
               ),
             ),
@@ -280,6 +357,7 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
     BuildContext context,
     AsyncValue<List<StationModel>> stationsAsync,
     List<VehicleModel> vehicles,
+    List<ReportModel> lineReports,
   ) {
     return stationsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -342,33 +420,69 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
                   markers: lineStations.asMap().entries.map((entry) {
                     final idx = entry.key + 1;
                     final st = entry.value;
+                    final hasIncident =
+                        lineReports.any((r) => r.stationId == st.id);
+
                     return Marker(
                       point: LatLng(st.latitude, st.longitude),
-                      width: 28,
-                      height: 28,
+                      width: 32,
+                      height: 32,
                       child: Tooltip(
-                        message: '$idx. ${st.name}',
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: _transportColor, width: 2.5),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.2),
-                                blurRadius: 4,
+                        message: hasIncident
+                            ? '$idx. ${st.name} ⚠️ (Incident)'
+                            : '$idx. ${st.name}',
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Container(
+                              width: 28,
+                              height: 28,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: hasIncident
+                                      ? Colors.orange.shade800
+                                      : _transportColor,
+                                  width: hasIncident ? 3.0 : 2.5,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.2),
+                                    blurRadius: 4,
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            '$idx',
-                            style: TextStyle(
-                              color: _transportColor,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
+                              alignment: Alignment.center,
+                              child: Text(
+                                '$idx',
+                                style: TextStyle(
+                                  color: hasIncident
+                                      ? Colors.orange.shade900
+                                      : _transportColor,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
-                          ),
+                            if (hasIncident)
+                              Positioned(
+                                top: -2,
+                                right: -2,
+                                child: Container(
+                                  padding: const EdgeInsets.all(2),
+                                  decoration: const BoxDecoration(
+                                    color: Colors.red,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.warning_amber_rounded,
+                                    size: 10,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                     );
@@ -483,6 +597,7 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
     AppLocalizations l10n,
     AsyncValue<List<StationModel>> stationsAsync,
     Map<String, StationEta> stationEtas,
+    List<ReportModel> lineReports,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -513,6 +628,9 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
             final station = stationMap[stationId];
             final title = station?.name ?? stationId;
             final eta = stationEtas[stationId];
+            final stationIncident = lineReports
+                .where((r) => r.stationId == stationId)
+                .firstOrNull;
 
             Widget? trailingWidget;
             if (eta != null) {
@@ -588,23 +706,205 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
             return ListTile(
               leading: CircleAvatar(
                 radius: 14,
-                backgroundColor: _transportColor.withValues(alpha: 0.15),
+                backgroundColor: stationIncident != null
+                    ? Colors.orange.shade100
+                    : _transportColor.withValues(alpha: 0.15),
                 child: Text(
                   '${index + 1}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: _transportColor,
+                    color: stationIncident != null
+                        ? Colors.orange.shade900
+                        : _transportColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-              title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+              title: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      title,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (stationIncident != null) ...[
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: stationIncident.type.color.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            stationIncident.type.icon,
+                            size: 11,
+                            color: stationIncident.type.color,
+                          ),
+                          const SizedBox(width: 3),
+                          Text(
+                            stationIncident.type.label(context),
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: stationIncident.type.color,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
               subtitle: station != null
                   ? Text('${station.latitude}, ${station.longitude}')
                   : null,
               trailing: trailingWidget,
             );
           },
+        );
+      },
+    );
+  }
+
+  Widget _buildIncidentsTab(
+    BuildContext context,
+    AppLocalizations l10n,
+    AsyncValue<List<ReportModel>> reportsAsync,
+    List<ReportModel> lineReports,
+  ) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return reportsAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => Center(child: Text(l10n.scheduleLoadError)),
+      data: (reports) {
+        return ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            // Status and Report CTA card
+            Card(
+              elevation: 0,
+              color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(
+                  color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Row(
+                  children: [
+                    Icon(
+                      reports.isEmpty
+                          ? Icons.check_circle_rounded
+                          : Icons.warning_rounded,
+                      color: reports.isEmpty
+                          ? Colors.green.shade700
+                          : Colors.orange.shade800,
+                      size: 26,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            reports.isEmpty
+                                ? l10n.trafficFluid
+                                : l10n.lineIncidentsActive(reports.length),
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: reports.isEmpty
+                                  ? Colors.green.shade800
+                                  : Colors.orange.shade900,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            reports.isEmpty
+                                ? l10n.noIncidentsOnLine
+                                : 'Signalé par les passagers en temps réel',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton.icon(
+                      key: const Key('report_incident_button'),
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      onPressed: () {
+                        Navigator.of(context).pushNamed(Routes.createReport);
+                      },
+                      icon: const Icon(Icons.add_alert, size: 16),
+                      label: Text(l10n.reportProblem),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // Incident reports list or empty placeholder
+            if (reports.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 40),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.verified_outlined,
+                        size: 64,
+                        color: Colors.green.shade600,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.noIncidentsOnLine,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        l10n.trafficFluid,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else ...[
+              Text(
+                'Incidents en cours (${reports.length})',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              ...reports.map((report) => ReportCard(report: report)),
+            ],
+          ],
         );
       },
     );

@@ -695,4 +695,27 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get liveIncidentsTab => 'Incidents';
+
+  @override
+  String get noIncidentsOnLine => 'No incidents reported on this line.';
+
+  @override
+  String get trafficFluid => 'Normal and smooth traffic';
+
+  @override
+  String get reportIncidentForLine => 'Report an incident on this line';
+
+  @override
+  String lineIncidentsActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active incidents on this line',
+      one: '1 active incident on this line',
+    );
+    return '$_temp0';
+  }
 }

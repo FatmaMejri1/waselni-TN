@@ -1299,6 +1299,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{0 users} =1{1 user} other{{count} users}}'**
   String usersCount(int count);
+
+  /// No description provided for @liveIncidentsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Incidents'**
+  String get liveIncidentsTab;
+
+  /// No description provided for @noIncidentsOnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'No incidents reported on this line.'**
+  String get noIncidentsOnLine;
+
+  /// No description provided for @trafficFluid.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal and smooth traffic'**
+  String get trafficFluid;
+
+  /// No description provided for @reportIncidentForLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Report an incident on this line'**
+  String get reportIncidentForLine;
+
+  /// No description provided for @lineIncidentsActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active incident on this line} other{{count} active incidents on this line}}'**
+  String lineIncidentsActive(int count);
 }
 
 class _AppLocalizationsDelegate

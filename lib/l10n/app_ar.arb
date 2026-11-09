@@ -306,5 +306,15 @@
     "placeholders": {
       "count": { "type": "int" }
     }
+  },
+  "liveIncidentsTab": "الحوادث",
+  "noIncidentsOnLine": "لا توجد حوادث مسجلة على هذا الخط.",
+  "trafficFluid": "حركة المرور عادية وسلسة",
+  "reportIncidentForLine": "الإبلاغ عن حادث على هذا الخط",
+  "lineIncidentsActive": "{count, plural, =1{حادث واحد جارٍ على هذا الخط} other{{count} حوادث جارية على هذا الخط}}",
+  "@lineIncidentsActive": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
   }
 }

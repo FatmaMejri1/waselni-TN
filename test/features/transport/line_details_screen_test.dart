@@ -7,6 +7,8 @@ import 'package:waselni/core/providers/auth_provider.dart';
 import 'package:waselni/core/providers/live_tracking_provider.dart';
 import 'package:waselni/core/router/app_router.dart';
 import 'package:waselni/features/live_tracking/domain/vehicle_model.dart';
+import 'package:waselni/features/reports/domain/report_model.dart';
+import 'package:waselni/features/reports/domain/report_type.dart';
 import 'package:waselni/features/schedules/domain/schedule_model.dart';
 import 'package:waselni/features/schedules/domain/schedule_source.dart';
 import 'package:waselni/features/schedules/domain/schedule_status.dart';
@@ -209,5 +211,67 @@ void main() {
         expect(find.text('Bus • L1'), findsOneWidget);
       },
     );
+
+    testWidgets('displays live incidents alert banner and incidents tab with report card', (
+      tester,
+    ) async {
+      await fakeFirestore
+          .collection(FirestorePaths.stations)
+          .doc(station1.id)
+          .set(station1.toMap());
+
+      final report = ReportModel(
+        id: 'rep-line-1',
+        authorId: 'u-1',
+        authorName: 'Karim',
+        lineId: testLine.id,
+        stationId: station1.id,
+        transportType: TransportType.bus,
+        type: ReportType.breakdown,
+        description: 'Panne de bus bloquant la voie',
+        confirmationCount: 4,
+        contestationCount: 0,
+        createdAt: now,
+      );
+
+      await fakeFirestore
+          .collection(FirestorePaths.reports)
+          .doc(report.id)
+          .set(report.toMap());
+
+      await pumpScreen(tester, LineDetailsScreen(line: testLine));
+
+      // Warning alert banner should be visible
+      expect(find.byKey(const Key('line_incident_banner')), findsOneWidget);
+      expect(find.text('1 incident en cours sur cette ligne'), findsWidgets);
+      expect(find.text('Panne / Incident'), findsWidgets);
+
+      // Tab bar should display Incidents badge
+      expect(find.text('Incidents (1)'), findsOneWidget);
+
+      // Switch to Incidents tab
+      await tester.tap(find.text('Incidents (1)'));
+      await tester.pumpAndSettle();
+
+      // Incidents tab contents
+      expect(find.text('Panne de bus bloquant la voie'), findsOneWidget);
+      expect(find.byKey(const Key('report_incident_button')), findsOneWidget);
+    });
+
+    testWidgets('displays fluid traffic and empty state in incidents tab when no incidents exist', (
+      tester,
+    ) async {
+      await pumpScreen(tester, LineDetailsScreen(line: testLine));
+
+      // No incident banner
+      expect(find.byKey(const Key('line_incident_banner')), findsNothing);
+
+      // Switch to Incidents tab
+      await tester.tap(find.text('Incidents'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Trafic normal et fluide'), findsWidgets);
+      expect(find.text('Aucun incident signalé sur cette ligne.'), findsWidgets);
+    });
   });
 }

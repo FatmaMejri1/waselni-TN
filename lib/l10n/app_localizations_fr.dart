@@ -700,4 +700,27 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get liveIncidentsTab => 'Incidents';
+
+  @override
+  String get noIncidentsOnLine => 'Aucun incident signalé sur cette ligne.';
+
+  @override
+  String get trafficFluid => 'Trafic normal et fluide';
+
+  @override
+  String get reportIncidentForLine => 'Signaler un incident sur cette ligne';
+
+  @override
+  String lineIncidentsActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count incidents en cours sur cette ligne',
+      one: '1 incident en cours sur cette ligne',
+    );
+    return '$_temp0';
+  }
 }

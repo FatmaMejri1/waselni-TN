@@ -312,5 +312,15 @@
     "placeholders": {
       "count": { "type": "int" }
     }
+  },
+  "liveIncidentsTab": "Incidents",
+  "noIncidentsOnLine": "Aucun incident signalé sur cette ligne.",
+  "trafficFluid": "Trafic normal et fluide",
+  "reportIncidentForLine": "Signaler un incident sur cette ligne",
+  "lineIncidentsActive": "{count, plural, =1{1 incident en cours sur cette ligne} other{{count} incidents en cours sur cette ligne}}",
+  "@lineIncidentsActive": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
   }
 }

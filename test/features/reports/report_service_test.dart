@@ -72,6 +72,56 @@ void main() {
       expect(list.length, 2);
       expect(list.first.id, 'rep_2'); // newest first
     });
+
+    test('approveReport updates report status to approved with adminId', () async {
+      final report = ReportModel(
+        id: 'rep_1',
+        authorId: 'u1',
+        authorName: 'Mohamed',
+        lineId: 'line_metro_1',
+        transportType: TransportType.metro,
+        type: ReportType.breakdown,
+        description: 'Panne',
+        createdAt: DateTime(2026, 1, 1),
+      );
+      await reportService.submitReport(report);
+
+      await reportService.approveReport(reportId: 'rep_1', adminId: 'admin_123');
+
+      final doc = await fakeFirestore
+          .collection(FirestorePaths.reports)
+          .doc('rep_1')
+          .get();
+
+      expect(doc.data()?['status'], 'approved');
+      expect(doc.data()?['reviewedBy'], 'admin_123');
+      expect(doc.data()?['reviewedAt'], isNotNull);
+    });
+
+    test('rejectReport updates report status to rejected with adminId', () async {
+      final report = ReportModel(
+        id: 'rep_2',
+        authorId: 'u2',
+        authorName: 'Ali',
+        lineId: 'line_bus_28',
+        transportType: TransportType.bus,
+        type: ReportType.delay,
+        description: 'Retard',
+        createdAt: DateTime(2026, 1, 1),
+      );
+      await reportService.submitReport(report);
+
+      await reportService.rejectReport(reportId: 'rep_2', adminId: 'admin_456');
+
+      final doc = await fakeFirestore
+          .collection(FirestorePaths.reports)
+          .doc('rep_2')
+          .get();
+
+      expect(doc.data()?['status'], 'rejected');
+      expect(doc.data()?['reviewedBy'], 'admin_456');
+      expect(doc.data()?['reviewedAt'], isNotNull);
+    });
   });
 }
 

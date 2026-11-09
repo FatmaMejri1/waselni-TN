@@ -15,6 +15,9 @@ class ReportModel {
     required this.description,
     this.confirmationCount = 0,
     this.contestationCount = 0,
+    this.status = 'pending',
+    this.reviewedBy,
+    this.reviewedAt,
     required this.createdAt,
   });
 
@@ -28,6 +31,9 @@ class ReportModel {
   final String description;
   final int confirmationCount;
   final int contestationCount;
+  final String status;
+  final String? reviewedBy;
+  final DateTime? reviewedAt;
   final DateTime createdAt;
 
   Map<String, dynamic> toMap() {
@@ -42,6 +48,9 @@ class ReportModel {
       'description': description,
       'confirmationCount': confirmationCount,
       'contestationCount': contestationCount,
+      'status': status,
+      if (reviewedBy != null) 'reviewedBy': reviewedBy,
+      if (reviewedAt != null) 'reviewedAt': Timestamp.fromDate(reviewedAt!),
       'createdAt': Timestamp.fromDate(createdAt),
     };
   }
@@ -67,6 +76,11 @@ class ReportModel {
       description: map['description'] as String? ?? '',
       confirmationCount: (map['confirmationCount'] as num?)?.toInt() ?? 0,
       contestationCount: (map['contestationCount'] as num?)?.toInt() ?? 0,
+      status: map['status'] as String? ?? 'pending',
+      reviewedBy: map['reviewedBy'] as String?,
+      reviewedAt: map['reviewedAt'] is Timestamp
+          ? (map['reviewedAt'] as Timestamp).toDate()
+          : null,
       createdAt: map['createdAt'] is Timestamp
           ? (map['createdAt'] as Timestamp).toDate()
           : DateTime.now(),
@@ -84,6 +98,9 @@ class ReportModel {
     String? description,
     int? confirmationCount,
     int? contestationCount,
+    String? status,
+    String? reviewedBy,
+    DateTime? reviewedAt,
     DateTime? createdAt,
   }) {
     return ReportModel(
@@ -97,6 +114,9 @@ class ReportModel {
       description: description ?? this.description,
       confirmationCount: confirmationCount ?? this.confirmationCount,
       contestationCount: contestationCount ?? this.contestationCount,
+      status: status ?? this.status,
+      reviewedBy: reviewedBy ?? this.reviewedBy,
+      reviewedAt: reviewedAt ?? this.reviewedAt,
       createdAt: createdAt ?? this.createdAt,
     );
   }

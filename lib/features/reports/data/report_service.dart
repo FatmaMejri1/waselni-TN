@@ -130,4 +130,28 @@ class ReportService {
   Future<void> deleteReport(String reportId) {
     return _reportsCollection.doc(reportId).delete();
   }
+
+  /// Approves an incident report (triggers Cloud Function push alerts to favorite passengers).
+  Future<void> approveReport({
+    required String reportId,
+    required String adminId,
+  }) {
+    return _reportsCollection.doc(reportId).update({
+      'status': 'approved',
+      'reviewedBy': adminId,
+      'reviewedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  /// Rejects an incident report.
+  Future<void> rejectReport({
+    required String reportId,
+    required String adminId,
+  }) {
+    return _reportsCollection.doc(reportId).update({
+      'status': 'rejected',
+      'reviewedBy': adminId,
+      'reviewedAt': FieldValue.serverTimestamp(),
+    });
+  }
 }

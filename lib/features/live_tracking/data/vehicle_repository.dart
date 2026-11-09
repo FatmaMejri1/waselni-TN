@@ -20,17 +20,16 @@ abstract class VehicleRepository {
 }
 
 class VehicleRepositoryImpl implements VehicleRepository {
-  final GpsApiService _apiService;
+  final GpsApiService apiService;
 
-  VehicleRepositoryImpl({required GpsApiService apiService})
-      : _apiService = apiService;
+  VehicleRepositoryImpl({required this.apiService});
 
   @override
   Future<List<VehicleModel>> getVehicles({
     TransportType? transportType,
     String? lineId,
   }) async {
-    return _apiService.fetchVehicles(
+    return apiService.fetchVehicles(
       transportType: transportType,
       lineId: lineId,
     );
@@ -44,7 +43,7 @@ class VehicleRepositoryImpl implements VehicleRepository {
     required TransportType transportType,
     required List<List<double>> stationCoordinates,
   }) async {
-    return _apiService.fetchVehiclesForLine(
+    return apiService.fetchVehiclesForLine(
       lineId: lineId,
       lineCode: lineCode,
       lineName: lineName,
@@ -55,7 +54,7 @@ class VehicleRepositoryImpl implements VehicleRepository {
 
   @override
   Future<VehicleModel?> getVehicleById(String id) async {
-    final list = await _apiService.fetchVehicles();
+    final list = await apiService.fetchVehicles();
     try {
       return list.firstWhere((v) => v.id == id);
     } catch (_) {

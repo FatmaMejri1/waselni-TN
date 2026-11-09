@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +9,10 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../../features/notifications/data/notification_database.dart';
 import '../../features/notifications/domain/notification_model.dart';
+import '../../features/transport/domain/line_model.dart';
+import '../../features/transport/presentation/line_details_screen.dart';
 import '../../firebase_options.dart';
+import '../constants/firestore_paths.dart';
 import '../constants/routes.dart';
 
 @pragma('vm:entry-point')
@@ -88,10 +93,21 @@ class NotificationService {
     try {
       final token = await _messaging.getToken();
       debugPrint('FCM registration token: $token');
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser != null && token != null) {
+        await saveTokenForUser(currentUser.uid, token: token);
+      }
     } catch (error, stackTrace) {
       debugPrint('FCM token error: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
+
+    _messaging.onTokenRefresh.listen((newToken) {
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser != null) {
+        saveTokenForUser(currentUser.uid, token: newToken);
+      }
+    });
 
     FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
     FirebaseMessaging.onMessageOpenedApp.listen(_handleRemoteNotificationTap);
@@ -99,6 +115,26 @@ class NotificationService {
     final initialMessage = await _messaging.getInitialMessage();
     if (initialMessage != null) {
       _handleRemoteNotificationTap(initialMessage);
+    }
+  }
+
+  /// Saves the user's FCM push token to Firestore for Cloud Functions targeting.
+  static Future<void> saveTokenForUser(
+    String userId, {
+    String? token,
+    FirebaseFirestore? firestore,
+  }) async {
+    try {
+      final fcmToken = token ?? await _messaging.getToken();
+      if (fcmToken == null || fcmToken.isEmpty) return;
+
+      final db = firestore ?? FirebaseFirestore.instance;
+      await db.collection(FirestorePaths.users).doc(userId).update({
+        'fcmToken': fcmToken,
+      });
+      debugPrint('FCM token saved for user $userId');
+    } catch (e) {
+      debugPrint('Failed to save FCM token for user $userId: $e');
     }
   }
 
@@ -172,12 +208,39 @@ class NotificationService {
     }
   }
 
-  static void _navigateFromData(Map<String, dynamic> data) {
+  static Future<void> _navigateFromData(Map<String, dynamic> data) async {
     final navigator = navigatorKey.currentState;
 
     if (navigator == null) {
       debugPrint('Navigator is not ready yet.');
       return;
+    }
+
+    final screen = data['screen'] as String?;
+    final lineId = data['lineId'] as String?;
+
+    if ((screen == Routes.lineDetails || lineId != null) && lineId != null) {
+      try {
+        final doc = await FirebaseFirestore.instance
+            .collection(FirestorePaths.lines)
+            .doc(lineId)
+            .get();
+
+        if (doc.exists && doc.data() != null) {
+          final line = LineModel.fromMap(doc.data()!);
+          final initialTab = data['initialTab'] == 'incidents' ? 3 : 0;
+          navigator.pushNamed(
+            Routes.lineDetails,
+            arguments: LineDetailsArguments(
+              line: line,
+              initialTabIndex: initialTab,
+            ),
+          );
+          return;
+        }
+      } catch (error) {
+        debugPrint('Error navigating to line from notification: $error');
+      }
     }
 
     navigator.pushNamed(_targetScreen(data));

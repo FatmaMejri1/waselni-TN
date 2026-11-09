@@ -111,6 +111,58 @@ void main() {
       expect(find.text('Signalement supprimé'), findsOneWidget);
     });
 
+    testWidgets('approves incident report when approve button is tapped', (
+      tester,
+    ) async {
+      when(() => mockReportService.approveReport(
+            reportId: any(named: 'reportId'),
+            adminId: any(named: 'adminId'),
+          )).thenAnswer((_) async {});
+
+      await tester.pumpWidget(createSubject(
+        reports: [testReport],
+        lines: [testLine],
+      ));
+      await tester.pumpAndSettle();
+
+      final approveBtn = find.byKey(const Key('approve_report_rep_1'));
+      expect(approveBtn, findsOneWidget);
+
+      await tester.tap(approveBtn);
+      await tester.pumpAndSettle();
+
+      verify(() => mockReportService.approveReport(
+            reportId: 'rep_1',
+            adminId: any(named: 'adminId'),
+          )).called(1);
+    });
+
+    testWidgets('rejects incident report when reject button is tapped', (
+      tester,
+    ) async {
+      when(() => mockReportService.rejectReport(
+            reportId: any(named: 'reportId'),
+            adminId: any(named: 'adminId'),
+          )).thenAnswer((_) async {});
+
+      await tester.pumpWidget(createSubject(
+        reports: [testReport],
+        lines: [testLine],
+      ));
+      await tester.pumpAndSettle();
+
+      final rejectBtn = find.byKey(const Key('reject_report_rep_1'));
+      expect(rejectBtn, findsOneWidget);
+
+      await tester.tap(rejectBtn);
+      await tester.pumpAndSettle();
+
+      verify(() => mockReportService.rejectReport(
+            reportId: 'rep_1',
+            adminId: any(named: 'adminId'),
+          )).called(1);
+    });
+
     testWidgets('displays empty state when no reports', (tester) async {
       await tester.pumpWidget(createSubject(reports: []));
       await tester.pumpAndSettle();

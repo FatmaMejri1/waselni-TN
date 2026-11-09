@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/providers/admin_provider.dart';
+import '../../../../core/providers/auth_provider.dart';
 import '../../../../core/providers/report_provider.dart';
 import '../../../../core/providers/transport_provider.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -20,6 +21,60 @@ class IncidentModerationScreen extends ConsumerStatefulWidget {
 class _IncidentModerationScreenState
     extends ConsumerState<IncidentModerationScreen> {
   ReportType? _selectedTypeFilter;
+
+  Future<void> _approveReport(ReportModel report) async {
+    final l10n = AppLocalizations.of(context)!;
+    final currentUser = ref.read(currentUserProvider).asData?.value;
+    final adminId = currentUser?.id ?? 'admin';
+
+    try {
+      await ref.read(reportServiceProvider).approveReport(
+            reportId: report.id,
+            adminId: adminId,
+          );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${l10n.approved} - Notifications envoyées aux favoris'),
+            backgroundColor: Colors.green.shade700,
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    }
+  }
+
+  Future<void> _rejectReport(ReportModel report) async {
+    final l10n = AppLocalizations.of(context)!;
+    final currentUser = ref.read(currentUserProvider).asData?.value;
+    final adminId = currentUser?.id ?? 'admin';
+
+    try {
+      await ref.read(reportServiceProvider).rejectReport(
+            reportId: report.id,
+            adminId: adminId,
+          );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.rejected),
+            backgroundColor: Colors.red.shade700,
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    }
+  }
 
   Future<void> _deleteReport(ReportModel report) async {
     final l10n = AppLocalizations.of(context)!;
@@ -216,6 +271,38 @@ class _IncidentModerationScreenState
                                     ),
                                   ),
                                 ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: (report.status == 'approved'
+                                            ? Colors.green
+                                            : report.status == 'rejected'
+                                                ? Colors.red
+                                                : Colors.amber)
+                                        .withValues(alpha: 0.15),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    (report.status == 'approved'
+                                            ? l10n.approved
+                                            : report.status == 'rejected'
+                                                ? l10n.rejected
+                                                : l10n.pending)
+                                        .toUpperCase(),
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                      color: report.status == 'approved'
+                                          ? Colors.green.shade800
+                                          : report.status == 'rejected'
+                                              ? Colors.red.shade800
+                                              : Colors.amber.shade900,
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                             const SizedBox(height: 12),
@@ -268,18 +355,42 @@ class _IncidentModerationScreenState
                             ),
                             const Divider(height: 20),
 
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: OutlinedButton.icon(
-                                key: Key('dismiss_report_${report.id}'),
-                                onPressed: () => _deleteReport(report),
-                                icon: const Icon(Icons.delete_outline, size: 18),
-                                label: Text(l10n.dismissReport),
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: Colors.red.shade700,
-                                  side: BorderSide(color: Colors.red.shade300),
+                            Row(
+                              children: [
+                                OutlinedButton.icon(
+                                  key: Key('dismiss_report_${report.id}'),
+                                  onPressed: () => _deleteReport(report),
+                                  icon: const Icon(Icons.delete_outline, size: 16),
+                                  label: Text(l10n.dismissReport),
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.red.shade700,
+                                    side: BorderSide(color: Colors.red.shade300),
+                                  ),
                                 ),
-                              ),
+                                const Spacer(),
+                                if (report.status != 'rejected') ...[
+                                  OutlinedButton(
+                                    key: Key('reject_report_${report.id}'),
+                                    onPressed: () => _rejectReport(report),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: Colors.red.shade700,
+                                      side: BorderSide(color: Colors.red.shade300),
+                                    ),
+                                    child: Text(l10n.reject),
+                                  ),
+                                  const SizedBox(width: 8),
+                                ],
+                                if (report.status != 'approved')
+                                  FilledButton.icon(
+                                    key: Key('approve_report_${report.id}'),
+                                    onPressed: () => _approveReport(report),
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: Colors.green.shade700,
+                                    ),
+                                    icon: const Icon(Icons.check, size: 16),
+                                    label: Text(l10n.approve),
+                                  ),
+                              ],
                             ),
                           ],
                         ),

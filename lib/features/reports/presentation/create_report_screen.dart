@@ -176,7 +176,7 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
                 }
 
                 return DropdownButtonFormField<String>(
-                  value: _selectedLineId,
+                  initialValue: _selectedLineId,
                   decoration: InputDecoration(
                     border: const OutlineInputBorder(),
                     hintText: l10n.selectLineHint,

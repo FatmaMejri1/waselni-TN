@@ -51,8 +51,7 @@ service cloud.firestore {
           (
             request.auth.uid == userId
             && request.resource.data.diff(resource.data)
-              .affectedKeys().hasOnly(['displayName'])
-            && request.resource.data.displayName is string
+              .affectedKeys().hasOnly(['displayName', 'fcmToken'])
           )
           ||
           (

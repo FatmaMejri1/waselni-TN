@@ -22,10 +22,25 @@ import '../domain/line_model.dart';
 import '../domain/station_model.dart';
 import '../domain/transport_type.dart';
 
-class LineDetailsScreen extends ConsumerStatefulWidget {
-  const LineDetailsScreen({super.key, required this.line});
+class LineDetailsArguments {
+  const LineDetailsArguments({
+    required this.line,
+    this.initialTabIndex = 0,
+  });
 
   final LineModel line;
+  final int initialTabIndex;
+}
+
+class LineDetailsScreen extends ConsumerStatefulWidget {
+  const LineDetailsScreen({
+    super.key,
+    required this.line,
+    this.initialTabIndex = 0,
+  });
+
+  final LineModel line;
+  final int initialTabIndex;
 
   @override
   ConsumerState<LineDetailsScreen> createState() => _LineDetailsScreenState();
@@ -110,6 +125,7 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
 
     return DefaultTabController(
       length: 4,
+      initialIndex: widget.initialTabIndex,
       child: Scaffold(
         appBar: AppBar(
           title: Text(widget.line.name),
@@ -390,7 +406,7 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
                 initialZoom: 13.0,
                 minZoom: 7,
                 maxZoom: 18,
-                onTap: (_, __) {
+                onTap: (_, _) {
                   if (_selectedVehicle != null) {
                     setState(() => _selectedVehicle = null);
                   }

@@ -65,11 +65,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         .showSnackBar(SnackBar(content: Text('$languageName selected')));
   }
 
-  void _showComingSoon(String feature) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(_l10n.comingSoon(feature))));
-  }
-
   void _openTransportLines(TransportType transportType) {
     Navigator.of(context)
         .pushNamed(Routes.transportLines, arguments: transportType);

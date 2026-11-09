@@ -60,13 +60,22 @@ class AppRouter {
 
       case Routes.lineDetails:
         final argument = settings.arguments;
-        if (argument is! LineModel) {
+        if (argument is LineModel) {
+          return _page(LineDetailsScreen(line: argument), settings);
+        }
+        if (argument is LineDetailsArguments) {
           return _page(
-            const PlaceholderScreen(title: 'Invalid line'),
+            LineDetailsScreen(
+              line: argument.line,
+              initialTabIndex: argument.initialTabIndex,
+            ),
             settings,
           );
         }
-        return _page(LineDetailsScreen(line: argument), settings);
+        return _page(
+          const PlaceholderScreen(title: 'Invalid line'),
+          settings,
+        );
 
       case Routes.stationDetails:
         final argument = settings.arguments;

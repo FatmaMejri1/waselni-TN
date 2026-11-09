@@ -52,7 +52,7 @@ class _LiveTrackingScreenState extends ConsumerState<LiveTrackingScreen> {
               initialZoom: _initialZoom,
               minZoom: 6,
               maxZoom: 18,
-              onTap: (_, __) {
+              onTap: (_, _) {
                 if (selectedVehicle != null) {
                   ref.read(selectedVehicleProvider.notifier).select(null);
                 }

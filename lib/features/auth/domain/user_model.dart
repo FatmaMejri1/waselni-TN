@@ -7,6 +7,7 @@ class UserModel {
   final UserRole role;
   final int reputation;
   final bool isActive;
+  final String? fcmToken;
 
   const UserModel({
     required this.id,
@@ -15,6 +16,7 @@ class UserModel {
     this.role = UserRole.passenger,
     this.reputation = 0,
     this.isActive = true,
+    this.fcmToken,
   });
 
   Map<String, dynamic> toMap() {
@@ -25,6 +27,7 @@ class UserModel {
       'role': role.name,
       'reputation': reputation,
       'isActive': isActive,
+      if (fcmToken != null) 'fcmToken': fcmToken,
     };
   }
 
@@ -41,6 +44,7 @@ class UserModel {
       ),
       reputation: (map['reputation'] as num?)?.toInt() ?? 0,
       isActive: map['isActive'] as bool? ?? true,
+      fcmToken: map['fcmToken'] as String?,
     );
   }
 }

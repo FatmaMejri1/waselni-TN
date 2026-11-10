@@ -38,12 +38,17 @@ class NotificationModel {
   }
 
   factory NotificationModel.fromMap(Map<String, dynamic> map) {
+    final rawIsRead = map['isRead'];
+    final isRead = rawIsRead is int
+        ? rawIsRead == 1
+        : (rawIsRead as bool? ?? false);
+
     return NotificationModel(
       id: map['id'] as String,
       title: map['title'] as String,
       body: map['body'] as String,
       receivedAt: DateTime.parse(map['receivedAt'] as String),
-      isRead: map['isRead'] as bool? ?? false,
+      isRead: isRead,
       targetScreen: map['targetScreen'] as String? ?? '/home',
     );
   }

@@ -179,7 +179,7 @@ async function processBroadcastNotification({
   }
 
   // Prevent reprocessing already processed broadcasts
-  if (data.status === 'sent' && data.processedAt) {
+  if (data.processedAt) {
     return { status: 'skipped', reason: 'already_processed' };
   }
 

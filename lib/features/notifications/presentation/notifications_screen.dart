@@ -468,32 +468,53 @@ class _NotificationDetailSheet extends StatelessWidget {
                     const SizedBox(height: 24),
                     // Action Buttons: Delete and Close / Open
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        OutlinedButton.icon(
-                          onPressed: onDelete,
-                          icon: Icon(Icons.delete_outline, color: colorScheme.error),
-                          label: Text(
-                            'Supprimer',
-                            style: TextStyle(color: colorScheme.error),
-                          ),
-                          style: OutlinedButton.styleFrom(
-                            side: BorderSide(
-                              color: colorScheme.error.withValues(alpha: 0.5),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: onDelete,
+                            icon: Icon(Icons.delete_outline,
+                                size: 18, color: colorScheme.error),
+                            label: Text(
+                              'Supprimer',
+                              style: TextStyle(color: colorScheme.error),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(0, 48),
+                              side: BorderSide(
+                                color: colorScheme.error.withValues(alpha: 0.5),
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
                           ),
                         ),
-                        if (onNavigate != null)
-                          FilledButton.icon(
-                            onPressed: onNavigate,
-                            icon: const Icon(Icons.arrow_forward_rounded),
-                            label: const Text('Voir la ligne'),
-                          )
-                        else
-                          FilledButton(
-                            onPressed: () => Navigator.of(context).pop(),
-                            child: const Text('Fermer'),
-                          ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: onNavigate != null
+                              ? FilledButton.icon(
+                                  onPressed: onNavigate,
+                                  icon: const Icon(Icons.arrow_forward_rounded,
+                                      size: 18),
+                                  label: const Text('Voir la ligne'),
+                                  style: FilledButton.styleFrom(
+                                    minimumSize: const Size(0, 48),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                )
+                              : FilledButton(
+                                  onPressed: () => Navigator.of(context).pop(),
+                                  style: FilledButton.styleFrom(
+                                    minimumSize: const Size(0, 48),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  child: const Text('Fermer'),
+                                ),
+                        ),
                       ],
                     ),
                   ],

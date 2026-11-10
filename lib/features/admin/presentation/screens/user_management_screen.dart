@@ -80,6 +80,7 @@ class _UserManagementScreenState extends ConsumerState<UserManagementScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final usersAsync = ref.watch(adminUsersProvider);
 
     return Scaffold(
@@ -216,13 +217,14 @@ class _UserManagementScreenState extends ConsumerState<UserManagementScreen> {
                     final isAdmin = user.role == UserRole.admin;
 
                     return Card(
-                      elevation: 1,
+                      elevation: 0,
+                      color: colorScheme.surfaceContainerLow,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                         side: BorderSide(
                           color: user.isActive
-                              ? theme.colorScheme.outlineVariant.withValues(alpha: 0.5)
-                              : Colors.red.shade300,
+                              ? colorScheme.outlineVariant.withValues(alpha: 0.6)
+                              : colorScheme.error.withValues(alpha: 0.5),
                         ),
                       ),
                       child: Padding(
@@ -232,8 +234,8 @@ class _UserManagementScreenState extends ConsumerState<UserManagementScreen> {
                             CircleAvatar(
                               radius: 24,
                               backgroundColor: isAdmin
-                                  ? Colors.deepPurple.shade100
-                                  : Colors.teal.shade100,
+                                  ? colorScheme.primaryContainer
+                                  : colorScheme.surfaceContainerHighest,
                               child: Text(
                                 user.displayName.isNotEmpty
                                     ? user.displayName.substring(0, 1).toUpperCase()
@@ -241,8 +243,8 @@ class _UserManagementScreenState extends ConsumerState<UserManagementScreen> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: isAdmin
-                                      ? Colors.deepPurple.shade900
-                                      : Colors.teal.shade900,
+                                      ? colorScheme.primary
+                                      : colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ),
@@ -272,8 +274,8 @@ class _UserManagementScreenState extends ConsumerState<UserManagementScreen> {
                                         ),
                                         decoration: BoxDecoration(
                                           color: isAdmin
-                                              ? Colors.deepPurple.shade50
-                                              : Colors.teal.shade50,
+                                              ? colorScheme.primaryContainer
+                                              : colorScheme.surfaceContainerHighest,
                                           borderRadius: BorderRadius.circular(6),
                                         ),
                                         child: Text(
@@ -282,8 +284,8 @@ class _UserManagementScreenState extends ConsumerState<UserManagementScreen> {
                                             fontSize: 10,
                                             fontWeight: FontWeight.bold,
                                             color: isAdmin
-                                                ? Colors.deepPurple.shade800
-                                                : Colors.teal.shade800,
+                                                ? colorScheme.onPrimaryContainer
+                                                : colorScheme.onSurfaceVariant,
                                           ),
                                         ),
                                       ),

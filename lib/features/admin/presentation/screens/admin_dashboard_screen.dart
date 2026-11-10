@@ -11,6 +11,7 @@ import '../../../auth/domain/user_model.dart';
 import '../widgets/admin_stat_card.dart';
 
 /// Professional Admin Dashboard for Waselni community moderation and oversight.
+/// Uses the unified Waselni Material 3 colorScheme so it harmonizes perfectly with the rest of the app.
 class AdminDashboardScreen extends ConsumerWidget {
   const AdminDashboardScreen({super.key});
 
@@ -90,6 +91,7 @@ class _AdminDashboardView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     final pendingSchedulesAsync = ref.watch(pendingSchedulesProvider);
     final reportsAsync = ref.watch(recentReportsProvider);
@@ -108,7 +110,7 @@ class _AdminDashboardView extends ConsumerWidget {
         actions: [
           TextButton.icon(
             style: TextButton.styleFrom(
-              foregroundColor: theme.colorScheme.primary,
+              foregroundColor: colorScheme.primary,
             ),
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.directions_bus_outlined, size: 16),
@@ -123,82 +125,80 @@ class _AdminDashboardView extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          // 1. Header Banner
+          // 1. Header Banner (unified with HomeScreen design)
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Colors.deepPurple.shade900,
-                  Colors.indigo.shade800,
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              color: colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.deepPurple.shade900.withValues(alpha: 0.25),
-                  blurRadius: 12,
-                  offset: const Offset(0, 5),
-                ),
-              ],
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
               children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
-                        Icons.shield_rounded,
-                        size: 14,
-                        color: Colors.amberAccent,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colorScheme.surface.withValues(alpha: 0.7),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.shield_rounded,
+                              size: 14,
+                              color: colorScheme.primary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              l10n.waselniAdmin,
+                              style: TextStyle(
+                                color: colorScheme.primary,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.8,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      const SizedBox(width: 4),
+                      const SizedBox(height: 12),
                       Text(
-                        l10n.waselniAdmin,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
+                        l10n.adminDashboard,
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          color: colorScheme.onPrimaryContainer,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 0.8,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.welcomeAdministrator,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onPrimaryContainer
+                              .withValues(alpha: 0.85),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  l10n.adminDashboard,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.welcomeAdministrator,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 14,
-                  ),
+                const SizedBox(width: 12),
+                Icon(
+                  Icons.admin_panel_settings_rounded,
+                  size: 52,
+                  color: colorScheme.primary.withValues(alpha: 0.7),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 20),
 
-          // 2. KPI Cards Row
+          // 2. KPI Cards Row (unified Material 3 cards)
           Row(
             children: [
               Expanded(
@@ -207,10 +207,6 @@ class _AdminDashboardView extends ConsumerWidget {
                   count: pendingCount,
                   subtitle: l10n.awaitingReview,
                   icon: Icons.access_time_rounded,
-                  gradientColors: const [
-                    Color(0xFFFF9900),
-                    Color(0xFFFF5E3A),
-                  ],
                   onTap: () {
                     Navigator.of(context).pushNamed(
                       Routes.adminScheduleModeration,
@@ -225,10 +221,6 @@ class _AdminDashboardView extends ConsumerWidget {
                   count: reportsCount,
                   subtitle: l10n.requireAttention,
                   icon: Icons.warning_rounded,
-                  gradientColors: const [
-                    Color(0xFFE53935),
-                    Color(0xFFE35D5B),
-                  ],
                   onTap: () {
                     Navigator.of(context).pushNamed(
                       Routes.adminIncidentModeration,
@@ -246,7 +238,7 @@ class _AdminDashboardView extends ConsumerWidget {
               Icon(
                 Icons.dashboard_customize_rounded,
                 size: 20,
-                color: theme.colorScheme.primary,
+                color: colorScheme.primary,
               ),
               const SizedBox(width: 8),
               Text(
@@ -259,21 +251,14 @@ class _AdminDashboardView extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
 
-          // 4. Moderation Cards
+          // 4. Moderation Cards (unified styling)
           _ModerationNavCard(
             key: const Key('nav_schedule_moderation'),
             title: l10n.scheduleModeration,
             subtitle: l10n.scheduleModerationDesc,
             badgeText: l10n.itemsPendingCount(pendingCount),
-            badgeColor: pendingCount > 0
-                ? Colors.amber.shade900
-                : Colors.grey.shade600,
-            badgeBgColor: pendingCount > 0
-                ? Colors.amber.shade50
-                : Colors.grey.shade100,
+            hasActiveItems: pendingCount > 0,
             icon: Icons.calendar_month_rounded,
-            iconColor: Colors.blue.shade700,
-            iconBgColor: Colors.blue.shade50,
             onTap: () {
               Navigator.of(context).pushNamed(
                 Routes.adminScheduleModeration,
@@ -287,15 +272,8 @@ class _AdminDashboardView extends ConsumerWidget {
             title: l10n.incidentModeration,
             subtitle: l10n.incidentModerationDesc,
             badgeText: l10n.itemsPendingCount(reportsCount),
-            badgeColor: reportsCount > 0
-                ? Colors.red.shade900
-                : Colors.grey.shade600,
-            badgeBgColor: reportsCount > 0
-                ? Colors.red.shade50
-                : Colors.grey.shade100,
+            hasActiveItems: reportsCount > 0,
             icon: Icons.report_problem_rounded,
-            iconColor: Colors.red.shade700,
-            iconBgColor: Colors.red.shade50,
             onTap: () {
               Navigator.of(context).pushNamed(
                 Routes.adminIncidentModeration,
@@ -309,11 +287,8 @@ class _AdminDashboardView extends ConsumerWidget {
             title: l10n.userManagement,
             subtitle: l10n.userManagementDesc,
             badgeText: l10n.usersCount(usersCount),
-            badgeColor: Colors.teal.shade900,
-            badgeBgColor: Colors.teal.shade50,
+            hasActiveItems: usersCount > 0,
             icon: Icons.people_alt_rounded,
-            iconColor: Colors.teal.shade700,
-            iconBgColor: Colors.teal.shade50,
             onTap: () {
               Navigator.of(context).pushNamed(
                 Routes.adminUserManagement,
@@ -327,11 +302,8 @@ class _AdminDashboardView extends ConsumerWidget {
             title: l10n.adminNotificationCenter,
             subtitle: l10n.adminNotificationCenterDesc,
             badgeText: l10n.notificationsBroadcastsCount(broadcastsCount),
-            badgeColor: Colors.deepPurple.shade900,
-            badgeBgColor: Colors.deepPurple.shade50,
+            hasActiveItems: broadcastsCount > 0,
             icon: Icons.campaign_rounded,
-            iconColor: Colors.deepPurple.shade700,
-            iconBgColor: Colors.deepPurple.shade50,
             onTap: () {
               Navigator.of(context).pushNamed(
                 Routes.adminNotifications,
@@ -350,34 +322,37 @@ class _ModerationNavCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.badgeText,
-    required this.badgeColor,
-    required this.badgeBgColor,
     required this.icon,
-    required this.iconColor,
-    required this.iconBgColor,
     required this.onTap,
+    this.hasActiveItems = false,
   });
 
   final String title;
   final String subtitle;
   final String badgeText;
-  final Color badgeColor;
-  final Color badgeBgColor;
   final IconData icon;
-  final Color iconColor;
-  final Color iconBgColor;
   final VoidCallback onTap;
+  final bool hasActiveItems;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    final badgeBgColor = hasActiveItems
+        ? colorScheme.primaryContainer
+        : colorScheme.surfaceContainerHighest;
+    final badgeColor = hasActiveItems
+        ? colorScheme.onPrimaryContainer
+        : colorScheme.onSurfaceVariant;
 
     return Card(
       elevation: 0,
+      color: colorScheme.surfaceContainerLow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
-          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+          color: colorScheme.outlineVariant.withValues(alpha: 0.6),
         ),
       ),
       child: InkWell(
@@ -391,10 +366,10 @@ class _ModerationNavCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: iconBgColor,
+                  color: colorScheme.primaryContainer.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: iconColor, size: 22),
+                child: Icon(icon, color: colorScheme.primary, size: 22),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -408,6 +383,7 @@ class _ModerationNavCard extends StatelessWidget {
                             title,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
+                              color: colorScheme.onSurface,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -438,7 +414,7 @@ class _ModerationNavCard extends StatelessWidget {
                     Text(
                       subtitle,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -449,7 +425,7 @@ class _ModerationNavCard extends StatelessWidget {
               const SizedBox(width: 4),
               Icon(
                 Icons.chevron_right_rounded,
-                color: theme.colorScheme.onSurfaceVariant,
+                color: colorScheme.onSurfaceVariant,
                 size: 20,
               ),
             ],

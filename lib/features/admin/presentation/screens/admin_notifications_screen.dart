@@ -259,8 +259,8 @@ class _AdminNotificationCenterScreenState
                           ),
                           decoration: BoxDecoration(
                             color: b.audience == BroadcastAudience.all
-                                ? Colors.purple.withValues(alpha: 0.12)
-                                : Colors.blue.withValues(alpha: 0.12),
+                                ? theme.colorScheme.primaryContainer
+                                : theme.colorScheme.secondaryContainer,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
@@ -272,8 +272,8 @@ class _AdminNotificationCenterScreenState
                                     : Icons.alt_route_rounded,
                                 size: 14,
                                 color: b.audience == BroadcastAudience.all
-                                    ? Colors.purple.shade700
-                                    : Colors.blue.shade700,
+                                    ? theme.colorScheme.primary
+                                    : theme.colorScheme.onSecondaryContainer,
                               ),
                               const SizedBox(width: 4),
                               Text(
@@ -282,8 +282,8 @@ class _AdminNotificationCenterScreenState
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
                                   color: b.audience == BroadcastAudience.all
-                                      ? Colors.purple.shade800
-                                      : Colors.blue.shade800,
+                                      ? theme.colorScheme.onPrimaryContainer
+                                      : theme.colorScheme.onSecondaryContainer,
                                 ),
                               ),
                             ],

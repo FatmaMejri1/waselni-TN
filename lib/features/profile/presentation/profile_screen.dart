@@ -321,22 +321,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               ? Icons.admin_panel_settings
                               : Icons.directions_bus,
                           size: 16,
-                          color: isAdmin
-                              ? Colors.deepPurple.shade800
-                              : Colors.teal.shade800,
+                          color: colorScheme.primary,
                         ),
                         label: Text(
                           roleLabel,
                           style: TextStyle(
-                            color: isAdmin
-                                ? Colors.deepPurple.shade800
-                                : Colors.teal.shade800,
+                            color: colorScheme.primary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        backgroundColor: isAdmin
-                            ? Colors.deepPurple.shade50
-                            : Colors.teal.shade50,
+                        backgroundColor: colorScheme.primaryContainer.withValues(alpha: 0.4),
                       ),
                     ],
                   ),
@@ -348,11 +342,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             // Admin Dashboard access tile (if admin)
             if (isAdmin) ...[
               Card(
-                color: Colors.deepPurple.shade50,
+                color: colorScheme.primaryContainer.withValues(alpha: 0.35),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(color: Colors.deepPurple.shade200),
+                  side: BorderSide(
+                    color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+                  ),
                 ),
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(
@@ -360,7 +356,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     vertical: 8,
                   ),
                   leading: CircleAvatar(
-                    backgroundColor: Colors.deepPurple.shade700,
+                    backgroundColor: colorScheme.primary,
                     child: const Icon(
                       Icons.admin_panel_settings_rounded,
                       color: Colors.white,
@@ -370,19 +366,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     _l10n.adminDashboard,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Colors.deepPurple.shade900,
+                      color: colorScheme.onSurface,
                     ),
                   ),
                   subtitle: Text(
                     _l10n.adminDashboardSubtitle,
                     style: TextStyle(
-                      color: Colors.deepPurple.shade700,
+                      color: colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
                   ),
-                  trailing: const Icon(
+                  trailing: Icon(
                     Icons.chevron_right_rounded,
-                    color: Colors.deepPurple,
+                    color: colorScheme.onSurfaceVariant,
                   ),
                   onTap: () {
                     Navigator.of(context).pushNamed(Routes.adminDashboard);

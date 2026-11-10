@@ -94,10 +94,12 @@ class _AdminDashboardView extends ConsumerWidget {
     final pendingSchedulesAsync = ref.watch(pendingSchedulesProvider);
     final reportsAsync = ref.watch(recentReportsProvider);
     final usersAsync = ref.watch(adminUsersProvider);
+    final broadcastsAsync = ref.watch(adminBroadcastsProvider);
 
     final pendingCount = pendingSchedulesAsync.asData?.value.length ?? 0;
     final reportsCount = reportsAsync.asData?.value.length ?? 0;
     final usersCount = usersAsync.asData?.value.length ?? 0;
+    final broadcastsCount = broadcastsAsync.asData?.value.length ?? 0;
 
     return Scaffold(
       appBar: AppBar(
@@ -315,6 +317,24 @@ class _AdminDashboardView extends ConsumerWidget {
             onTap: () {
               Navigator.of(context).pushNamed(
                 Routes.adminUserManagement,
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+
+          _ModerationNavCard(
+            key: const Key('nav_admin_notifications'),
+            title: l10n.adminNotificationCenter,
+            subtitle: l10n.adminNotificationCenterDesc,
+            badgeText: l10n.notificationsBroadcastsCount(broadcastsCount),
+            badgeColor: Colors.deepPurple.shade900,
+            badgeBgColor: Colors.deepPurple.shade50,
+            icon: Icons.campaign_rounded,
+            iconColor: Colors.deepPurple.shade700,
+            iconBgColor: Colors.deepPurple.shade50,
+            onTap: () {
+              Navigator.of(context).pushNamed(
+                Routes.adminNotifications,
               );
             },
           ),

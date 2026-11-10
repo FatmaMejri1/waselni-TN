@@ -174,5 +174,10 @@ service cloud.firestore {
         allow write: if isSignedIn() && request.auth.uid == userId;
       }
     }
+
+    match /broadcast_notifications/{broadcastId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
   }
 }

@@ -7,6 +7,7 @@ class FirestorePaths {
   static const schedules = 'schedules';
   static const reports = 'reports';
   static const moderationReports = 'moderationReports';
+  static const broadcastNotifications = 'broadcast_notifications';
 
   // Subcollections
   static const favorites = 'favorites';

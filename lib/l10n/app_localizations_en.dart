@@ -718,4 +718,86 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get adminNotificationCenter => 'Notification Center';
+
+  @override
+  String get adminNotificationCenterDesc =>
+      'Broadcast general or targeted announcements to travelers';
+
+  @override
+  String notificationsBroadcastsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count announcements',
+      one: '1 announcement',
+      zero: '0 announcements',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get newBroadcast => 'New announcement';
+
+  @override
+  String get broadcastAudience => 'Target audience';
+
+  @override
+  String get audienceAll => 'All travelers';
+
+  @override
+  String get audienceLine => 'By specific line';
+
+  @override
+  String get broadcastTitle => 'Announcement title';
+
+  @override
+  String get broadcastTitleHint =>
+      'E.g.: Network maintenance, weather alert...';
+
+  @override
+  String get broadcastBody => 'Announcement message';
+
+  @override
+  String get broadcastBodyHint => 'Details for travelers...';
+
+  @override
+  String get previewNotification => 'Notification preview';
+
+  @override
+  String get sendBroadcast => 'Broadcast announcement';
+
+  @override
+  String get confirmBroadcastTitle => 'Confirm broadcast';
+
+  @override
+  String get confirmBroadcastMessage =>
+      'Are you sure you want to broadcast this push notification?';
+
+  @override
+  String get broadcastSentSuccess => 'Announcement broadcast successfully';
+
+  @override
+  String get noBroadcasts => 'No administrative announcements sent';
+
+  @override
+  String deliveredCount(int count) {
+    return '$count delivered';
+  }
+
+  @override
+  String failedCount(int count) {
+    return '$count failed';
+  }
+
+  @override
+  String get requiredField => 'This field is required';
+
+  @override
+  String get loading => 'Loading...';
 }

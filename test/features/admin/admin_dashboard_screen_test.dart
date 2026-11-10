@@ -7,6 +7,7 @@ import 'package:waselni/core/providers/auth_provider.dart';
 import 'package:waselni/core/providers/report_provider.dart';
 import 'package:waselni/core/providers/schedule_provider.dart';
 import 'package:waselni/features/admin/presentation/screens/admin_dashboard_screen.dart';
+import 'package:waselni/features/admin/domain/models/admin_broadcast_model.dart';
 import 'package:waselni/features/auth/domain/user_model.dart';
 import 'package:waselni/features/reports/domain/report_model.dart';
 import 'package:waselni/features/schedules/domain/schedule_model.dart';
@@ -18,6 +19,7 @@ void main() {
     List<ScheduleModel> pendingSchedules = const [],
     List<ReportModel> reports = const [],
     List<UserModel> users = const [],
+    List<AdminBroadcastModel> broadcasts = const [],
   }) {
     final adminUser = UserModel(
       id: 'admin_test_id',
@@ -39,6 +41,9 @@ void main() {
         adminUsersProvider.overrideWith(
           (ref) => Stream.value(users),
         ),
+        adminBroadcastsProvider.overrideWith(
+          (ref) => Stream.value(broadcasts),
+        ),
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -53,6 +58,9 @@ void main() {
               ),
           Routes.adminUserManagement: (_) => const Scaffold(
                 body: Text('User Management Destination'),
+              ),
+          Routes.adminNotifications: (_) => const Scaffold(
+                body: Text('Admin Notifications Destination'),
               ),
         },
         home: const AdminDashboardScreen(),
@@ -129,6 +137,20 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('User Management Destination'), findsOneWidget);
+    });
+
+    testWidgets('navigates to Admin Notification Center on tap', (tester) async {
+      await tester.pumpWidget(createSubject(role: UserRole.admin));
+      await tester.pumpAndSettle();
+
+      final navBtn = find.byKey(const Key('nav_admin_notifications'));
+      await tester.scrollUntilVisible(navBtn, 100);
+      await tester.drag(find.byType(ListView), const Offset(0, -100));
+      await tester.pumpAndSettle();
+      await tester.tap(navBtn);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Admin Notifications Destination'), findsOneWidget);
     });
   });
 }

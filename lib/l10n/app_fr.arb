@@ -322,5 +322,42 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "adminNotificationCenter": "Centre des notifications",
+  "adminNotificationCenterDesc": "Diffuser des annonces générales ou ciblées aux voyageurs",
+  "notificationsBroadcastsCount": "{count, plural, =0{0 annonce} =1{1 annonce} other{{count} annonces}}",
+  "@notificationsBroadcastsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "history": "Historique",
+  "newBroadcast": "Nouvelle annonce",
+  "broadcastAudience": "Audience ciblée",
+  "audienceAll": "Tous les voyageurs",
+  "audienceLine": "Par ligne spécifique",
+  "broadcastTitle": "Titre de l'annonce",
+  "broadcastTitleHint": "Ex: Travaux sur le réseau, alerte météo...",
+  "broadcastBody": "Message de l'annonce",
+  "broadcastBodyHint": "Détails pour les voyageurs...",
+  "previewNotification": "Aperçu de la notification",
+  "sendBroadcast": "Diffuser l'annonce",
+  "confirmBroadcastTitle": "Confirmer la diffusion",
+  "confirmBroadcastMessage": "Êtes-vous sûr de vouloir envoyer cette notification push ?",
+  "broadcastSentSuccess": "Annonce diffusée avec succès",
+  "noBroadcasts": "Aucune annonce administrative diffusée",
+  "deliveredCount": "{count} reçues",
+  "@deliveredCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "failedCount": "{count} échecs",
+  "@failedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "requiredField": "Ce champ est obligatoire",
+  "loading": "Chargement..."
 }

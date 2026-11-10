@@ -28,4 +28,5 @@ class Routes {
   static const adminScheduleModeration = '/admin/schedules';
   static const adminIncidentModeration = '/admin/incidents';
   static const adminUserManagement = '/admin/users';
+  static const adminNotifications = '/admin/notifications';
 }

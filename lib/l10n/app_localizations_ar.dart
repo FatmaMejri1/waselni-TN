@@ -712,4 +712,85 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get adminNotificationCenter => 'مركز الإشعارات';
+
+  @override
+  String get adminNotificationCenterDesc =>
+      'بث إعلانات عامة أو موجهة للمسافرين';
+
+  @override
+  String notificationsBroadcastsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إعلانات',
+      one: 'إعلان واحد',
+      zero: '0 إعلان',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get history => 'السجل';
+
+  @override
+  String get newBroadcast => 'إعلان جديد';
+
+  @override
+  String get broadcastAudience => 'الجمهور المستهدف';
+
+  @override
+  String get audienceAll => 'جميع المسافرين';
+
+  @override
+  String get audienceLine => 'حسب خط محدد';
+
+  @override
+  String get broadcastTitle => 'عنوان الإعلان';
+
+  @override
+  String get broadcastTitleHint => 'مثال: صيانة في الشبكة، تنبيه جوي...';
+
+  @override
+  String get broadcastBody => 'نص الإعلان';
+
+  @override
+  String get broadcastBodyHint => 'تفاصيل للمسافرين...';
+
+  @override
+  String get previewNotification => 'معاينة الإشعار';
+
+  @override
+  String get sendBroadcast => 'بث الإعلان';
+
+  @override
+  String get confirmBroadcastTitle => 'تأكيد البث';
+
+  @override
+  String get confirmBroadcastMessage =>
+      'هل أنت متأكد من رغبتك في إرسال هذا الإشعار؟';
+
+  @override
+  String get broadcastSentSuccess => 'تم بث الإعلان بنجاح';
+
+  @override
+  String get noBroadcasts => 'لا توجد إعلانات إدارية مرسلة';
+
+  @override
+  String deliveredCount(int count) {
+    return '$count تم استلامها';
+  }
+
+  @override
+  String failedCount(int count) {
+    return '$count فشل';
+  }
+
+  @override
+  String get requiredField => 'هذا الحقل إجباري';
+
+  @override
+  String get loading => 'جارٍ التحميل...';
 }

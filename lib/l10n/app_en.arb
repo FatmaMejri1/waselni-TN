@@ -323,5 +323,42 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "adminNotificationCenter": "Notification Center",
+  "adminNotificationCenterDesc": "Broadcast general or targeted announcements to travelers",
+  "notificationsBroadcastsCount": "{count, plural, =0{0 announcements} =1{1 announcement} other{{count} announcements}}",
+  "@notificationsBroadcastsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "history": "History",
+  "newBroadcast": "New announcement",
+  "broadcastAudience": "Target audience",
+  "audienceAll": "All travelers",
+  "audienceLine": "By specific line",
+  "broadcastTitle": "Announcement title",
+  "broadcastTitleHint": "E.g.: Network maintenance, weather alert...",
+  "broadcastBody": "Announcement message",
+  "broadcastBodyHint": "Details for travelers...",
+  "previewNotification": "Notification preview",
+  "sendBroadcast": "Broadcast announcement",
+  "confirmBroadcastTitle": "Confirm broadcast",
+  "confirmBroadcastMessage": "Are you sure you want to broadcast this push notification?",
+  "broadcastSentSuccess": "Announcement broadcast successfully",
+  "noBroadcasts": "No administrative announcements sent",
+  "deliveredCount": "{count} delivered",
+  "@deliveredCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "failedCount": "{count} failed",
+  "@failedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "requiredField": "This field is required",
+  "loading": "Loading..."
 }

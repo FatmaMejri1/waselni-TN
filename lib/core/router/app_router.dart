@@ -6,6 +6,7 @@ import '../../features/admin/presentation/screens/admin_dashboard_screen.dart';
 import '../../features/admin/presentation/screens/schedule_moderation_screen.dart';
 import '../../features/admin/presentation/screens/incident_moderation_screen.dart';
 import '../../features/admin/presentation/screens/user_management_screen.dart';
+import '../../features/admin/presentation/screens/admin_notifications_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
@@ -107,6 +108,9 @@ class AppRouter {
 
       case Routes.adminUserManagement:
         return _page(const UserManagementScreen(), settings);
+
+      case Routes.adminNotifications:
+        return _page(const AdminNotificationCenterScreen(), settings);
 
       default:
         return _page(const PlaceholderScreen(title: 'Not found'), settings);

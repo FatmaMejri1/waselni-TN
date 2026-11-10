@@ -166,6 +166,115 @@ async function processIncidentAlert({
 }
 
 /**
+ * Pure business logic for processing admin broadcast announcements.
+ */
+async function processBroadcastNotification({
+  broadcastId,
+  data,
+  db = admin && admin.apps && admin.apps.length ? admin.firestore() : null,
+  messaging = admin && admin.apps && admin.apps.length ? admin.messaging() : null,
+}) {
+  if (!data) {
+    return { status: 'skipped', reason: 'no_data' };
+  }
+
+  // Prevent reprocessing already processed broadcasts
+  if (data.status === 'sent' && data.processedAt) {
+    return { status: 'skipped', reason: 'already_processed' };
+  }
+
+  const { title, body, audience, lineId } = data;
+  if (!title || !body) {
+    return { status: 'skipped', reason: 'missing_title_or_body' };
+  }
+
+  const tokens = [];
+  const tokenToUid = new Map();
+
+  if (audience === 'line' && lineId) {
+    const favoritesSnap = await db
+      .collectionGroup('favorites')
+      .where('targetId', '==', lineId)
+      .where('type', '==', 'line')
+      .get();
+
+    const userIds = new Set();
+    favoritesSnap.forEach((doc) => {
+      const parts = doc.ref.path.split('/');
+      if (parts.length >= 2 && parts[0] === 'users') {
+        userIds.add(parts[1]);
+      }
+    });
+
+    const userDocs = await Promise.all(
+      Array.from(userIds).map((uid) => db.collection('users').doc(uid).get())
+    );
+
+    for (const uDoc of userDocs) {
+      if (uDoc.exists) {
+        const u = uDoc.data();
+        if (u && u.fcmToken && u.isActive !== false) {
+          tokens.push(u.fcmToken);
+          tokenToUid.set(u.fcmToken, uDoc.id);
+        }
+      }
+    }
+  } else {
+    // General announcement: broadcast to all active users
+    const usersSnap = await db.collection('users').get();
+    usersSnap.forEach((doc) => {
+      const u = doc.data();
+      if (u && u.fcmToken && u.isActive !== false) {
+        tokens.push(u.fcmToken);
+        tokenToUid.set(u.fcmToken, doc.id);
+      }
+    });
+  }
+
+  if (tokens.length === 0) {
+    if (db && broadcastId) {
+      await db.collection('broadcast_notifications').doc(broadcastId).update({
+        successCount: 0,
+        failureCount: 0,
+        status: 'sent',
+        processedAt: new Date(),
+      });
+    }
+    return { status: 'completed', successCount: 0, failureCount: 0 };
+  }
+
+  const payload = {
+    tokens,
+    notification: {
+      title: `📢 ${title}`,
+      body,
+    },
+    data: {
+      screen: '/notifications',
+      broadcastId: broadcastId || '',
+      type: 'broadcast',
+    },
+  };
+
+  const response = await messaging.sendEachForMulticast(payload);
+
+  if (db && broadcastId) {
+    await db.collection('broadcast_notifications').doc(broadcastId).update({
+      successCount: response.successCount,
+      failureCount: response.failureCount,
+      status: 'sent',
+      processedAt: new Date(),
+    });
+  }
+
+  return {
+    status: 'completed',
+    successCount: response.successCount,
+    failureCount: response.failureCount,
+  };
+}
+
+/**
  * Cloud Function triggered on incident reports write.
  * Whenever an admin approves a report, alerts all users who favorited that line.
  */
@@ -184,9 +293,23 @@ if (functions) {
         messaging: admin.messaging(),
       });
     });
+
+  exports.sendAdminBroadcastNotification = functions.firestore
+    .document('broadcast_notifications/{broadcastId}')
+    .onCreate(async (snap, context) => {
+      const data = snap.data();
+      return processBroadcastNotification({
+        broadcastId: context.params.broadcastId,
+        data,
+        db: admin.firestore(),
+        messaging: admin.messaging(),
+      });
+    });
 }
 
 module.exports = {
   processIncidentAlert,
+  processBroadcastNotification,
   sendIncidentAlertToFavorites: exports.sendIncidentAlertToFavorites,
+  sendAdminBroadcastNotification: exports.sendAdminBroadcastNotification,
 };

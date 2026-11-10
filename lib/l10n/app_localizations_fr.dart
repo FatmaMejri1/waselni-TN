@@ -723,4 +723,85 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get adminNotificationCenter => 'Centre des notifications';
+
+  @override
+  String get adminNotificationCenterDesc =>
+      'Diffuser des annonces générales ou ciblées aux voyageurs';
+
+  @override
+  String notificationsBroadcastsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count annonces',
+      one: '1 annonce',
+      zero: '0 annonce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get history => 'Historique';
+
+  @override
+  String get newBroadcast => 'Nouvelle annonce';
+
+  @override
+  String get broadcastAudience => 'Audience ciblée';
+
+  @override
+  String get audienceAll => 'Tous les voyageurs';
+
+  @override
+  String get audienceLine => 'Par ligne spécifique';
+
+  @override
+  String get broadcastTitle => 'Titre de l\'annonce';
+
+  @override
+  String get broadcastTitleHint => 'Ex: Travaux sur le réseau, alerte météo...';
+
+  @override
+  String get broadcastBody => 'Message de l\'annonce';
+
+  @override
+  String get broadcastBodyHint => 'Détails pour les voyageurs...';
+
+  @override
+  String get previewNotification => 'Aperçu de la notification';
+
+  @override
+  String get sendBroadcast => 'Diffuser l\'annonce';
+
+  @override
+  String get confirmBroadcastTitle => 'Confirmer la diffusion';
+
+  @override
+  String get confirmBroadcastMessage =>
+      'Êtes-vous sûr de vouloir envoyer cette notification push ?';
+
+  @override
+  String get broadcastSentSuccess => 'Annonce diffusée avec succès';
+
+  @override
+  String get noBroadcasts => 'Aucune annonce administrative diffusée';
+
+  @override
+  String deliveredCount(int count) {
+    return '$count reçues';
+  }
+
+  @override
+  String failedCount(int count) {
+    return '$count échecs';
+  }
+
+  @override
+  String get requiredField => 'Ce champ est obligatoire';
+
+  @override
+  String get loading => 'Chargement...';
 }

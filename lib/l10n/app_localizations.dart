@@ -1329,6 +1329,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 active incident on this line} other{{count} active incidents on this line}}'**
   String lineIncidentsActive(int count);
+
+  /// No description provided for @adminNotificationCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Center'**
+  String get adminNotificationCenter;
+
+  /// No description provided for @adminNotificationCenterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast general or targeted announcements to travelers'**
+  String get adminNotificationCenterDesc;
+
+  /// No description provided for @notificationsBroadcastsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 announcements} =1{1 announcement} other{{count} announcements}}'**
+  String notificationsBroadcastsCount(int count);
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// No description provided for @newBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'New announcement'**
+  String get newBroadcast;
+
+  /// No description provided for @broadcastAudience.
+  ///
+  /// In en, this message translates to:
+  /// **'Target audience'**
+  String get broadcastAudience;
+
+  /// No description provided for @audienceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All travelers'**
+  String get audienceAll;
+
+  /// No description provided for @audienceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'By specific line'**
+  String get audienceLine;
+
+  /// No description provided for @broadcastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement title'**
+  String get broadcastTitle;
+
+  /// No description provided for @broadcastTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g.: Network maintenance, weather alert...'**
+  String get broadcastTitleHint;
+
+  /// No description provided for @broadcastBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement message'**
+  String get broadcastBody;
+
+  /// No description provided for @broadcastBodyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Details for travelers...'**
+  String get broadcastBodyHint;
+
+  /// No description provided for @previewNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification preview'**
+  String get previewNotification;
+
+  /// No description provided for @sendBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast announcement'**
+  String get sendBroadcast;
+
+  /// No description provided for @confirmBroadcastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm broadcast'**
+  String get confirmBroadcastTitle;
+
+  /// No description provided for @confirmBroadcastMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to broadcast this push notification?'**
+  String get confirmBroadcastMessage;
+
+  /// No description provided for @broadcastSentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement broadcast successfully'**
+  String get broadcastSentSuccess;
+
+  /// No description provided for @noBroadcasts.
+  ///
+  /// In en, this message translates to:
+  /// **'No administrative announcements sent'**
+  String get noBroadcasts;
+
+  /// No description provided for @deliveredCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} delivered'**
+  String deliveredCount(int count);
+
+  /// No description provided for @failedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} failed'**
+  String failedCount(int count);
+
+  /// No description provided for @requiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get requiredField;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loading;
 }
 
 class _AppLocalizationsDelegate

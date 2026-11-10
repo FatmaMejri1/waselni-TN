@@ -133,6 +133,8 @@ void main() {
 
       final navBtn = find.byKey(const Key('nav_user_management'));
       await tester.scrollUntilVisible(navBtn, 100);
+      await tester.drag(find.byType(ListView), const Offset(0, -100));
+      await tester.pumpAndSettle();
       await tester.tap(navBtn);
       await tester.pumpAndSettle();
 

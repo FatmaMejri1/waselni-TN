@@ -23,26 +23,22 @@ class NotificationsScreen extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: _NotificationDetailSheet(
-            notification: notification,
-            onDelete: () async {
-              Navigator.of(ctx).pop();
-              await ref
-                  .read(notificationsProvider.notifier)
-                  .delete(notification.id);
-            },
-            onNavigate: notification.targetScreen != '/notifications' &&
-                    notification.targetScreen != '/home'
-                ? () {
-                    Navigator.of(ctx).pop();
-                    Navigator.of(context).pushNamed(notification.targetScreen);
-                  }
-                : null,
-          ),
-        ),
+      constraints: const BoxConstraints(maxWidth: 640),
+      builder: (ctx) => _NotificationDetailSheet(
+        notification: notification,
+        onDelete: () async {
+          Navigator.of(ctx).pop();
+          await ref
+              .read(notificationsProvider.notifier)
+              .delete(notification.id);
+        },
+        onNavigate: notification.targetScreen != '/notifications' &&
+                notification.targetScreen != '/home'
+            ? () {
+                Navigator.of(ctx).pop();
+                Navigator.of(context).pushNamed(notification.targetScreen);
+              }
+            : null,
       ),
     );
   }
@@ -360,6 +356,7 @@ class _NotificationDetailSheet extends StatelessWidget {
     final isBroadcast = notification.title.startsWith('📢');
 
     return Container(
+      width: double.infinity,
       constraints: BoxConstraints(
         maxHeight: MediaQuery.of(context).size.height * 0.85,
       ),
@@ -438,7 +435,7 @@ class _NotificationDetailSheet extends StatelessWidget {
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     // Full Title
                     SelectableText(
@@ -471,6 +468,7 @@ class _NotificationDetailSheet extends StatelessWidget {
                     const SizedBox(height: 24),
                     // Action Buttons: Delete and Close / Open
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         OutlinedButton.icon(
                           onPressed: onDelete,
@@ -485,7 +483,6 @@ class _NotificationDetailSheet extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const Spacer(),
                         if (onNavigate != null)
                           FilledButton.icon(
                             onPressed: onNavigate,

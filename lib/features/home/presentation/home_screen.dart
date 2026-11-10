@@ -5,6 +5,7 @@ import '../../transport/domain/transport_type.dart';
 import '../../../core/constants/routes.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/locale_provider.dart';
+import '../../../core/providers/notification_provider.dart';
 import '../../../core/providers/report_provider.dart';
 import '../../../core/providers/theme_provider.dart';
 import '../../../l10n/app_localizations.dart';
@@ -128,7 +129,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             onPressed: () {
               Navigator.of(context).pushNamed(Routes.notifications);
             },
-            icon: const Icon(Icons.notifications_outlined),
+            icon: Builder(
+              builder: (context) {
+                final unreadCount =
+                    ref.watch(unreadNotificationsCountProvider);
+                if (unreadCount == 0) {
+                  return const Icon(Icons.notifications_outlined);
+                }
+                return Badge(
+                  label: Text(
+                    unreadCount > 99 ? '99+' : '$unreadCount',
+                  ),
+                  child: const Icon(Icons.notifications_outlined),
+                );
+              },
+            ),
           ),
           PopupMenuButton<String>(
             tooltip: _l10n.account,

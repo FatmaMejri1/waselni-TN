@@ -70,6 +70,14 @@ class NotificationDatabase {
     await db.delete(_table, where: 'id = ?', whereArgs: [id]);
   }
 
+  Future<int> getUnreadCount() async {
+    final db = await database;
+    final result = await db.rawQuery(
+      'SELECT COUNT(*) as count FROM $_table WHERE isRead = 0',
+    );
+    return Sqflite.firstIntValue(result) ?? 0;
+  }
+
   Future<void> close() async {
     await _database?.close();
     _database = null;

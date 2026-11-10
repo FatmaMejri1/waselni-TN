@@ -64,6 +64,10 @@ class NotificationService {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
+  /// Optional callback invoked whenever a foreground FCM message is saved to
+  /// SQLite. Used by the Riverpod provider to refresh its state immediately.
+  static VoidCallback? onNotificationReceived;
+
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
 
   static final FlutterLocalNotificationsPlugin _localNotifications =
@@ -170,6 +174,8 @@ class NotificationService {
 
     try {
       await NotificationDatabase.instance.save(savedNotification);
+      // Notify the Riverpod provider so the badge and list refresh instantly.
+      onNotificationReceived?.call();
     } catch (error, stackTrace) {
       debugPrint('Failed to save notification: $error');
       debugPrintStack(stackTrace: stackTrace);

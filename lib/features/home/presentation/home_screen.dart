@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../transport/domain/transport_type.dart';
-import '../../../core/ads/banner_ad_widget.dart';
+import '../../ads/presentation/widgets/banner_ad_widget.dart';
 import '../../../core/constants/routes.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/locale_provider.dart';
@@ -26,6 +26,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   int _selectedIndex = 0;
   bool _isSigningOut = false;
+  bool _isBannerVisible = true;
 
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
@@ -198,37 +199,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           const ProfileScreen(),
         ],
       ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const BannerAdWidget(),
-          NavigationBar(
-            selectedIndex: _selectedIndex,
-            onDestinationSelected: (index) {
-              setState(() => _selectedIndex = index);
-            },
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home_rounded),
-                label: _l10n.home,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.schedule_outlined),
-                selectedIcon: const Icon(Icons.schedule),
-                label: _l10n.schedules,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.favorite_outline),
-                selectedIcon: const Icon(Icons.favorite),
-                label: _l10n.favorites,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.person_outline),
-                selectedIcon: const Icon(Icons.person),
-                label: _l10n.profile,
-              ),
-            ],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) {
+          setState(() => _selectedIndex = index);
+        },
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home_rounded),
+            label: _l10n.home,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.schedule_outlined),
+            selectedIcon: const Icon(Icons.schedule),
+            label: _l10n.schedules,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.favorite_outline),
+            selectedIcon: const Icon(Icons.favorite),
+            label: _l10n.favorites,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline),
+            selectedIcon: const Icon(Icons.person),
+            label: _l10n.profile,
           ),
         ],
       ),
@@ -331,6 +326,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               icon: Icons.directions_railway_rounded,
               onTap: () => _openTransportLines(TransportType.tgm),
             ),
+          ],
+        ),
+        if (_isBannerVisible) ...[
+          const SizedBox(height: 24),
+          BannerAdWidget(
+            onDismiss: () {
+              setState(() {
+                _isBannerVisible = false;
+              });
+            },
+          ),
+          const SizedBox(height: 24),
+        ] else
+          const SizedBox(height: 14),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+          childAspectRatio: 1.25,
+          children: [
             _TransportCard(
               title: _l10n.transportStations,
               icon: Icons.location_on_outlined,

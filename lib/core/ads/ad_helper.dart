@@ -7,7 +7,7 @@ class AdHelper {
   /// Google official sample Banner Ad Unit ID for Android (safe for development).
   /// See: https://developers.google.com/admob/android/test-ads
   static const String androidBannerTestId =
-      'ca-app-pub-3940256099942544/6300978111';
+      'ca-app-pub-3940256099942544/9214589741';
 
   /// Google official sample Banner Ad Unit ID for iOS (safe for development).
   static const String iosBannerTestId =
@@ -32,3 +32,4 @@ class AdHelper {
     return productionBannerId;
   }
 }
+

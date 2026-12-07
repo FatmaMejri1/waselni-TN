@@ -4,7 +4,7 @@ import 'package:waselni/core/ads/ad_helper.dart';
 void main() {
   group('AdHelper', () {
     test('provides official Google AdMob test IDs', () {
-      expect(AdHelper.androidBannerTestId, 'ca-app-pub-3940256099942544/6300978111');
+      expect(AdHelper.androidBannerTestId, 'ca-app-pub-3940256099942544/9214589741');
       expect(AdHelper.iosBannerTestId, 'ca-app-pub-3940256099942544/2934735716');
     });
 
@@ -13,3 +13,4 @@ void main() {
     });
   });
 }
+

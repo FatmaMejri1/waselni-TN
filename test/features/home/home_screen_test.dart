@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:waselni/core/providers/auth_provider.dart';
 import 'package:waselni/core/router/app_router.dart';
+import 'package:waselni/features/ads/presentation/widgets/banner_ad_widget.dart';
 import 'package:waselni/features/home/presentation/home_screen.dart';
 import 'package:waselni/features/itinerary/presentation/trip_planner_screen.dart';
 import 'package:waselni/features/transport/presentation/transport_stations_screen.dart';
@@ -91,6 +92,34 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(TripPlannerScreen), findsOneWidget);
+    });
+
+    testWidgets('dismisses home banner with X without leaving Home', (
+      tester,
+    ) async {
+      BannerAdWidget.forceShowPlaceholderForTesting = true;
+      addTearDown(() {
+        BannerAdWidget.forceShowPlaceholderForTesting = false;
+      });
+
+      await pumpHomeScreen(tester);
+
+      final closeButton = find.byKey(const Key('banner_ad_close_button'));
+      await tester.scrollUntilVisible(
+        closeButton,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      expect(closeButton, findsOneWidget);
+
+      await tester.tap(closeButton);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('banner_ad_close_button')), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.text('Accueil'), findsOneWidget);
     });
   });
 }

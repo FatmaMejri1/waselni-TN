@@ -48,6 +48,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     try {
       await ref.read(authServiceProvider).signOut();
+
+      if (!mounted) return;
+
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).pushNamedAndRemoveUntil(Routes.login, (route) => false);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context)

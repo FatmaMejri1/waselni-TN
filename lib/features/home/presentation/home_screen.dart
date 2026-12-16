@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../transport/domain/transport_type.dart';
+import '../../ads/data/interstitial_ad_service.dart';
 import '../../ads/presentation/widgets/banner_ad_widget.dart';
 import '../../../core/constants/routes.dart';
 import '../../../core/providers/auth_provider.dart';
@@ -29,6 +30,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _isBannerVisible = true;
 
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
+
+  @override
+  void initState() {
+    super.initState();
+    InterstitialAdService.instance.loadAd();
+  }
 
   Future<void> _signOut() async {
     setState(() => _isSigningOut = true);
@@ -329,7 +336,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
         if (_isBannerVisible) ...[
-          const SizedBox(height: 24),
+          const SizedBox(height: 14),
           BannerAdWidget(
             onDismiss: () {
               setState(() {
@@ -337,7 +344,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               });
             },
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 14),
         ] else
           const SizedBox(height: 14),
         GridView.count(
@@ -356,7 +363,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             _TransportCard(
               title: _l10n.tripPlanner,
               icon: Icons.alt_route_rounded,
-              onTap: () => Navigator.of(context).pushNamed(Routes.tripPlanner),
+              onTap: () {
+                InterstitialAdService.instance.showAdIfReady(
+                  onComplete: () {
+                    if (mounted) {
+                      Navigator.of(context).pushNamed(Routes.tripPlanner);
+                    }
+                  },
+                );
+              },
             ),
           ],
         ),

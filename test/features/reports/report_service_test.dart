@@ -73,6 +73,49 @@ void main() {
       expect(list.first.id, 'rep_2'); // newest first
     });
 
+    test('watchReportsForLine filters by line and sorts newest first', () async {
+      final olderLineReport = ReportModel(
+        id: 'rep-line-old',
+        authorId: 'u1',
+        authorName: 'User 1',
+        lineId: 'line-1',
+        transportType: TransportType.tgm,
+        type: ReportType.delay,
+        description: 'Old report',
+        createdAt: DateTime(2026, 1, 1, 10),
+      );
+      final newerLineReport = ReportModel(
+        id: 'rep-line-new',
+        authorId: 'u2',
+        authorName: 'User 2',
+        lineId: 'line-1',
+        transportType: TransportType.tgm,
+        type: ReportType.crowded,
+        description: 'New report',
+        createdAt: DateTime(2026, 1, 1, 11),
+      );
+      final otherLineReport = ReportModel(
+        id: 'rep-other-line',
+        authorId: 'u3',
+        authorName: 'User 3',
+        lineId: 'line-2',
+        transportType: TransportType.tgm,
+        type: ReportType.breakdown,
+        description: 'Other line',
+        createdAt: DateTime(2026, 1, 1, 12),
+      );
+      await reportService.submitReport(olderLineReport);
+      await reportService.submitReport(newerLineReport);
+      await reportService.submitReport(otherLineReport);
+
+      final reports = await reportService.watchReportsForLine('line-1').first;
+
+      expect(reports.map((report) => report.id), [
+        'rep-line-new',
+        'rep-line-old',
+      ]);
+    });
+
     test('approveReport updates report status to approved with adminId', () async {
       final report = ReportModel(
         id: 'rep_1',

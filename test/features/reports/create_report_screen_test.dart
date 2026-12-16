@@ -114,5 +114,75 @@ void main() {
       expect(doc['description'], 'Bus bloqué au carrefour');
       expect(doc['authorName'], 'Amira');
     });
+
+    testWidgets('lists active lines from every transport type by default', (
+      tester,
+    ) async {
+      final busLine = LineModel(
+        id: 'bus_102',
+        name: 'Ligne 102',
+        code: '102',
+        transportType: TransportType.bus,
+        isActive: true,
+        createdAt: DateTime(2026, 1, 1),
+        updatedAt: DateTime(2026, 1, 1),
+      );
+      final tgmLine = LineModel(
+        id: 'tgm_1',
+        name: 'Tunis Marine',
+        code: 'TGM',
+        transportType: TransportType.tgm,
+        isActive: true,
+        createdAt: DateTime(2026, 1, 1),
+        updatedAt: DateTime(2026, 1, 1),
+      );
+
+      await tester.pumpWidget(buildWidget(lines: [busLine, tgmLine]));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Ligne Ligne 102 (102)'), findsOneWidget);
+      expect(find.text('Ligne Tunis Marine (TGM)'), findsOneWidget);
+    });
+
+    testWidgets('uses the selected line transport type in the report', (
+      tester,
+    ) async {
+      final tgmLine = LineModel(
+        id: 'tgm_1',
+        name: 'Tunis Marine',
+        code: 'TGM',
+        transportType: TransportType.tgm,
+        isActive: true,
+        createdAt: DateTime(2026, 1, 1),
+        updatedAt: DateTime(2026, 1, 1),
+      );
+
+      await tester.pumpWidget(buildWidget(lines: [tgmLine]));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ligne Tunis Marine (TGM)').last);
+      await tester.pumpAndSettle();
+
+      final publishButton = find.text('Publier le signalement');
+      await tester.scrollUntilVisible(
+        publishButton,
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(publishButton);
+      await tester.pumpAndSettle();
+
+      final report =
+          (await fakeFirestore.collection(FirestorePaths.reports).get())
+              .docs
+              .single
+              .data();
+      expect(report['lineId'], 'tgm_1');
+      expect(report['transportType'], 'tgm');
+    });
   });
 }

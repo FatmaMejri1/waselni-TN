@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../../l10n/app_localizations.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/auth_provider.dart';
@@ -9,18 +11,20 @@ import '../../transport/domain/transport_type.dart';
 import '../domain/report_model.dart';
 import '../domain/report_type.dart';
 
+enum _TransportTypeFilter { all, bus, metro, train, tgm }
+
 class CreateReportScreen extends ConsumerStatefulWidget {
   const CreateReportScreen({super.key});
 
   @override
-  ConsumerState<CreateReportScreen> createState() =>
-      _CreateReportScreenState();
+  ConsumerState<CreateReportScreen> createState() => _CreateReportScreenState();
 }
 
 class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
   final _formKey = GlobalKey<FormState>();
   final _descriptionController = TextEditingController();
 
+  _TransportTypeFilter _selectedTransportFilter = _TransportTypeFilter.all;
   TransportType _selectedTransportType = TransportType.bus;
   String? _selectedLineId;
   ReportType _selectedReportType = ReportType.delay;
@@ -38,9 +42,8 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
     if (_formKey.currentState?.validate() != true) return;
 
     if (_selectedLineId == null || _selectedLineId!.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.pleaseSelectLine)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.pleaseSelectLine)));
       return;
     }
 
@@ -77,9 +80,9 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.reportError(e.toString()))),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.reportError(e.toString()))));
       }
     } finally {
       if (mounted) {
@@ -103,41 +106,43 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
             // 1. Transport Type
             Text(
               l10n.transportType,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleSmall
+              style: Theme.of(context).textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              child: SegmentedButton<TransportType>(
+              child: SegmentedButton<_TransportTypeFilter>(
                 segments: [
                   ButtonSegment(
-                    value: TransportType.bus,
+                    value: _TransportTypeFilter.all,
+                    label: Text(l10n.all),
+                  ),
+                  ButtonSegment(
+                    value: _TransportTypeFilter.bus,
                     label: Text(l10n.bus),
                     icon: const Icon(Icons.directions_bus),
                   ),
                   ButtonSegment(
-                    value: TransportType.metro,
+                    value: _TransportTypeFilter.metro,
                     label: Text(l10n.metro),
                     icon: const Icon(Icons.subway),
                   ),
                   ButtonSegment(
-                    value: TransportType.train,
+                    value: _TransportTypeFilter.train,
                     label: Text(l10n.train),
                     icon: const Icon(Icons.train),
                   ),
                   ButtonSegment(
-                    value: TransportType.tgm,
+                    value: _TransportTypeFilter.tgm,
                     label: Text(l10n.tgm),
                     icon: const Icon(Icons.tram),
                   ),
                 ],
-                selected: {_selectedTransportType},
-                onSelectionChanged: (newSelection) {
+                selected: {_selectedTransportFilter},
+                onSelectionChanged: (selection) {
                   setState(() {
-                    _selectedTransportType = newSelection.first;
+                    _selectedTransportFilter = selection.first;
                     _selectedLineId = null;
                   });
                 },
@@ -148,9 +153,7 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
             // 2. Line selection
             Text(
               l10n.affectedLine,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleSmall
+              style: Theme.of(context).textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
@@ -158,9 +161,10 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (err, _) => Text(l10n.linesLoadingError(err.toString())),
               data: (lines) {
-                final filteredLines = lines
-                    .where((l) => l.transportType == _selectedTransportType)
-                    .toList();
+                final filteredLines = lines.where((line) {
+                  return _selectedTransportFilter == _TransportTypeFilter.all ||
+                      line.transportType.name == _selectedTransportFilter.name;
+                }).toList();
 
                 if (filteredLines.isEmpty) {
                   return Card(
@@ -189,7 +193,16 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
                     );
                   }).toList(),
                   onChanged: (val) {
-                    setState(() => _selectedLineId = val);
+                    setState(() {
+                      _selectedLineId = val;
+                      final selectedLine = filteredLines.where(
+                        (line) => line.id == val,
+                      );
+                      if (selectedLine.isNotEmpty) {
+                        _selectedTransportType =
+                            selectedLine.first.transportType;
+                      }
+                    });
                   },
                   validator: (val) =>
                       val == null ? l10n.pleaseChooseLine : null,
@@ -201,9 +214,7 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
             // 3. Incident Type (Chips)
             Text(
               l10n.incidentType,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleSmall
+              style: Theme.of(context).textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
@@ -223,8 +234,9 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
                   selectedColor: type.color,
                   labelStyle: TextStyle(
                     color: isSelected ? Colors.white : Colors.black87,
-                    fontWeight:
-                        isSelected ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
                   onSelected: (selected) {
                     if (selected) {
@@ -239,9 +251,7 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
             // 4. Description
             Text(
               l10n.descriptionOptional,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleSmall
+              style: Theme.of(context).textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),

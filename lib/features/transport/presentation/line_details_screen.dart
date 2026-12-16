@@ -802,7 +802,7 @@ class _LineDetailsScreenState extends ConsumerState<LineDetailsScreen> {
 
     return reportsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text(l10n.scheduleLoadError)),
+      error: (e, _) => Center(child: Text(l10n.reportLoadError)),
       data: (reports) {
         return ListView(
           padding: const EdgeInsets.all(16),

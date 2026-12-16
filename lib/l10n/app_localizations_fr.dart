@@ -161,6 +161,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de charger les horaires. Veuillez réessayer.';
 
   @override
+  String get reportLoadError =>
+      'Impossible de charger les incidents. Veuillez réessayer.';
+
+  @override
   String get departureTime => 'Heure de départ';
 
   @override

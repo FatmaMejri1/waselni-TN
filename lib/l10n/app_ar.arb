@@ -61,6 +61,7 @@
   "communityReports": "بلاغات المجتمع",
   "noSchedulesAvailable": "لا توجد مواعيد متاحة حاليًا.",
   "scheduleLoadError": "تعذر تحميل المواعيد. يرجى المحاولة مرة أخرى.",
+  "reportLoadError": "تعذر تحميل الحوادث. يرجى المحاولة مرة أخرى.",
   "departureTime": "وقت المغادرة",
   "operatingDays": "أيام التشغيل",
   "monday": "الاثنين",

@@ -160,6 +160,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تحميل المواعيد. يرجى المحاولة مرة أخرى.';
 
   @override
+  String get reportLoadError => 'تعذر تحميل الحوادث. يرجى المحاولة مرة أخرى.';
+
+  @override
   String get departureTime => 'وقت المغادرة';
 
   @override

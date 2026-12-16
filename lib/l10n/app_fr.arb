@@ -61,6 +61,7 @@
   "communityReports": "Signalements de la communauté",
   "noSchedulesAvailable": "Aucun horaire disponible pour le moment.",
   "scheduleLoadError": "Impossible de charger les horaires. Veuillez réessayer.",
+  "reportLoadError": "Impossible de charger les incidents. Veuillez réessayer.",
   "departureTime": "Heure de départ",
   "operatingDays": "Jours de circulation",
   "monday": "Lundi",

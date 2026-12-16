@@ -382,6 +382,12 @@ abstract class AppLocalizations {
   /// **'Unable to load schedules. Please try again.'**
   String get scheduleLoadError;
 
+  /// No description provided for @reportLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load incidents. Please try again.'**
+  String get reportLoadError;
+
   /// No description provided for @departureTime.
   ///
   /// In en, this message translates to:

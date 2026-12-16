@@ -159,6 +159,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleLoadError => 'Unable to load schedules. Please try again.';
 
   @override
+  String get reportLoadError => 'Unable to load incidents. Please try again.';
+
+  @override
   String get departureTime => 'Departure time';
 
   @override

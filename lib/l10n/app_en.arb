@@ -61,6 +61,7 @@
   "communityReports": "Community reports",
   "noSchedulesAvailable": "No schedules available yet.",
   "scheduleLoadError": "Unable to load schedules. Please try again.",
+  "reportLoadError": "Unable to load incidents. Please try again.",
   "departureTime": "Departure time",
   "operatingDays": "Operating days",
   "monday": "Monday",

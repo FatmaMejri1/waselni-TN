@@ -16,6 +16,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get login => 'تسجيل الدخول';
 
   @override
+  String get loginRequired => 'يرجى تسجيل الدخول للقيام بهذا الإجراء.';
+
+  @override
   String get signup => 'إنشاء حساب';
 
   @override

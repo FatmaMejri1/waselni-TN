@@ -1,7 +1,9 @@
+
 {
   "@@locale": "fr",
   "appTitle": "Waselni",
   "login": "Connexion",
+  "loginRequired": "Veuillez vous connecter pour effectuer cette action.",
   "signup": "Créer un compte",
   "email": "Adresse e-mail",
   "password": "Mot de passe",
@@ -120,7 +122,6 @@
   "save": "Enregistrer",
   "theme": "Thème",
   "confirmSignOut": "Êtes-vous sûr de vouloir vous déconnecter ?",
-
   "reportProblemTitle": "Signaler un problème",
   "transportType": "Type de transport",
   "affectedLine": "Ligne concernée",
@@ -129,8 +130,12 @@
   "lineLabel": "Ligne {name} ({code})",
   "@lineLabel": {
     "placeholders": {
-      "name": { "type": "String" },
-      "code": { "type": "String" }
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
     }
   },
   "incidentType": "Type d'incident",
@@ -142,7 +147,9 @@
   "reportError": "Erreur lors de l'envoi : {error}",
   "@reportError": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
   "pleaseSelectLine": "Veuillez sélectionner une ligne",
@@ -152,7 +159,9 @@
   "linesLoadingError": "Erreur de chargement des lignes : {error}",
   "@linesLoadingError": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
   "reportTypeDelay": "Retard / Attente",
@@ -164,13 +173,17 @@
   "minutesAgo": "Il y a {count} min",
   "@minutesAgo": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "hoursAgo": "Il y a {count} h",
   "@hoursAgo": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "liveMapTab": "Carte en direct",
@@ -180,7 +193,9 @@
   "etaArrivingIn": "Arrive dans ~{minutes} min",
   "@etaArrivingIn": {
     "placeholders": {
-      "minutes": { "type": "int" }
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "etaAtStop": "À l'arrêt",
@@ -188,7 +203,9 @@
   "estimatedArrival": "Arrivée prévue à {time}",
   "@estimatedArrival": {
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "remainingWaitTime": "Temps d'attente restant",
@@ -196,8 +213,12 @@
   "incomingVehicleEta": "Dans ~{minutes} min ({time})",
   "@incomingVehicleEta": {
     "placeholders": {
-      "minutes": { "type": "int" },
-      "time": { "type": "String" }
+      "minutes": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
     }
   },
   "searchLinesHint": "Rechercher une ligne (nom, code)...",
@@ -205,7 +226,9 @@
   "noSearchResults": "Aucun résultat pour « {query} »",
   "@noSearchResults": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "clearSearch": "Effacer la recherche",
@@ -221,34 +244,50 @@
   "transferCount": "{count, plural, =0{Direct} =1{1 correspondance} other{{count} correspondances}}",
   "@transferCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "transferAt": "Correspondance à {station}",
   "@transferAt": {
     "placeholders": {
-      "station": { "type": "String" }
+      "station": {
+        "type": "String"
+      }
     }
   },
   "boardLine": "Prendre {type} {code} vers {destination}",
   "@boardLine": {
     "placeholders": {
-      "type": { "type": "String" },
-      "code": { "type": "String" },
-      "destination": { "type": "String" }
+      "type": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
     }
   },
   "getOffAt": "Descendre à {station}",
   "@getOffAt": {
     "placeholders": {
-      "station": { "type": "String" }
+      "station": {
+        "type": "String"
+      }
     }
   },
   "stopsDuration": "{stops, plural, =1{1 arrêt (~{minutes} min)} other{{stops} arrêts (~{minutes} min)}}",
   "@stopsDuration": {
     "placeholders": {
-      "stops": { "type": "int" },
-      "minutes": { "type": "int" }
+      "stops": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "noRouteFound": "Aucun itinéraire trouvé entre ces deux stations.",
@@ -270,10 +309,11 @@
   "submittedBy": "Proposé par {name}",
   "@submittedBy": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
-  "operatingDays": "Jours de circulation",
   "waselniAdmin": "WASELNI ADMIN",
   "welcomeAdministrator": "Bienvenue, Administrateur",
   "awaitingReview": "En attente de révision",
@@ -305,13 +345,17 @@
   "itemsPendingCount": "{count, plural, =0{0 en attente} =1{1 en attente} other{{count} en attente}}",
   "@itemsPendingCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "usersCount": "{count, plural, =0{0 utilisateur} =1{1 utilisateur} other{{count} utilisateurs}}",
   "@usersCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "liveIncidentsTab": "Incidents",
@@ -321,7 +365,9 @@
   "lineIncidentsActive": "{count, plural, =1{1 incident en cours sur cette ligne} other{{count} incidents en cours sur cette ligne}}",
   "@lineIncidentsActive": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "adminNotificationCenter": "Centre des notifications",
@@ -329,7 +375,9 @@
   "notificationsBroadcastsCount": "{count, plural, =0{0 annonce} =1{1 annonce} other{{count} annonces}}",
   "@notificationsBroadcastsCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "history": "Historique",
@@ -350,13 +398,17 @@
   "deliveredCount": "{count} reçues",
   "@deliveredCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "failedCount": "{count} échecs",
   "@failedCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "requiredField": "Ce champ est obligatoire",

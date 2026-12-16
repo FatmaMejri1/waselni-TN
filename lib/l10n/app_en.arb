@@ -2,6 +2,7 @@
   "@@locale": "en",
   "appTitle": "Waselni",
   "login": "Login",
+  "loginRequired": "Please log in to perform this action.",
   "signup": "Sign up",
   "email": "Email",
   "password": "Password",

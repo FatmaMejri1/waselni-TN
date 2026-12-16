@@ -16,6 +16,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login => 'Login';
 
   @override
+  String get loginRequired => 'Please log in to perform this action.';
+
+  @override
   String get signup => 'Sign up';
 
   @override

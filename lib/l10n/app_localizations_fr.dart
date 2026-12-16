@@ -16,6 +16,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get login => 'Connexion';
 
   @override
+  String get loginRequired =>
+      'Veuillez vous connecter pour effectuer cette action.';
+
+  @override
   String get signup => 'Créer un compte';
 
   @override

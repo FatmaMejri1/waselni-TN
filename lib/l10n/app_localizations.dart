@@ -112,6 +112,12 @@ abstract class AppLocalizations {
   /// **'Login'**
   String get login;
 
+  /// No description provided for @loginRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to perform this action.'**
+  String get loginRequired;
+
   /// No description provided for @signup.
   ///
   /// In en, this message translates to:

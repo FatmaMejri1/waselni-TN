@@ -45,6 +45,28 @@ void main() {
       expect(find.byType(BannerAdWidget), findsOneWidget);
       expect(find.byKey(const Key('banner_ad_close_button')), findsOneWidget);
       expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+      expect(find.text('Sponsored'), findsOneWidget);
+    });
+
+    testWidgets('renders cleanly on narrow screens without overflow', (
+      tester,
+    ) async {
+      BannerAdWidget.forceShowPlaceholderForTesting = true;
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 300,
+              child: BannerAdWidget(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('banner_ad_close_button')), findsOneWidget);
     });
 
     testWidgets('tapping X button triggers onDismiss and dismisses banner', (

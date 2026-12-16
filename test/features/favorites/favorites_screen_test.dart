@@ -52,8 +52,21 @@ void main() {
     fakeFirestore = FakeFirebaseFirestore();
     mockAuthService = MockAuthService();
     mockUser = MockUser();
+
     when(() => mockUser.uid).thenReturn(userId);
   });
+
+  void mockAuthenticatedUser() {
+    when(() => mockAuthService.currentUser).thenReturn(mockUser);
+
+    when(
+      () => mockAuthService.authStateChanges,
+    ).thenAnswer((_) => Stream.value(mockUser));
+
+    when(
+      () => mockAuthService.ensureUserProfile(mockUser),
+    ).thenAnswer((_) async {});
+  }
 
   Future<void> pumpFavoritesScreen(WidgetTester tester) async {
     await tester.pumpWidget(
@@ -83,6 +96,7 @@ void main() {
       tester,
     ) async {
       when(() => mockAuthService.currentUser).thenReturn(null);
+
       when(
         () => mockAuthService.authStateChanges,
       ).thenAnswer((_) => Stream.value(null));
@@ -93,10 +107,7 @@ void main() {
     });
 
     testWidgets('displays favorite lines and stations', (tester) async {
-      when(() => mockAuthService.currentUser).thenReturn(mockUser);
-      when(
-        () => mockAuthService.authStateChanges,
-      ).thenAnswer((_) => Stream.value(mockUser));
+      mockAuthenticatedUser();
 
       await fakeFirestore
           .collection(FirestorePaths.lines)
@@ -112,9 +123,9 @@ void main() {
           .collection(FirestorePaths.users)
           .doc(userId)
           .collection(FirestorePaths.favorites)
-          .doc(testLine.id)
+          .doc('line_${testLine.id}')
           .set({
-            'id': testLine.id,
+            'id': 'line_${testLine.id}',
             'targetId': testLine.id,
             'type': FavoriteType.line.name,
             'createdAt': now,
@@ -124,9 +135,9 @@ void main() {
           .collection(FirestorePaths.users)
           .doc(userId)
           .collection(FirestorePaths.favorites)
-          .doc(testStation.id)
+          .doc('station_${testStation.id}')
           .set({
-            'id': testStation.id,
+            'id': 'station_${testStation.id}',
             'targetId': testStation.id,
             'type': FavoriteType.station.name,
             'createdAt': now,
@@ -139,10 +150,7 @@ void main() {
     });
 
     testWidgets('navigates to line details on tap', (tester) async {
-      when(() => mockAuthService.currentUser).thenReturn(mockUser);
-      when(
-        () => mockAuthService.authStateChanges,
-      ).thenAnswer((_) => Stream.value(mockUser));
+      mockAuthenticatedUser();
 
       await fakeFirestore
           .collection(FirestorePaths.lines)
@@ -153,9 +161,9 @@ void main() {
           .collection(FirestorePaths.users)
           .doc(userId)
           .collection(FirestorePaths.favorites)
-          .doc(testLine.id)
+          .doc('line_${testLine.id}')
           .set({
-            'id': testLine.id,
+            'id': 'line_${testLine.id}',
             'targetId': testLine.id,
             'type': FavoriteType.line.name,
             'createdAt': now,

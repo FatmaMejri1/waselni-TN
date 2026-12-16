@@ -21,11 +21,13 @@ class AuthService {
   Future<UserCredential> signInWithEmail({
     required String email,
     required String password,
-  }) {
-    return _auth.signInWithEmailAndPassword(
+  }) async {
+    final credential = await _auth.signInWithEmailAndPassword(
       email: email.trim(),
       password: password,
     );
+    await ensureUserProfile(credential.user);
+    return credential;
   }
 
   Future<UserCredential> registerWithEmail({
@@ -50,16 +52,7 @@ class AuthService {
     try {
       await user.updateDisplayName(name);
 
-      final userModel = UserModel(
-        id: user.uid,
-        displayName: name,
-        email: user.email ?? normalizedEmail,
-      );
-
-      await _firestore
-          .collection(FirestorePaths.users)
-          .doc(user.uid)
-          .set(userModel.toMap());
+      await ensureUserProfile(user, displayName: name, email: normalizedEmail);
 
       return credential;
     } catch (_) {
@@ -77,6 +70,47 @@ class AuthService {
 
   Future<void> sendPasswordResetEmail(String email) {
     return _auth.sendPasswordResetEmail(email: email.trim());
+  }
+
+  /// Creates a passenger profile only when no profile exists for this UID.
+  Future<void> ensureUserProfile(
+    User? user, {
+    String? displayName,
+    String? email,
+  }) async {
+    if (user == null) {
+      throw StateError('Firebase did not return a signed-in user.');
+    }
+
+    final userDoc = _firestore.collection(FirestorePaths.users).doc(user.uid);
+
+    await _firestore.runTransaction((transaction) async {
+      final snapshot = await transaction.get(userDoc);
+      if (snapshot.exists) {
+        final data = snapshot.data();
+        final existingName = data?['displayName'];
+        final legacyName = data?['name'];
+        final requestedName = displayName?.trim().isNotEmpty == true
+            ? displayName!.trim()
+            : user.displayName?.trim();
+
+        if (requestedName?.isNotEmpty == true &&
+            !(existingName is String && existingName.trim().isNotEmpty) &&
+            !(legacyName is String && legacyName.trim().isNotEmpty)) {
+          transaction.update(userDoc, {'displayName': requestedName});
+        }
+        return;
+      }
+
+      transaction.set(
+        userDoc,
+        UserModel(
+          id: user.uid,
+          displayName: displayName ?? user.displayName ?? '',
+          email: email ?? user.email ?? '',
+        ).toMap(),
+      );
+    });
   }
 
   /// Updates the user's display name both in Firebase Auth and in Firestore.
@@ -142,19 +176,7 @@ class AuthService {
       throw StateError('Firebase did not return a user after Google sign-in.');
     }
 
-    final userDoc = _firestore.collection(FirestorePaths.users).doc(user.uid);
-
-    final userSnapshot = await userDoc.get();
-
-    if (!userSnapshot.exists) {
-      final userModel = UserModel(
-        id: user.uid,
-        displayName: user.displayName ?? '',
-        email: user.email ?? '',
-      );
-
-      await userDoc.set(userModel.toMap());
-    }
+    await ensureUserProfile(user);
 
     return userCredential;
   }

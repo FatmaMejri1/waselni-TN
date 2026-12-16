@@ -29,7 +29,7 @@ class AdminService {
   Stream<List<UserModel>> watchUsers() {
     return _usersCollection.snapshots().map(
           (snapshot) => snapshot.docs
-              .map((doc) => UserModel.fromMap(doc.data()))
+              .map((doc) => UserModel.fromMap(doc.data(), documentId: doc.id))
               .toList(),
         );
   }
@@ -93,4 +93,3 @@ class AdminService {
     return docRef.set(modelWithId.toMap());
   }
 }
-

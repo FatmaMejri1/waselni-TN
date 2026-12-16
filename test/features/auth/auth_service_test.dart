@@ -31,6 +31,11 @@ void main() {
   group('AuthService - Email authentication', () {
     test('signInWithEmail succeeds with valid credentials', () async {
       final mockCredential = MockUserCredential();
+      final mockUser = MockUser();
+
+      when(() => mockCredential.user).thenReturn(mockUser);
+      when(() => mockUser.uid).thenReturn('email-uid-1');
+      when(() => mockUser.email).thenReturn('test@example.com');
 
       when(
         () => mockAuth.signInWithEmailAndPassword(
@@ -45,6 +50,14 @@ void main() {
       );
 
       expect(result, mockCredential);
+      expect(
+        (await fakeFirestore
+                .collection(FirestorePaths.users)
+                .doc('email-uid-1')
+                .get())
+            .data()?['role'],
+        'passenger',
+      );
       verify(
         () => mockAuth.signInWithEmailAndPassword(
           email: 'test@example.com',
@@ -166,7 +179,7 @@ void main() {
           .doc('google-uid-existing')
           .set({
             'id': 'google-uid-existing',
-            'displayName': 'Original Name',
+            'name': 'Original Name',
             'email': 'existing@example.com',
             'role': 'admin',
           });
@@ -187,8 +200,43 @@ void main() {
           .doc('google-uid-existing')
           .get();
 
-      expect(doc.data()?['displayName'], 'Original Name');
+      expect(doc.data()?['name'], 'Original Name');
       expect(doc.data()?['role'], 'admin');
     });
+
+    test(
+      'signInWithGoogleIdToken preserves an existing passenger profile',
+      () async {
+        await fakeFirestore
+            .collection(FirestorePaths.users)
+            .doc('google-uid-passenger')
+            .set({
+              'id': 'google-uid-passenger',
+              'displayName': 'Existing Passenger',
+              'email': 'passenger@example.com',
+              'role': 'passenger',
+            });
+
+        final mockCredential = MockUserCredential();
+        final mockUser = MockUser();
+
+        when(() => mockCredential.user).thenReturn(mockUser);
+        when(() => mockUser.uid).thenReturn('google-uid-passenger');
+        when(() => mockUser.displayName).thenReturn('Updated Google Name');
+        when(() => mockUser.email).thenReturn('passenger@example.com');
+        when(() => mockAuth.signInWithCredential(any()))
+            .thenAnswer((_) async => mockCredential);
+
+        await authService.signInWithGoogleIdToken('fake-id-token');
+
+        final doc = await fakeFirestore
+            .collection(FirestorePaths.users)
+            .doc('google-uid-passenger')
+            .get();
+
+        expect(doc.data()?['displayName'], 'Existing Passenger');
+        expect(doc.data()?['role'], 'passenger');
+      },
+    );
   });
 }

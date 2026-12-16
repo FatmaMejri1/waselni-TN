@@ -7,6 +7,7 @@ import '../../features/admin/presentation/screens/schedule_moderation_screen.dar
 import '../../features/admin/presentation/screens/incident_moderation_screen.dart';
 import '../../features/admin/presentation/screens/user_management_screen.dart';
 import '../../features/admin/presentation/screens/admin_notifications_screen.dart';
+import '../../features/admin/presentation/widgets/admin_route_guard.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
@@ -101,16 +102,28 @@ class AppRouter {
         return _page(const AdminDashboardScreen(), settings);
 
       case Routes.adminScheduleModeration:
-        return _page(const ScheduleModerationScreen(), settings);
+        return _page(
+          const AdminRouteGuard(child: ScheduleModerationScreen()),
+          settings,
+        );
 
       case Routes.adminIncidentModeration:
-        return _page(const IncidentModerationScreen(), settings);
+        return _page(
+          const AdminRouteGuard(child: IncidentModerationScreen()),
+          settings,
+        );
 
       case Routes.adminUserManagement:
-        return _page(const UserManagementScreen(), settings);
+        return _page(
+          const AdminRouteGuard(child: UserManagementScreen()),
+          settings,
+        );
 
       case Routes.adminNotifications:
-        return _page(const AdminNotificationCenterScreen(), settings);
+        return _page(
+          const AdminRouteGuard(child: AdminNotificationCenterScreen()),
+          settings,
+        );
 
       default:
         return _page(const PlaceholderScreen(title: 'Not found'), settings);

@@ -31,12 +31,19 @@ class UserModel {
     };
   }
 
-  factory UserModel.fromMap(Map<String, dynamic> map) {
-    final roleName = map['role'] as String? ?? 'passenger';
+  factory UserModel.fromMap(Map<String, dynamic> map, {String? documentId}) {
+    final roleName = map['role'] is String
+        ? (map['role'] as String).trim().toLowerCase()
+        : '';
+    final displayName = map['displayName'] is String
+        ? map['displayName'] as String
+        : map['name'] is String
+        ? map['name'] as String
+        : '';
 
     return UserModel(
-      id: map['id'] as String,
-      displayName: map['displayName'] as String? ?? '',
+      id: documentId ?? (map['id'] is String ? map['id'] as String : ''),
+      displayName: displayName,
       email: map['email'] as String? ?? '',
       role: UserRole.values.firstWhere(
         (role) => role.name == roleName,

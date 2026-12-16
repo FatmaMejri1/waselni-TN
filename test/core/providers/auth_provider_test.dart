@@ -1,14 +1,27 @@
 import 'dart:async';
 
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
 import 'package:waselni/core/constants/firestore_paths.dart';
 import 'package:waselni/core/providers/auth_provider.dart';
+import 'package:waselni/features/auth/data/auth_service.dart';
 import 'package:waselni/features/auth/domain/user_model.dart';
 
+class MockFirebaseUser extends Mock implements User {}
+
+class MockAuthService extends Mock implements AuthService {}
+
+class FakeFirebaseUser extends Fake implements User {}
+
 void main() {
+  setUpAll(() {
+    registerFallbackValue(FakeFirebaseUser());
+  });
+
   group('userProfileProvider', () {
     late FakeFirebaseFirestore fakeFirestore;
     late ProviderContainer container;
@@ -88,5 +101,94 @@ void main() {
       expect(user?.reputation, 0);
       expect(user?.isActive, isTrue);
     });
+
+    test(
+      'maps legacy name and document ID and defaults invalid roles safely',
+      () async {
+        const userId = 'uid-from-document';
+
+        await fakeFirestore.collection(FirestorePaths.users).doc(userId).set({
+          'name': 'Legacy User',
+          'email': 'legacy@example.com',
+          'role': 42,
+        });
+
+        final user = await listenForUser(userId);
+
+        expect(user?.id, userId);
+        expect(user?.displayName, 'Legacy User');
+        expect(user?.role, UserRole.passenger);
+      },
+    );
+
+    test('maps case-insensitive admin role values', () async {
+      const userId = 'admin-user';
+
+      await fakeFirestore.collection(FirestorePaths.users).doc(userId).set({
+        'id': 'incorrect-id',
+        'displayName': 'Admin',
+        'role': ' Admin ',
+      });
+
+      final user = await listenForUser(userId);
+
+      expect(user?.id, userId);
+      expect(user?.role, UserRole.admin);
+    });
+
+    test('loads the matching role after switching account UIDs', () async {
+      const adminId = 'admin-account';
+      const passengerId = 'passenger-account';
+      await fakeFirestore.collection(FirestorePaths.users).doc(adminId).set({
+        'id': adminId,
+        'displayName': 'Admin',
+        'role': 'admin',
+      });
+      await fakeFirestore.collection(FirestorePaths.users).doc(passengerId).set(
+        {'id': passengerId, 'displayName': 'Passenger', 'role': 'passenger'},
+      );
+
+      final admin = await listenForUser(adminId);
+      final passenger = await listenForUser(passengerId);
+
+      expect(admin?.role, UserRole.admin);
+      expect(passenger?.role, UserRole.passenger);
+    });
+
+    test(
+      'surfaces profile bootstrap errors instead of falling back silently',
+      () async {
+        final mockAuthService = MockAuthService();
+        final firebaseUser = MockFirebaseUser();
+        when(() => mockAuthService.authStateChanges)
+            .thenAnswer((_) => Stream.value(firebaseUser));
+        when(() => mockAuthService.ensureUserProfile(firebaseUser))
+            .thenThrow(StateError('Firestore unavailable'));
+
+        final errorCompleter = Completer<Object>();
+        final authContainer = ProviderContainer(
+          overrides: [
+            authServiceProvider.overrideWithValue(mockAuthService),
+            firestoreProvider.overrideWithValue(fakeFirestore),
+          ],
+        );
+        final subscription = authContainer.listen(authStateProvider, (
+          previous,
+          next,
+        ) {
+          if (next.hasError && !errorCompleter.isCompleted) {
+            errorCompleter.complete(next.error);
+          }
+        }, fireImmediately: true);
+
+        expect(
+          await errorCompleter.future.timeout(const Duration(seconds: 2)),
+          isA<StateError>(),
+        );
+
+        subscription.close();
+        authContainer.dispose();
+      },
+    );
   });
 }

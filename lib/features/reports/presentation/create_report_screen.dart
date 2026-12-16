@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-
-import '../../../l10n/app_localizations.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/report_provider.dart';
 import '../../../core/providers/transport_provider.dart';
@@ -47,18 +45,25 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
       return;
     }
 
+    // Récupérer le profil de l'utilisateur connecté.
+    final authUser = ref.read(currentUserProvider).asData?.value;
+
+    if (authUser == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.loginRequired)));
+      return;
+    }
+
     setState(() => _isSubmitting = true);
 
     try {
-      final authUser = ref.read(authStateProvider).asData?.value;
-      final userProfile = ref.read(currentUserProvider).asData?.value;
-
       final reportId = DateTime.now().millisecondsSinceEpoch.toString();
+
       final report = ReportModel(
         id: reportId,
-        authorId: authUser?.uid ?? '',
-        authorName: userProfile?.displayName.trim().isNotEmpty == true
-            ? userProfile!.displayName
+        authorId: authUser.id,
+        authorName: authUser.displayName.trim().isNotEmpty
+            ? authUser.displayName
             : l10n.defaultAuthorName,
         lineId: _selectedLineId!,
         transportType: _selectedTransportType,
@@ -195,9 +200,11 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
                   onChanged: (val) {
                     setState(() {
                       _selectedLineId = val;
+
                       final selectedLine = filteredLines.where(
                         (line) => line.id == val,
                       );
+
                       if (selectedLine.isNotEmpty) {
                         _selectedTransportType =
                             selectedLine.first.transportType;
@@ -211,7 +218,7 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
             ),
             const SizedBox(height: 20),
 
-            // 3. Incident Type (Chips)
+            // 3. Incident Type
             Text(
               l10n.incidentType,
               style: Theme.of(context).textTheme.titleSmall
@@ -223,6 +230,7 @@ class _CreateReportScreenState extends ConsumerState<CreateReportScreen> {
               runSpacing: 8,
               children: ReportType.values.map((type) {
                 final isSelected = type == _selectedReportType;
+
                 return FilterChip(
                   avatar: Icon(
                     type.icon,
